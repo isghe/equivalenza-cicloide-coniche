@@ -16,6 +16,7 @@ $$\frac{d}{dt}=v(s)\frac{d}{ds}.$$
   - [8.4.2. Accelerazione normale nello spazio percorso](#842-accelerazione-normale-nello-spazio-percorso)
 - [8.5. Strappo tangenziale nello spazio percorso](#85-strappo-tangenziale-nello-spazio-percorso)
   - [8.5.1. Componente tangenziale dello strappo vettoriale](#851-componente-tangenziale-dello-strappo-vettoriale)
+  - [8.5.2. Componente normale dello strappo vettoriale](#852-componente-normale-dello-strappo-vettoriale)
 
 ### 8.1. Parametrizzazione per arco della brachistocrona
 
@@ -109,3 +110,14 @@ $$\boxed{j_{\tau,c}(s)=-g\sqrt{\pi g}\,Q(s)},\qquad
 \boxed{j_{\tau,p}(s)=-\frac{(g\kappa)^{3/2}(1+\kappa^2)U(s)}{D(s)^3}}.$$
 
 ![strappo-vettoriale-tangenziale-spazio.svg](grafici-coerenti/strappo-vettoriale-tangenziale-spazio.svg)
+
+#### 8.5.2. Componente normale dello strappo vettoriale
+
+Dalla relazione $j_n=v\,da_n/ds+va_\tau/\rho$ si ricavano
+
+$$\boxed{j_{n,c}(s)=g\sqrt{\pi g}\,C(s)},\qquad
+\boxed{j_{n,p}(s)=-\frac{3g\kappa^2\sqrt{g\kappa}(1+\kappa^2)X(s)U(s)}{D(s)^3}}.$$
+
+Le componenti sono positive nella discesa, nulle a $s=L/2$ e negative nella risalita. Per la parabola sono nulle anche agli estremi. Per la cicloide i limiti in A e B sono rispettivamente $g\sqrt{\pi g}$ e $-g\sqrt{\pi g}$.
+
+![strappo-normale-spazio.svg](grafici-coerenti/strappo-normale-spazio.svg)
