@@ -10,6 +10,7 @@ $$\frac{d}{dt}=v(s)\frac{d}{ds}.$$
 
 - [8.1. Parametrizzazione per arco della brachistocrona](#81-parametrizzazione-per-arco-della-brachistocrona)
 - [8.2. Parametrizzazione per arco della parabola](#82-parametrizzazione-per-arco-della-parabola)
+- [8.3. Velocità nello spazio percorso](#83-velocità-nello-spazio-percorso)
 
 ### 8.1. Parametrizzazione per arco della brachistocrona
 
@@ -48,3 +49,14 @@ $$\boxed{t_p(s)=\frac1{\sqrt{g\kappa}}\int_0^{\Phi(s)}\sqrt{1+\kappa^2\cos^2u}\,
 Le funzioni $t_c(s)$ e $t_p(s)$ sono le inverse delle rispettive leggi dello spazio percorso nel tempo. I tempi totali sono $t_c(L)=2\sqrt{\pi/g}$ e $t_p(L)$, con $t_c(L)<t_p(L)$.
 
 ![tempo-spazio.svg](grafici-coerenti/tempo-spazio.svg)
+
+### 8.3. Velocità nello spazio percorso
+
+Dalla conservazione dell'energia, $v(s)=\sqrt{-2gy(s)}$, si ricavano
+
+$$\boxed{v_c(s)=2\sqrt{\frac g\pi}\,Q(s)},\qquad
+\boxed{v_p(s)=\sqrt{g\kappa}\,U(s)}.$$
+
+Entrambe sono nulle agli estremi e massime a $s=L/2$, con valori $2\sqrt{g/\pi}$ e $\sqrt{g\kappa}$ rispettivamente.
+
+![velocita-spazio.svg](grafici-coerenti/velocita-spazio.svg)
