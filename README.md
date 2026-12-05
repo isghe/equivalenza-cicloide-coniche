@@ -1,12 +1,14 @@
-# Costante di equivalenza parabolico-cicloidale
+# Equivalenza di lunghezza tra cicloide e archi di coniche
 
-*Nota matematica — 5 dicembre 2026. Denominazione provvisoria.*
+*Nota matematica — 5 dicembre 2026.*
 
 ## 1. Problema
 
-Siano $A=(x_0,h)$ e $B=(x_0+d,h)$, con $d>0$. Determinare la parabola ad asse verticale, concava verso l'alto, passante per A e B e avente la stessa lunghezza d'arco della brachistocrona tra A e B, in assenza di attrito e con partenza da fermo.
+Siano $A=(x_0,h)$ e $B=(x_0+d,h)$, con $d>0$. Cerchiamo archi di coniche con gli stessi estremi e la stessa lunghezza d'arco della brachistocrona tra A e B.
 
-![geometria.svg](grafici-coerenti\geometria.svg)
+I casi sviluppati sono la **parabola ad asse verticale, concava verso l'alto**, e l'**arco inferiore di circonferenza**. Entrambi sono simmetrici rispetto alla retta $x=x_0+d/2$ e giacciono sotto la quota degli estremi.
+
+L'equivalenza riguarda la lunghezza geometrica. Il confronto dinamico considera la discesa in un campo gravitazionale uniforme, senza attrito e con partenza da fermo: a parità di lunghezza, le traiettorie possono avere tempi, velocità e accelerazioni diversi.
 
 ## 2. Brachistocrona
 
@@ -18,7 +20,9 @@ Poiché $d=2\pi r$, la lunghezza è
 
 $$L_c=8r=\frac{4d}{\pi}.$$
 
-## 3. Parabola equivalente
+## 3. Archi di coniche equivalenti
+
+### 3.1. Parabola
 
 Scriviamo
 
@@ -29,8 +33,6 @@ Il parametro adimensionale $\kappa$ coincide con il valore assoluto della penden
 $$L_p=d\int_0^1\sqrt{1+\kappa^2u^2}\,du
 =\frac d2\left(\sqrt{1+\kappa^2}+\frac{\operatorname{arsinh}\kappa}{\kappa}\right).$$
 
-## 4. Definizione esatta della costante
-
 Imponendo $L_p=L_c$ si ottiene
 
 $$\boxed{\sqrt{1+\kappa^2}+\frac{\operatorname{arsinh}\kappa}{\kappa}=\frac8\pi}.$$
@@ -39,25 +41,85 @@ Definiamo la **costante di equivalenza parabolico-cicloidale** come l'unica radi
 
 La funzione integrale $F(k)=\int_0^1\sqrt{1+k^2u^2}\,du$ è continua, strettamente crescente per $k>0$, vale 1 in zero e diverge all'infinito. Poiché $4/\pi>1$, la soluzione esiste ed è unica.
 
-La costante è indipendente da $x_0$, $h$ e $d$.
+La costante $\kappa$ è indipendente da $x_0$, $h$ e $d$ e determina un'unica parabola nella famiglia considerata.
 
-## 5. Valore numerico
+### 3.2. Arco di circonferenza
 
-Calcolo numerico ad alta precisione:
+Poniamo $m=x_0+d/2$. Indichiamo con $\alpha\in(0,\pi/2)$ il semiangolo al centro dell'arco e con $R$ il raggio. La corda AB impone
+
+$$d=2R\sin\alpha,\qquad R=\frac{d}{2\sin\alpha}.$$
+
+Il centro è $O=(m,h+R\cos\alpha)$ e l'arco inferiore si parametrizza come
+
+$$x=m+R\sin\beta,\qquad y=h+R(\cos\alpha-\cos\beta),\qquad -\alpha\leq\beta\leq\alpha.$$
+
+La lunghezza dell'arco è
+
+$$L_a=2R\alpha=d\frac{\alpha}{\sin\alpha}.$$
+
+Imponendo $L_a=L_c$ otteniamo
+
+$$\boxed{\frac{\alpha}{\sin\alpha}=\frac4\pi}.$$
+
+La funzione $\alpha/\sin\alpha$ è strettamente crescente su $(0,\pi/2)$, con limite 1 in zero e valore limite $\pi/2$ all'altro estremo. Infatti, la sua derivata ha numeratore $\sin\alpha-\alpha\cos\alpha>0$. Poiché $1<4/\pi<\pi/2$, esiste un'unica soluzione nell'intervallo considerato.
+
+Anche $\alpha$ è indipendente da $x_0$, $h$ e $d$: la condizione di lunghezza determina un unico arco inferiore di circonferenza. La corrispondente equazione cartesiana è
+
+$$y=h+R\cos\alpha-\sqrt{R^2-(x-m)^2},\qquad x_0\leq x\leq x_0+d.$$
+
+## 4. Valori numerici ed esempio
+
+![Geometria delle traiettorie: brachistocrona, parabola e arco di circonferenza](grafici-coerenti/geometria.svg)
+
+### 4.1. Parametri adimensionali
+
+Per la parabola, il calcolo numerico ad alta precisione fornisce
 
 $$\kappa\approx1.42024002658388143161997877563228876296418618371895667739729.$$
 
-Per $A=(-1,0)$ e $B=(1,0)$, con $d=2$:
+Per l'arco di circonferenza, il semiangolo al centro vale circa
+
+$$\alpha\approx1.174617183998674\ \text{rad}.$$
+
+Le equazioni implicite della sezione 3 definiscono esattamente i due parametri; i valori decimali sono approssimati.
+
+### 4.2. Estremi A=(-1,0) e B=(1,0)
+
+Con $d=2$, la brachistocrona ha raggio $r=1/\pi$ e parametrizzazione
+
+$$x=-1+\frac{\theta-\sin\theta}{\pi},\qquad
+y=-\frac{1-\cos\theta}{\pi},\qquad 0\leq\theta\leq2\pi.$$
+
+La parabola equivalente è
 
 $$y=\frac{\kappa}{2}(x^2-1),\qquad -1\leq x\leq1.$$
 
-Il coefficiente quadratico è circa 0.71012001329194072; il vertice è $(0,-\kappa/2)$, a quota circa -0.71012001329194072. Entrambe le curve hanno lunghezza esatta $8/\pi$.
+Il coefficiente quadratico è circa 0.71012001329194072; il vertice è $(0,-\kappa/2)$, a quota circa -0.71012001329194072.
 
-## 6. Stato della questione
+Per l'arco di circonferenza,
 
-La definizione implicita è esatta; soltanto la rappresentazione decimale è approssimata. Non è stata individuata una forma esplicita mediante costanti note e funzioni elementari, né dimostrata la sua impossibilità. Non è stata accertata l'originalità della costante nella letteratura matematica. Il nome e la normalizzazione adottati sono provvisori.
+$$R=\frac1{\sin\alpha}\approx1.083961278687202,\qquad
+O=(0,R\cos\alpha)\approx(0,0.418296609707985),$$
 
-La telemetria analitica è disponibile in due documenti:
+$$y=R\cos\alpha-\sqrt{R^2-x^2},\qquad -1\leq x\leq1.$$
+
+Il punto più basso è $(0,R(\cos\alpha-1))$, a quota circa -0.665664668979217.
+
+Le tre traiettorie hanno quindi gli stessi estremi e la stessa lunghezza esatta:
+
+$$\boxed{L_c=L_p=L_a=\frac8\pi\approx2.546479089470326}.$$
+
+## 5. Telemetria analitica
+
+Le leggi di velocità, accelerazione e strappo per brachistocrona e parabola sono sviluppate nei documenti:
 
 - [Telemetria analitica nel tempo](telemetria-tempo.md).
 - [Telemetria analitica nello spazio percorso](telemetria-spazio.md).
+
+Lo spazio percorso $s$ è la lunghezza d'arco misurata da A. Nei grafici le coordinate sono espresse in metri e l'accelerazione di gravità è $g=9.81\,\mathrm{m/s^2}$.
+
+## 6. Stato della questione
+
+Le condizioni di equivalenza definiscono esattamente una parabola e un arco inferiore di circonferenza per ogni coppia di estremi alla stessa quota, nelle famiglie descritte. Il termine **coniche** nel titolo indica il quadro generale; i casi trattati in questa nota sono parabola e circonferenza.
+
+Per la costante $\kappa$ non è stata individuata una forma esplicita mediante costanti note e funzioni elementari, né dimostrata la sua impossibilità. Non è stata accertata l'originalità della costante nella letteratura matematica. Il nome «costante di equivalenza parabolico-cicloidale» e la normalizzazione adottati sono provvisori.
