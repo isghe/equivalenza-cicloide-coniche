@@ -1,0 +1,129 @@
+"""Le curve disegnate negli SVG, riportate in grandezze fisiche tramite gli
+assi, soddisfano la geometria e la cinematica. Non usa il generatore."""
+import math
+import re
+import unittest
+from pathlib import Path
+
+import riferimento as r
+
+CARTELLA = Path(__file__).resolve().parents[1] / 'grafici-coerenti'
+CURVE = ('cicloide', 'parabola', 'cerchio')
+NOMI = {'velocita': 'v', 'accelerazione': 'at', 'accelerazione-normale': 'an',
+        'strappo-tangenziale': 'js', 'strappo-vettoriale-tangenziale': 'jt',
+        'strappo-normale': 'jn', 'derivata-accelerazione-normale': 'qn'}
+
+
+def leggi(nome):
+    return (CARTELLA / nome).read_text(encoding='utf-8')
+
+
+def tracciati(svg):
+    return [[(float(x), float(y)) for x, y in re.findall(r'[ML] ([\d.]+) ([\d.]+)', d)]
+            for d in re.findall(r'<path d="([^"]+)"', svg)]
+
+
+def etichette(svg, ancora):
+    """Posizione e valore delle etichette numeriche con un dato allineamento."""
+    trovate = re.findall(
+        r'<text x="([\d.]+)" y="([\d.]+)" text-anchor="%s" font-size="11" ?>(−?[\d.]+)<' % ancora,
+        svg)
+    return [(float(x), float(y), float(v.replace('−', '-'))) for x, y, v in trovate]
+
+
+def asse(coppie):
+    """Trasformazione lineare da pixel a valore, ricavata dalle tacche."""
+    (p0, v0), (p1, v1) = min(coppie), max(coppie)
+    for p, v in coppie:
+        assert abs(v0 + (p - p0) * (v1 - v0) / (p1 - p0) - v) < 1e-3, 'tacche non allineate'
+    return lambda p: v0 + (p - p0) * (v1 - v0) / (p1 - p0)
+
+
+def distanza_cicloide(punto):
+    def distanza(a):
+        return math.dist(punto, r.cicloide(a)[0])
+
+    passo = 2 * math.pi / 400
+    migliore = min((i * passo for i in range(401)), key=distanza)
+    a, b = max(0, migliore - passo), min(2 * math.pi, migliore + passo)
+    for _ in range(60):
+        c, d = a + (b - a) / 3, b - (b - a) / 3
+        if distanza(c) < distanza(d):
+            b = d
+        else:
+            a = c
+    return distanza((a + b) / 2)
+
+
+class Geometria(unittest.TestCase):
+    def test_curve_estremi_e_scala(self):
+        svg = leggi('geometria.svg')
+        cerchi = [(float(x), float(y)) for x, y in
+                  re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)"', svg)]
+        (ax, ay), (bx, by) = cerchi
+        self.assertEqual(ay, by)
+        scala = (bx - ax) / 2
+        centro = (ax + bx) / 2
+
+        def fisico(p):
+            return (p[0] - centro) / scala, (ay - p[1]) / scala
+
+        # Stessa scala sui due assi: le tacche coincidono con i loro valori.
+        for _, y, valore in etichette(svg, 'end'):
+            if valore < 0 and y > ay + 20:
+                self.assertAlmostEqual(fisico((0, y - 4))[1], valore, delta=1e-5)
+        for x, _, valore in etichette(svg, 'middle'):
+            self.assertAlmostEqual(fisico((x, 0))[0], valore, delta=1e-5)
+
+        raggio_y = r.RAGGIO * math.cos(r.ALFA)
+        errori = {
+            'cicloide': distanza_cicloide,
+            'parabola': lambda p: abs(p[1] - r.KAPPA * (p[0] ** 2 - 1) / 2),
+            'cerchio': lambda p: abs(math.hypot(p[0], p[1] - raggio_y) - r.RAGGIO),
+        }
+        curve = tracciati(svg)
+        self.assertEqual(len(curve), 3)
+        for nome, pixel in zip(CURVE, curve):
+            punti = [fisico(p) for p in pixel]
+            with self.subTest(curva=nome):
+                for estremo, atteso in ((punti[0], (-1, 0)), (punti[-1], (1, 0))):
+                    self.assertLess(math.dist(estremo, atteso), 2e-6)
+                self.assertLess(max(errori[nome](p) for p in punti), 3e-6)
+                lunghezza = sum(math.dist(p, q) for p, q in zip(punti, punti[1:]))
+                self.assertAlmostEqual(lunghezza, r.LUNGHEZZA, delta=1e-5)
+
+
+class Telemetria(unittest.TestCase):
+    def test_punti_dei_grafici(self):
+        campioni = {c: r.campioni(c) for c in CURVE}
+        file = sorted(p.name for p in CARTELLA.glob('*.svg') if p.name != 'geometria.svg')
+        self.assertEqual(len(file), 16)
+        for nome in file:
+            svg = leggi(nome)
+            grandezza, variabile = nome[:-4].rsplit('-', 1)
+            asse_x = asse([(x, v) for x, y, v in etichette(svg, 'middle') if y > 270])
+            asse_y = asse([(y - 4.18, v) for _, y, v in etichette(svg, 'end')])
+            curve = tracciati(svg)
+            self.assertEqual(len(curve), 3)
+            for curva, pixel in zip(CURVE, curve):
+                righe = campioni[curva]
+                self.assertEqual(len(pixel), len(righe))
+                for passo, ((px, py), (tempo, percorso, p)) in enumerate(zip(pixel, righe)):
+                    x = tempo if variabile == 'tempo' else percorso
+                    if grandezza == 'spazio':
+                        y = percorso
+                    elif grandezza == 'tempo':
+                        y = tempo
+                    elif 20 <= passo <= len(righe) - 21:
+                        y = r.grandezze(curva, p)[NOMI[grandezza]]
+                    else:
+                        y = None  # vicino agli estremi si controlla solo l'ascissa
+                    scala_y = abs(asse_y(0) - asse_y(1))
+                    with self.subTest(grafico=nome, curva=curva, passo=passo):
+                        self.assertAlmostEqual(asse_x(px), x, delta=2e-3 * abs(asse_x(1) - asse_x(0)))
+                        if y is not None:
+                            self.assertAlmostEqual(asse_y(py), y, delta=2e-3 * scala_y)
+
+
+if __name__ == '__main__':
+    unittest.main()
