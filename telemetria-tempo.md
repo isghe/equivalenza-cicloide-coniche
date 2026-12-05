@@ -31,6 +31,8 @@ Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](RE
     - [7.5.3.1. Brachistocrona e parabola](#7531-brachistocrona-e-parabola)
     - [7.5.3.2. Arco di circonferenza](#7532-arco-di-circonferenza)
   - [7.5.4. Derivata del modulo dell'accelerazione normale](#754-derivata-del-modulo-dellaccelerazione-normale)
+    - [7.5.4.1. Brachistocrona e parabola](#7541-brachistocrona-e-parabola)
+    - [7.5.4.2. Arco di circonferenza](#7542-arco-di-circonferenza)
 
 ### 7.1. Spazio percorso nel tempo sulla brachistocrona
 
@@ -314,6 +316,8 @@ La componente è positiva nella discesa, negativa nella risalita e nulla alla pa
 
 #### 7.5.4. Derivata del modulo dell'accelerazione normale
 
+##### 7.5.4.1. Brachistocrona e parabola
+
 In continuità con la distinzione della sezione 7.5, indichiamo separatamente $q_n=da_n/dt$. Questa grandezza non include il termine $va_\tau/\rho$ e quindi differisce dallo strappo normale vettoriale:
 
 $$q_{n,c}(t)=\frac{g\sqrt{\pi g}}2\cos\left(\frac{\sqrt{\pi g}}2\,t\right),$$
@@ -321,5 +325,13 @@ $$q_{n,c}(t)=\frac{g\sqrt{\pi g}}2\cos\left(\frac{\sqrt{\pi g}}2\,t\right),$$
 $$q_{n,p}(t)=\frac{g\kappa^2\sqrt{g\kappa}\sin\varphi(t)\cos\varphi(t)\left[2+\kappa^2\left(3-\cos^2\varphi(t)\right)\right]}{\left(1+\kappa^2\cos^2\varphi(t)\right)^3}.$$
 
 I domini temporali sono gli stessi delle rispettive componenti vettoriali, con derivate unilaterali agli estremi.
+
+##### 7.5.4.2. Arco di circonferenza
+
+La derivata del modulo dell'accelerazione normale è
+
+$$\boxed{q_{n,a}(t)=-\frac{2g}{R}\,v_a(t)\sin\beta(t)},\qquad 0\leq t\leq t_a.$$
+
+È nulla agli estremi e nel punto più basso, positiva nella discesa e negativa nella risalita. Per la circonferenza vale $j_{n,a}=\tfrac32 q_{n,a}$: il fattore aggiuntivo deriva dalla rotazione dei versori.
 
 ![derivata-accelerazione-normale-tempo.svg](grafici-coerenti/derivata-accelerazione-normale-tempo.svg)
