@@ -6,10 +6,14 @@ Il dominio comune è $0\leq s\leq L=8/\pi$. Le formule sono espresse in unità S
 
 $$\frac{d}{dt}=v(s)\frac{d}{ds}.$$
 
+Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](README.md). L'indice $a$ identifica le sue grandezze; i parametri $\alpha$ e $R$ sono definiti dalla condizione di lunghezza comune $L=8/\pi$.
+
 **Indice**
 
 - [8.1. Parametrizzazione per arco della brachistocrona](#81-parametrizzazione-per-arco-della-brachistocrona)
-- [8.2. Parametrizzazione per arco della parabola](#82-parametrizzazione-per-arco-della-parabola)
+- [8.2. Parametrizzazione per arco di parabola e circonferenza](#82-parametrizzazione-per-arco-di-parabola-e-circonferenza)
+  - [8.2.1. Parabola](#821-parabola)
+  - [8.2.2. Arco di circonferenza](#822-arco-di-circonferenza)
 - [8.3. Velocità nello spazio percorso](#83-velocità-nello-spazio-percorso)
 - [8.4. Accelerazione nello spazio percorso](#84-accelerazione-nello-spazio-percorso)
   - [8.4.1. Accelerazione tangenziale nello spazio percorso](#841-accelerazione-tangenziale-nello-spazio-percorso)
@@ -35,7 +39,9 @@ La funzione inversa della legge $s_c(t)$ dà il tempo trascorso al raggiungiment
 
 $$\boxed{t_c(s)=\frac{2}{\sqrt{\pi g}}\arccos C(s)}.$$
 
-### 8.2. Parametrizzazione per arco della parabola
+### 8.2. Parametrizzazione per arco di parabola e circonferenza
+
+#### 8.2.1. Parabola
 
 Per la parabola $y=\kappa(x^2-1)/2$, definiamo la lunghezza d'arco da A fino alla coordinata $x$:
 
@@ -55,6 +61,25 @@ $$\boxed{t_p(s)=\frac1{\sqrt{g\kappa}}\int_0^{\Phi(s)}\sqrt{1+\kappa^2\cos^2u}\,
 
 Le funzioni $t_c(s)$ e $t_p(s)$ sono le inverse delle rispettive leggi dello spazio percorso nel tempo. I tempi totali sono $t_c(L)=2\sqrt{\pi/g}$ e $t_p(L)$, con $t_c(L)<t_p(L)$.
 
+#### 8.2.2. Arco di circonferenza
+
+Usiamo $\alpha/\sin\alpha=4/\pi$ e $R=1/\sin\alpha$, definiti nel [README](README.md). Poiché la curvatura è costante, l'angolo dipende linearmente dalla lunghezza percorsa:
+
+$$\beta(s)=\frac{s}{R}-\alpha,\qquad
+\Delta(s)=\cos\beta(s)-\cos\alpha,\qquad 0\leq s\leq L=2R\alpha.$$
+
+La posizione è quindi
+
+$$x_a(s)=R\sin\beta(s),\qquad y_a(s)=-R\Delta(s).$$
+
+Il tempo trascorso si ottiene integrando $dt/ds=1/v$:
+
+$$\boxed{t_a(s)=\sqrt{\frac{R}{2g}}\int_{-\alpha}^{\beta(s)}\frac{du}{\sqrt{\cos u-\cos\alpha}}}.$$
+
+Gli integrali impropri agli estremi convergono. È la stessa funzione $H(\beta(s))$ definita nella telemetria nel tempo, inversa della legge $s_a(t)$.
+
+Con $g=9.81\,\mathrm{m/s^2}$, $t_a(L)\approx1.142180878\,\mathrm{s}$, intermedio tra $t_c(L)\approx1.131801925\,\mathrm{s}$ e $t_p(L)\approx1.172769223\,\mathrm{s}$.
+
 ![tempo-spazio.svg](grafici-coerenti/tempo-spazio.svg)
 
 ### 8.3. Velocità nello spazio percorso
@@ -69,6 +94,8 @@ Entrambe sono nulle agli estremi e massime a $s=L/2$, con valori $2\sqrt{g/\pi}$
 ![velocita-spazio.svg](grafici-coerenti/velocita-spazio.svg)
 
 ### 8.4. Accelerazione nello spazio percorso
+
+
 
 #### 8.4.1. Accelerazione tangenziale nello spazio percorso
 
