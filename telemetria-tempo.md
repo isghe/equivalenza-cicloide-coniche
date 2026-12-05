@@ -11,6 +11,7 @@ Consideriamo l'esempio $A=(-1,0)$, $B=(1,0)$, con coordinate in metri, partenza 
   - [7.4.1. Accelerazione tangenziale nel tempo](#741-accelerazione-tangenziale-nel-tempo)
   - [7.4.2. Accelerazione normale nel tempo](#742-accelerazione-normale-nel-tempo)
 - [7.5. Strappo tangenziale nel tempo](#75-strappo-tangenziale-nel-tempo)
+  - [7.5.1. Componente tangenziale dello strappo vettoriale](#751-componente-tangenziale-dello-strappo-vettoriale)
 
 ### 7.1. Spazio percorso nel tempo sulla brachistocrona
 
@@ -161,3 +162,21 @@ j_{s,p}(t_p/2)=-(g\kappa)^{3/2}.$$
 Con $g=9.81\,\mathrm{m/s^2}$, i minimi sono circa $-27.23005\,\mathrm{m/s^3}$ per la brachistocrona e $-52.00512\,\mathrm{m/s^3}$ per la parabola.
 
 ![strappo-tangenziale-tempo.svg](grafici-coerenti/strappo-tangenziale-tempo.svg)
+
+#### 7.5.1. Componente tangenziale dello strappo vettoriale
+
+Poiché la tangente ruota durante il moto, la proiezione $j_\tau=\mathbf j\cdot\mathbf t$ contiene anche un termine dovuto alla curvatura:
+
+$$j_\tau=\frac{da_\tau}{dt}-\frac{v^3}{\rho^2}.$$
+
+Per le due traiettorie si ottengono quindi le formule distinte
+
+$$j_{\tau,c}(t)=-g\sqrt{\pi g}\sin\left(\frac{\sqrt{\pi g}}2\,t\right),$$
+
+$$j_{\tau,p}(t)=-\frac{(g\kappa)^{3/2}(1+\kappa^2)\sin\varphi(t)}{\left(1+\kappa^2\cos^2\varphi(t)\right)^3}.$$
+
+I domini temporali sono gli stessi delle rispettive leggi scalari; agli estremi della cicloide si intendono i limiti dall'interno. Il grafico precedente rappresenta $j_s=da_\tau/dt$.
+
+Il grafico della componente tangenziale dello strappo vettoriale è invece:
+
+![strappo-vettoriale-tangenziale-tempo.svg](grafici-coerenti/strappo-vettoriale-tangenziale-tempo.svg)
