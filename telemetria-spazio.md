@@ -22,6 +22,8 @@ Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](RE
     - [8.4.1.1. Brachistocrona e parabola](#8411-brachistocrona-e-parabola)
     - [8.4.1.2. Arco di circonferenza](#8412-arco-di-circonferenza)
   - [8.4.2. Accelerazione normale nello spazio percorso](#842-accelerazione-normale-nello-spazio-percorso)
+    - [8.4.2.1. Brachistocrona e parabola](#8421-brachistocrona-e-parabola)
+    - [8.4.2.2. Arco di circonferenza](#8422-arco-di-circonferenza)
 - [8.5. Strappo tangenziale nello spazio percorso](#85-strappo-tangenziale-nello-spazio-percorso)
   - [8.5.1. Componente tangenziale dello strappo vettoriale](#851-componente-tangenziale-dello-strappo-vettoriale)
   - [8.5.2. Componente normale dello strappo vettoriale](#852-componente-normale-dello-strappo-vettoriale)
@@ -134,12 +136,22 @@ I valori agli estremi sono $g\sin\alpha$ in A e $-g\sin\alpha$ in B. L'acceleraz
 
 #### 8.4.2. Accelerazione normale nello spazio percorso
 
+##### 8.4.2.1. Brachistocrona e parabola
+
 Il modulo dell'accelerazione normale è $a_n=v^2/\rho$. I raggi di curvatura sono $\rho_c(s)=4Q(s)/\pi$ e $\rho_p(s)=D(s)^{3/2}/\kappa$, da cui
 
 $$\boxed{a_{n,c}(s)=gQ(s)},\qquad
 \boxed{a_{n,p}(s)=\frac{g\kappa^2U(s)^2}{D(s)^{3/2}}}.$$
 
 I moduli sono nulli agli estremi e massimi a $s=L/2$: $g$ per la cicloide e $g\kappa^2$ per la parabola. Alle cuspidi della cicloide la formula indica il limite dall'interno, poiché $\rho_c$ si annulla.
+
+##### 8.4.2.2. Arco di circonferenza
+
+Il raggio di curvatura è $\rho_a=R$, costante. Quindi
+
+$$\boxed{a_{n,a}(s)=\frac{v_a(s)^2}{R}=2g\Delta(s)}.$$
+
+Il modulo è nullo agli estremi e massimo a $s=L/2$, con valore $2g(1-\cos\alpha)$.
 
 ![accelerazione-normale-spazio.svg](grafici-coerenti/accelerazione-normale-spazio.svg)
 
