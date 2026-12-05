@@ -120,6 +120,6 @@ Lo spazio percorso $s$ è la lunghezza d'arco misurata da A. Nei grafici le coor
 
 ## 6. Stato della questione
 
-Le condizioni di equivalenza definiscono esattamente una parabola e un arco inferiore di circonferenza per ogni coppia di estremi alla stessa quota, nelle famiglie descritte. Il termine **coniche** nel titolo indica il quadro generale; i casi trattati in questa nota sono parabola e circonferenza.
+Le condizioni di equivalenza definiscono esattamente una parabola e un arco inferiore di circonferenza per ogni coppia di estremi alla stessa quota, nelle famiglie descritte. Il termine **coniche** nel titolo indica il quadro generale; i casi trattati in questa nota sono parabola e circonferenza, la cui eccentricità è fissata rispettivamente a $e=1$ ed $e=0$. All'interno di ciascuna di queste due famiglie tutte le curve sono simili tra loro, senza un ulteriore parametro libero di forma. Per estendere il confronto a ellissi non circolari ($0<e<1$) o iperboli ($e>1$), occorrerebbe fissare anche l'eccentricità, o un'altra condizione equivalente che ne determini la forma.
 
 Per la costante $\kappa$ non è stata individuata una forma esplicita mediante costanti note e funzioni elementari, né dimostrata la sua impossibilità. Non è stata accertata l'originalità della costante nella letteratura matematica. Il nome «costante di equivalenza parabolico-cicloidale» e la normalizzazione adottati sono provvisori.
