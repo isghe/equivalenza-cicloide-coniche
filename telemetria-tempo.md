@@ -15,6 +15,8 @@ Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](RE
   - [7.3.2. Arco di circonferenza](#732-arco-di-circonferenza)
 - [7.4. Accelerazione nel tempo](#74-accelerazione-nel-tempo)
   - [7.4.1. Accelerazione tangenziale nel tempo](#741-accelerazione-tangenziale-nel-tempo)
+    - [7.4.1.1. Brachistocrona e parabola](#7411-brachistocrona-e-parabola)
+    - [7.4.1.2. Arco di circonferenza](#7412-arco-di-circonferenza)
   - [7.4.2. Accelerazione normale nel tempo](#742-accelerazione-normale-nel-tempo)
 - [7.5. Strappo tangenziale nel tempo](#75-strappo-tangenziale-nel-tempo)
   - [7.5.1. Componente tangenziale dello strappo vettoriale](#751-componente-tangenziale-dello-strappo-vettoriale)
@@ -120,6 +122,8 @@ L'approssimazione numerica usa $g=9.81\,\mathrm{m/s^2}$. Anche per la circonfere
 
 #### 7.4.1. Accelerazione tangenziale nel tempo
 
+##### 7.4.1.1. Brachistocrona e parabola
+
 Derivando la velocità scalare otteniamo l'accelerazione tangenziale $a_{\tau}(t)=dv/dt=d^2s/dt^2$, positiva quando la velocità aumenta e negativa quando diminuisce. L'accelerazione vettoriale totale comprende anche una componente normale, dovuta alla curvatura della traiettoria.
 
 Per la brachistocrona risulta
@@ -144,6 +148,14 @@ $$a_{\tau,p}(0)=\frac{g\kappa}{\sqrt{1+\kappa^2}},\qquad
 a_{\tau,p}(t_p)=-\frac{g\kappa}{\sqrt{1+\kappa^2}}.$$
 
 Agli estremi si intendono le derivate unilaterali relative al tratto da A a B. Nel punto più basso l'accelerazione tangenziale è nulla, mentre la componente normale dell'accelerazione è diversa da zero.
+
+##### 7.4.1.2. Arco di circonferenza
+
+La tangente orientata da A a B è $(\cos\beta,\sin\beta)$ e $d\beta/dt=v_a/R$. La proiezione della gravità lungo la tangente dà
+
+$$\boxed{a_{\tau,a}(t)=-g\sin\beta(t)},\qquad 0\leq t\leq t_a.$$
+
+L'accelerazione tangenziale passa da $g\sin\alpha$ in A a $-g\sin\alpha$ in B, annullandosi nel punto più basso a $t_a/2$. Come per le altre traiettorie, è positiva nella discesa e negativa nella risalita.
 
 ![accelerazione-tempo.svg](grafici-coerenti/accelerazione-tempo.svg)
 
