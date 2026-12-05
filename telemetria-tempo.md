@@ -18,6 +18,8 @@ Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](RE
     - [7.4.1.1. Brachistocrona e parabola](#7411-brachistocrona-e-parabola)
     - [7.4.1.2. Arco di circonferenza](#7412-arco-di-circonferenza)
   - [7.4.2. Accelerazione normale nel tempo](#742-accelerazione-normale-nel-tempo)
+    - [7.4.2.1. Brachistocrona e parabola](#7421-brachistocrona-e-parabola)
+    - [7.4.2.2. Arco di circonferenza](#7422-arco-di-circonferenza)
 - [7.5. Strappo tangenziale nel tempo](#75-strappo-tangenziale-nel-tempo)
   - [7.5.1. Componente tangenziale dello strappo vettoriale](#751-componente-tangenziale-dello-strappo-vettoriale)
   - [7.5.2. Componente normale dello strappo vettoriale](#752-componente-normale-dello-strappo-vettoriale)
@@ -161,6 +163,8 @@ L'accelerazione tangenziale passa da $g\sin\alpha$ in A a $-g\sin\alpha$ in B, a
 
 #### 7.4.2. Accelerazione normale nel tempo
 
+##### 7.4.2.1. Brachistocrona e parabola
+
 L'accelerazione normale è diretta verso il centro di curvatura della traiettoria. Il suo modulo è
 
 $$a_n(t)=\frac{v(t)^2}{\rho(t)},$$
@@ -188,6 +192,14 @@ Entrambi i moduli sono non negativi, nulli agli estremi e massimi nel punto più
 $$a_{n,c}(t_c/2)=g,\qquad a_{n,p}(t_p/2)=g\kappa^2.$$
 
 Con $g=9.81\,\mathrm{m/s^2}$, i massimi sono $9.81\,\mathrm{m/s^2}$ per la brachistocrona e circa $19.78757\,\mathrm{m/s^2}$ per la parabola.
+
+##### 7.4.2.2. Arco di circonferenza
+
+Il raggio di curvatura è costante e uguale a $R$. Ne segue
+
+$$\boxed{a_{n,a}(t)=\frac{v_a(t)^2}{R}=2g\left[\cos\beta(t)-\cos\alpha\right]},\qquad 0\leq t\leq t_a.$$
+
+Il modulo è nullo agli estremi e raggiunge il massimo $2g(1-\cos\alpha)$ nel punto più basso, a $t_a/2$.
 
 ![accelerazione-normale-tempo.svg](grafici-coerenti/accelerazione-normale-tempo.svg)
 
