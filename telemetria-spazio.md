@@ -35,6 +35,8 @@ Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](RE
     - [8.5.3.1. Brachistocrona e parabola](#8531-brachistocrona-e-parabola)
     - [8.5.3.2. Arco di circonferenza](#8532-arco-di-circonferenza)
   - [8.5.4. Derivata del modulo dell'accelerazione normale](#854-derivata-del-modulo-dellaccelerazione-normale)
+    - [8.5.4.1. Brachistocrona e parabola](#8541-brachistocrona-e-parabola)
+    - [8.5.4.2. Arco di circonferenza](#8542-arco-di-circonferenza)
 
 ### 8.1. Parametrizzazione per arco della brachistocrona
 
@@ -227,10 +229,20 @@ La componente è positiva nella discesa e negativa nella risalita. È nulla agli
 
 #### 8.5.4. Derivata del modulo dell'accelerazione normale
 
+##### 8.5.4.1. Brachistocrona e parabola
+
 La grandezza distinta $q_n=da_n/dt=v\,da_n/ds$ è
 
 $$\boxed{q_{n,c}(s)=\frac{g\sqrt{\pi g}}2\,C(s)},\qquad
 \boxed{q_{n,p}(s)=-\frac{g\kappa^2\sqrt{g\kappa}X(s)U(s)\left[2+\kappa^2\left(3-X(s)^2\right)\right]}{D(s)^3}}.$$
+
+##### 8.5.4.2. Arco di circonferenza
+
+La grandezza distinta $q_n=v\,da_n/ds$ vale
+
+$$\boxed{q_{n,a}(s)=-\frac{2g}{R}\,v_a(s)\sin\beta(s)}.$$
+
+Ha gli stessi zeri e lo stesso segno di $j_{n,a}$, con $j_{n,a}=\tfrac32 q_{n,a}$. Tutte le formule circolari di questa sezione valgono su $0\leq s\leq L$, con limiti dall'interno agli estremi, e conservano le unità fisiche delle corrispondenti leggi nel tempo.
 
 ![derivata-accelerazione-normale-spazio.svg](grafici-coerenti/derivata-accelerazione-normale-spazio.svg)
 

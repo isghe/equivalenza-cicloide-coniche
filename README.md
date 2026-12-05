@@ -111,7 +111,7 @@ $$\boxed{L_c=L_p=L_a=\frac8\pi\approx2.546479089470326}.$$
 
 ## 5. Telemetria analitica
 
-Le leggi di velocità, accelerazione e strappo per brachistocrona e parabola sono sviluppate nei documenti:
+Le leggi di spazio percorso, velocità, accelerazione e strappo per brachistocrona, parabola e arco di circonferenza sono sviluppate nei documenti:
 
 - [Telemetria analitica nel tempo](telemetria-tempo.md).
 - [Telemetria analitica nello spazio percorso](telemetria-spazio.md).
