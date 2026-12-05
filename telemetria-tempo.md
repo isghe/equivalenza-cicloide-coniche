@@ -7,6 +7,8 @@ Consideriamo l'esempio $A=(-1,0)$, $B=(1,0)$, con coordinate in metri, partenza 
 - [7.1. Spazio percorso nel tempo sulla brachistocrona](#71-spazio-percorso-nel-tempo-sulla-brachistocrona)
 - [7.2. Spazio percorso nel tempo sulla parabola](#72-spazio-percorso-nel-tempo-sulla-parabola)
 - [7.3. Velocità nel tempo](#73-velocità-nel-tempo)
+- [7.4. Accelerazione nel tempo](#74-accelerazione-nel-tempo)
+  - [7.4.1. Accelerazione tangenziale nel tempo](#741-accelerazione-tangenziale-nel-tempo)
 
 ### 7.1. Spazio percorso nel tempo sulla brachistocrona
 
@@ -67,3 +69,34 @@ v_{p,\max}=v_p(t_p/2)=\sqrt{g\kappa}.$$
 Con $g=9.81\,\mathrm{m/s^2}$, i valori massimi sono circa $3.53419\,\mathrm{m/s}$ per la brachistocrona e $3.73263\,\mathrm{m/s}$ per la parabola.
 
 ![velocita-tempo.svg](grafici-coerenti\velocita-tempo.svg)
+
+### 7.4. Accelerazione nel tempo
+
+#### 7.4.1. Accelerazione tangenziale nel tempo
+
+Derivando la velocità scalare otteniamo l'accelerazione tangenziale $a_{\tau}(t)=dv/dt=d^2s/dt^2$, positiva quando la velocità aumenta e negativa quando diminuisce. L'accelerazione vettoriale totale comprende anche una componente normale, dovuta alla curvatura della traiettoria.
+
+Per la brachistocrona risulta
+
+$$\boxed{a_{\tau,c}(t)=g\cos\left(\frac{\sqrt{\pi g}}2\,t\right)},\qquad
+0\leq t\leq t_c=2\sqrt{\frac\pi g}.$$
+
+Per la parabola, dalla definizione di $T$ ricaviamo
+
+$$\frac{d\varphi}{dt}=\frac{\sqrt{g\kappa}}{\sqrt{1+\kappa^2\cos^2\varphi(t)}}.$$
+
+Derivando $v_p(t)=\sqrt{g\kappa}\sin\varphi(t)$, con $\varphi(t)=T^{-1}(t)$, otteniamo
+
+$$\boxed{a_{\tau,p}(t)=\frac{g\kappa\cos\varphi(t)}{\sqrt{1+\kappa^2\cos^2\varphi(t)}}},\qquad
+0\leq t\leq t_p=T(\pi).$$
+
+Le accelerazioni tangenziali sono positive nella discesa, nulle nel punto più basso (rispettivamente a $t_c/2$ e $t_p/2$) e negative nella risalita. I valori agli estremi sono
+
+$$a_{\tau,c}(0)=g,\qquad a_{\tau,c}(t_c)=-g,$$
+
+$$a_{\tau,p}(0)=\frac{g\kappa}{\sqrt{1+\kappa^2}},\qquad
+a_{\tau,p}(t_p)=-\frac{g\kappa}{\sqrt{1+\kappa^2}}.$$
+
+Agli estremi si intendono le derivate unilaterali relative al tratto da A a B. Nel punto più basso l'accelerazione tangenziale è nulla, mentre la componente normale dell'accelerazione è diversa da zero.
+
+![accelerazione-tempo.svg](grafici-coerenti/accelerazione-tempo.svg)
