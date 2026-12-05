@@ -11,6 +11,8 @@ $$\frac{d}{dt}=v(s)\frac{d}{ds}.$$
 - [8.1. Parametrizzazione per arco della brachistocrona](#81-parametrizzazione-per-arco-della-brachistocrona)
 - [8.2. Parametrizzazione per arco della parabola](#82-parametrizzazione-per-arco-della-parabola)
 - [8.3. Velocità nello spazio percorso](#83-velocità-nello-spazio-percorso)
+- [8.4. Accelerazione nello spazio percorso](#84-accelerazione-nello-spazio-percorso)
+  - [8.4.1. Accelerazione tangenziale nello spazio percorso](#841-accelerazione-tangenziale-nello-spazio-percorso)
 
 ### 8.1. Parametrizzazione per arco della brachistocrona
 
@@ -60,3 +62,16 @@ $$\boxed{v_c(s)=2\sqrt{\frac g\pi}\,Q(s)},\qquad
 Entrambe sono nulle agli estremi e massime a $s=L/2$, con valori $2\sqrt{g/\pi}$ e $\sqrt{g\kappa}$ rispettivamente.
 
 ![velocita-spazio.svg](grafici-coerenti/velocita-spazio.svg)
+
+### 8.4. Accelerazione nello spazio percorso
+
+#### 8.4.1. Accelerazione tangenziale nello spazio percorso
+
+L'accelerazione tangenziale è $a_\tau(s)=v(s)\,dv/ds$. Per le due traiettorie risulta
+
+$$\boxed{a_{\tau,c}(s)=gC(s)},\qquad
+\boxed{a_{\tau,p}(s)=-\frac{g\kappa X(s)}{\sqrt{D(s)}}}.$$
+
+È positiva nella discesa, nulla a $s=L/2$ e negativa nella risalita. I valori estremi sono $\pm g$ per la cicloide e $\pm g\kappa/\sqrt{1+\kappa^2}$ per la parabola, con segno positivo alla partenza. Agli estremi si usano i limiti dall'interno del percorso.
+
+![accelerazione-spazio.svg](grafici-coerenti/accelerazione-spazio.svg)
