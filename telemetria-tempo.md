@@ -10,6 +10,7 @@ Consideriamo l'esempio $A=(-1,0)$, $B=(1,0)$, con coordinate in metri, partenza 
 - [7.4. Accelerazione nel tempo](#74-accelerazione-nel-tempo)
   - [7.4.1. Accelerazione tangenziale nel tempo](#741-accelerazione-tangenziale-nel-tempo)
   - [7.4.2. Accelerazione normale nel tempo](#742-accelerazione-normale-nel-tempo)
+- [7.5. Strappo tangenziale nel tempo](#75-strappo-tangenziale-nel-tempo)
 
 ### 7.1. Spazio percorso nel tempo sulla brachistocrona
 
@@ -133,3 +134,30 @@ $$a_{n,c}(t_c/2)=g,\qquad a_{n,p}(t_p/2)=g\kappa^2.$$
 Con $g=9.81\,\mathrm{m/s^2}$, i massimi sono $9.81\,\mathrm{m/s^2}$ per la brachistocrona e circa $19.78757\,\mathrm{m/s^2}$ per la parabola.
 
 ![accelerazione-normale-tempo.svg](grafici-coerenti/accelerazione-normale-tempo.svg)
+
+### 7.5. Strappo tangenziale nel tempo
+
+Proseguendo la telemetria scalare, definiamo lo strappo scalare lungo la traiettoria come la derivata temporale dell'accelerazione tangenziale:
+
+$$j_s(t)=\frac{da_\tau}{dt}=\frac{d^3s}{dt^3}.$$
+
+Questa grandezza si misura in $\mathrm{m/s^3}$. Su una traiettoria curva va distinta dalla componente tangenziale dello strappo vettoriale $\mathbf j=d\mathbf a/dt$, riportata sotto.
+
+Derivando la formula della sezione 7.4.1, per la brachistocrona otteniamo
+
+$$\boxed{j_{s,c}(t)=-\frac{g\sqrt{\pi g}}2\sin\left(\frac{\sqrt{\pi g}}2\,t\right)},\qquad
+0\leq t\leq t_c=2\sqrt{\frac\pi g}.$$
+
+Per la parabola, usando $\varphi(t)=T^{-1}(t)$ e la sua derivata già definita, risulta
+
+$$\boxed{j_{s,p}(t)=-\frac{(g\kappa)^{3/2}\sin\varphi(t)}{\left(1+\kappa^2\cos^2\varphi(t)\right)^2}},\qquad
+0\leq t\leq t_p=T(\pi).$$
+
+Entrambe le funzioni sono negative nell'intervallo interno: l'accelerazione tangenziale diminuisce durante tutto il percorso. Sono nulle agli estremi (con derivate unilaterali) e raggiungono il minimo nel punto più basso:
+
+$$j_{s,c}(t_c/2)=-\frac{g\sqrt{\pi g}}2,\qquad
+j_{s,p}(t_p/2)=-(g\kappa)^{3/2}.$$
+
+Con $g=9.81\,\mathrm{m/s^2}$, i minimi sono circa $-27.23005\,\mathrm{m/s^3}$ per la brachistocrona e $-52.00512\,\mathrm{m/s^3}$ per la parabola.
+
+![strappo-tangenziale-tempo.svg](grafici-coerenti/strappo-tangenziale-tempo.svg)
