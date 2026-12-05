@@ -74,7 +74,9 @@ $$\boxed{s_p(t)=\frac12\left[
 \sqrt{1+\kappa^2}+\frac{\operatorname{arsinh}\kappa}{\kappa}
 -\cos\varphi(t)\sqrt{1+\kappa^2\cos^2\varphi(t)}
 -\frac{\operatorname{arsinh}(\kappa\cos\varphi(t))}{\kappa}
-\right]},\qquad 0\leq t\leq t_p=T(\pi).$$
+\right]},$$
+
+$$0\leq t\leq t_p=T(\pi).$$
 
 Questa è una rappresentazione esatta tramite l'inversa di un integrale ellittico. Per calcolarla numericamente, si risolve $T(\varphi)=t$ nell'intervallo $[0,\pi]$ e si sostituisce il risultato nella formula di $s_p(t)$.
 
