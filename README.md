@@ -12,6 +12,8 @@ L'equivalenza riguarda la lunghezza geometrica. Il confronto dinamico considera 
 
 Per tutti i valori numerici e i grafici si adotta $g=9.81\,\mathrm{m/s^2}$.
 
+![Geometria delle traiettorie: brachistocrona, parabola e arco di circonferenza](grafici-coerenti/geometria.svg)
+
 ## 2. Brachistocrona
 
 La brachistocrona è un arco completo di cicloide, parametrizzato da
@@ -70,8 +72,6 @@ Anche $\alpha$ è indipendente da $x_0$, $h$ e $d$: la condizione di lunghezza d
 $$y=h+R\cos\alpha-\sqrt{R^2-(x-m)^2},\qquad x_0\leq x\leq x_0+d.$$
 
 ## 4. Valori numerici ed esempio
-
-![Geometria delle traiettorie: brachistocrona, parabola e arco di circonferenza](grafici-coerenti/geometria.svg)
 
 ### 4.1. Parametri adimensionali
 
