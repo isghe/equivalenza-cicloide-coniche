@@ -2,8 +2,8 @@
 
 Uso, dalla radice del progetto (richiede soltanto la libreria standard):
 
-    python genera_grafici.py             riscrive i 17 SVG e stampa i valori
-    python genera_grafici.py --verifica  confronta senza scrivere nulla
+    python scripts/genera_grafici.py             riscrive i 17 SVG e stampa i valori
+    python scripts/genera_grafici.py --verifica  confronta senza scrivere nulla
 
 Le ultime cifre dipendono dalla libreria matematica della piattaforma.
 """
@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 from decimal import Decimal, getcontext
 from pathlib import Path
 
-CARTELLA = Path(__file__).resolve().parent / 'grafici-coerenti'
+CARTELLA = Path(__file__).resolve().parents[1] / 'grafici-coerenti'
 K = 1.42024002658388143162
 G = 9.81
 L = 8 / math.pi
@@ -338,7 +338,7 @@ def stampa_valori(series):
 
 def main(argomenti):
     if argomenti not in ([], ['--verifica']):
-        raise SystemExit('Uso: python genera_grafici.py [--verifica]')
+        raise SystemExit('Uso: python scripts/genera_grafici.py [--verifica]')
     assert float(kappa_decimale()) == K
     validate_math()
     series = data_series()
