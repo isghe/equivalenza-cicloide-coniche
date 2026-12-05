@@ -105,7 +105,7 @@ $$s_c(0)=s_p(0)=s_a(0)=0,\qquad s_c(t_c)=s_a(t_a)=s_p(t_p)=\frac8\pi.$$
 
 I tempi di arrivo sono ordinati come $t_c<t_a<t_p$.
 
-![spazio-tempo.svg](grafici-coerenti\spazio-tempo.svg)
+![spazio-tempo.svg](grafici-coerenti/spazio-tempo.svg)
 
 ### 7.3. Velocità nel tempo
 
@@ -136,7 +136,7 @@ $$\boxed{v_a(t)=\sqrt{2gR\left[\cos\beta(t)-\cos\alpha\right]}},\qquad 0\leq t\l
 - **Arco di circonferenza:** $v_{a,\max}=v_a(t_a/2)=\sqrt{2gR(1-\cos\alpha)}\approx3.61391\,\mathrm{m/s}$.
 - **Parabola:** $v_{p,\max}=v_p(t_p/2)=\sqrt{g\kappa}\approx3.73263\,\mathrm{m/s}$.
 
-![velocita-tempo.svg](grafici-coerenti\velocita-tempo.svg)
+![velocita-tempo.svg](grafici-coerenti/velocita-tempo.svg)
 
 ### 7.4. Accelerazione nel tempo
 
