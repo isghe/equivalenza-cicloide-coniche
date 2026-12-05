@@ -15,6 +15,8 @@ Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](RE
   - [8.2.1. Parabola](#821-parabola)
   - [8.2.2. Arco di circonferenza](#822-arco-di-circonferenza)
 - [8.3. Velocità nello spazio percorso](#83-velocità-nello-spazio-percorso)
+  - [8.3.1. Brachistocrona e parabola](#831-brachistocrona-e-parabola)
+  - [8.3.2. Arco di circonferenza](#832-arco-di-circonferenza)
 - [8.4. Accelerazione nello spazio percorso](#84-accelerazione-nello-spazio-percorso)
   - [8.4.1. Accelerazione tangenziale nello spazio percorso](#841-accelerazione-tangenziale-nello-spazio-percorso)
   - [8.4.2. Accelerazione normale nello spazio percorso](#842-accelerazione-normale-nello-spazio-percorso)
@@ -84,12 +86,22 @@ Con $g=9.81\,\mathrm{m/s^2}$, $t_a(L)\approx1.142180878\,\mathrm{s}$, intermedio
 
 ### 8.3. Velocità nello spazio percorso
 
+#### 8.3.1. Brachistocrona e parabola
+
 Dalla conservazione dell'energia, $v(s)=\sqrt{-2gy(s)}$, si ricavano
 
 $$\boxed{v_c(s)=2\sqrt{\frac g\pi}\,Q(s)},\qquad
 \boxed{v_p(s)=\sqrt{g\kappa}\,U(s)}.$$
 
 Entrambe sono nulle agli estremi e massime a $s=L/2$, con valori $2\sqrt{g/\pi}$ e $\sqrt{g\kappa}$ rispettivamente.
+
+#### 8.3.2. Arco di circonferenza
+
+Con $\beta(s)$ e $\Delta(s)$ definiti nella sezione 8.2.2, la conservazione dell'energia fornisce
+
+$$\boxed{v_a(s)=\sqrt{2gR\Delta(s)}}.$$
+
+Anche questa velocità è nulla agli estremi e massima a $s=L/2$, con valore $\sqrt{2gR(1-\cos\alpha)}\approx3.61391\,\mathrm{m/s}$ per $g=9.81\,\mathrm{m/s^2}$.
 
 ![velocita-spazio.svg](grafici-coerenti/velocita-spazio.svg)
 
