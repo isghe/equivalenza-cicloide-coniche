@@ -17,6 +17,7 @@ $$\frac{d}{dt}=v(s)\frac{d}{ds}.$$
 - [8.5. Strappo tangenziale nello spazio percorso](#85-strappo-tangenziale-nello-spazio-percorso)
   - [8.5.1. Componente tangenziale dello strappo vettoriale](#851-componente-tangenziale-dello-strappo-vettoriale)
   - [8.5.2. Componente normale dello strappo vettoriale](#852-componente-normale-dello-strappo-vettoriale)
+  - [8.5.3. Derivata del modulo dell'accelerazione normale](#853-derivata-del-modulo-dellaccelerazione-normale)
 
 ### 8.1. Parametrizzazione per arco della brachistocrona
 
@@ -121,3 +122,14 @@ $$\boxed{j_{n,c}(s)=g\sqrt{\pi g}\,C(s)},\qquad
 Le componenti sono positive nella discesa, nulle a $s=L/2$ e negative nella risalita. Per la parabola sono nulle anche agli estremi. Per la cicloide i limiti in A e B sono rispettivamente $g\sqrt{\pi g}$ e $-g\sqrt{\pi g}$.
 
 ![strappo-normale-spazio.svg](grafici-coerenti/strappo-normale-spazio.svg)
+
+#### 8.5.3. Derivata del modulo dell'accelerazione normale
+
+La grandezza distinta $q_n=da_n/dt=v\,da_n/ds$ è
+
+$$\boxed{q_{n,c}(s)=\frac{g\sqrt{\pi g}}2\,C(s)},\qquad
+\boxed{q_{n,p}(s)=-\frac{g\kappa^2\sqrt{g\kappa}X(s)U(s)\left[2+\kappa^2\left(3-X(s)^2\right)\right]}{D(s)^3}}.$$
+
+![derivata-accelerazione-normale-spazio.svg](grafici-coerenti/derivata-accelerazione-normale-spazio.svg)
+
+Tutte le accelerazioni sono espresse in $\mathrm{m/s^2}$ e tutti gli strappi in $\mathrm{m/s^3}$. Le componenti vettoriali sono riferite alla tangente orientata da A a B e alla normale principale. Le formule valgono per $0\leq s\leq L$, interpretando i valori alle cuspidi come limiti dall'interno. Le funzioni di velocità, accelerazione normale e strappo tangenziale sono simmetriche rispetto a $L/2$; l'accelerazione tangenziale, lo strappo normale e $q_n$ sono antisimmetrici.
