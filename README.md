@@ -6,6 +6,8 @@
 
 Siano $A=(x_0,h)$ e $B=(x_0+d,h)$, con $d>0$. Determinare la parabola ad asse verticale, concava verso l'alto, passante per A e B e avente la stessa lunghezza d'arco della brachistocrona tra A e B, in assenza di attrito e con partenza da fermo.
 
+![geometria.svg](grafici-coerenti\geometria.svg)
+
 ## 2. Brachistocrona
 
 La brachistocrona è un arco completo di cicloide, parametrizzato da
@@ -45,12 +47,17 @@ Calcolo numerico ad alta precisione:
 
 $$\kappa\approx1.42024002658388143161997877563228876296418618371895667739729.$$
 
-Per A=(0,4), B=(4,4):
+Per $A=(-1,0)$ e $B=(1,0)$, con $d=2$:
 
-$$y=\frac{\kappa}{4}x^2-\kappa x+4.$$
+$$y=\frac{\kappa}{2}(x^2-1),\qquad -1\leq x\leq1.$$
 
-Il coefficiente quadratico è circa 0.35506000664597036; il vertice è $(2,4-\kappa)$, a quota circa 2.57975997341612. Entrambe le curve hanno lunghezza esatta $16/\pi$.
+Il coefficiente quadratico è circa 0.71012001329194072; il vertice è $(0,-\kappa/2)$, a quota circa -0.71012001329194072. Entrambe le curve hanno lunghezza esatta $8/\pi$.
 
 ## 6. Stato della questione
 
 La definizione implicita è esatta; soltanto la rappresentazione decimale è approssimata. Non è stata individuata una forma esplicita mediante costanti note e funzioni elementari, né dimostrata la sua impossibilità. Non è stata accertata l'originalità della costante nella letteratura matematica. Il nome e la normalizzazione adottati sono provvisori.
+
+La telemetria analitica è disponibile in due documenti:
+
+- [Telemetria analitica nel tempo](telemetria-tempo.md).
+- [Telemetria analitica nello spazio percorso](telemetria-spazio.md).
