@@ -25,6 +25,8 @@ Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](RE
     - [7.5.1.1. Brachistocrona e parabola](#7511-brachistocrona-e-parabola)
     - [7.5.1.2. Arco di circonferenza](#7512-arco-di-circonferenza)
   - [7.5.2. Componente tangenziale dello strappo vettoriale](#752-componente-tangenziale-dello-strappo-vettoriale)
+    - [7.5.2.1. Brachistocrona e parabola](#7521-brachistocrona-e-parabola)
+    - [7.5.2.2. Arco di circonferenza](#7522-arco-di-circonferenza)
   - [7.5.3. Componente normale dello strappo vettoriale](#753-componente-normale-dello-strappo-vettoriale)
   - [7.5.4. Derivata del modulo dell'accelerazione normale](#754-derivata-del-modulo-dellaccelerazione-normale)
 
@@ -247,6 +249,8 @@ Anche questa funzione è negativa durante il moto, nulla agli estremi e minima n
 
 #### 7.5.2. Componente tangenziale dello strappo vettoriale
 
+##### 7.5.2.1. Brachistocrona e parabola
+
 Poiché la tangente ruota durante il moto, la proiezione $j_\tau=\mathbf j\cdot\mathbf t$ contiene anche un termine dovuto alla curvatura:
 
 $$j_\tau=\frac{da_\tau}{dt}-\frac{v^3}{\rho^2}.$$
@@ -260,6 +264,14 @@ $$j_{\tau,p}(t)=-\frac{(g\kappa)^{3/2}(1+\kappa^2)\sin\varphi(t)}{\left(1+\kappa
 I domini temporali sono gli stessi delle rispettive leggi scalari; agli estremi della cicloide si intendono i limiti dall'interno. Il grafico precedente rappresenta $j_s=da_\tau/dt$.
 
 Il grafico della componente tangenziale dello strappo vettoriale è invece:
+
+##### 7.5.2.2. Arco di circonferenza
+
+Applicando $j_\tau=j_s-v^3/R^2$ e la legge dell'energia, ricaviamo
+
+$$\boxed{j_{\tau,a}(t)=-\frac{g\,v_a(t)}{R}\left[3\cos\beta(t)-2\cos\alpha\right]},\qquad 0\leq t\leq t_a.$$
+
+La componente è negativa nell'intervallo interno, nulla agli estremi e minima nel punto più basso. Si distingue da $j_{s,a}$ per il contributo dovuto alla rotazione della tangente.
 
 ![strappo-vettoriale-tangenziale-tempo.svg](grafici-coerenti/strappo-vettoriale-tangenziale-tempo.svg)
 
