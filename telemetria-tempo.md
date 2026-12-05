@@ -1,6 +1,6 @@
 ## 7. Telemetria analitica nel tempo
 
-Consideriamo l'esempio $A=(-1,0)$, $B=(1,0)$, con coordinate in metri, partenza da fermo e assenza di attrito. Indichiamo con $g>0$ l'accelerazione di gravità. Le formule seguenti sono espresse in unità SI. Lo spazio $s(t)$ è la lunghezza d'arco percorsa da A, non la coordinata orizzontale $x(t)$; poniamo $t=0$ alla partenza e consideriamo il moto fino al primo arrivo in B.
+Consideriamo l'esempio $A=(-1,0)$, $B=(1,0)$, con coordinate in metri, partenza da fermo e assenza di attrito. Indichiamo con $g>0$ l'accelerazione di gravità; per i valori numerici e i grafici si adotta $g=9.81\,\mathrm{m/s^2}$. Le formule seguenti sono espresse in unità SI. Lo spazio $s(t)$ è la lunghezza d'arco percorsa da A, non la coordinata orizzontale $x(t)$; poniamo $t=0$ alla partenza e consideriamo il moto fino al primo arrivo in B.
 
 Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](README.md). L'indice $a$ identifica le sue grandezze; i parametri $\alpha$ e $R$ sono definiti dalla condizione di lunghezza comune $L=8/\pi$.
 
