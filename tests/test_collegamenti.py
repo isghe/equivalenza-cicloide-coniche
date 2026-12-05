@@ -16,7 +16,10 @@ def contenuto(nome):
 
 
 def collegamenti(testo):
-    return re.findall(r'\]\(([^)\s]+)\)', testo)
+    """Destinazioni in linea, anche fra parentesi angolari, e per riferimento."""
+    in_linea = re.findall(r'\]\(\s*(<[^>\n]*>|[^)\s]+)', testo)
+    per_riferimento = re.findall(r'^ {0,3}\[[^\]^]+\]:\s*(<[^>\n]*>|\S+)', testo, re.M)
+    return [d.strip('<>') for d in in_linea + per_riferimento]
 
 
 class Collegamenti(unittest.TestCase):
