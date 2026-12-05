@@ -29,6 +29,8 @@ Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](RE
     - [8.5.1.1. Brachistocrona e parabola](#8511-brachistocrona-e-parabola)
     - [8.5.1.2. Arco di circonferenza](#8512-arco-di-circonferenza)
   - [8.5.2. Componente tangenziale dello strappo vettoriale](#852-componente-tangenziale-dello-strappo-vettoriale)
+    - [8.5.2.1. Brachistocrona e parabola](#8521-brachistocrona-e-parabola)
+    - [8.5.2.2. Arco di circonferenza](#8522-arco-di-circonferenza)
   - [8.5.3. Componente normale dello strappo vettoriale](#853-componente-normale-dello-strappo-vettoriale)
   - [8.5.4. Derivata del modulo dell'accelerazione normale](#854-derivata-del-modulo-dellaccelerazione-normale)
 
@@ -183,10 +185,20 @@ La funzione è negativa nell'intervallo interno, nulla agli estremi e minima a $
 
 #### 8.5.2. Componente tangenziale dello strappo vettoriale
 
+##### 8.5.2.1. Brachistocrona e parabola
+
 Tenendo conto della rotazione della tangente, $j_\tau=j_s-v^3/\rho^2$, otteniamo
 
 $$\boxed{j_{\tau,c}(s)=-g\sqrt{\pi g}\,Q(s)},\qquad
 \boxed{j_{\tau,p}(s)=-\frac{(g\kappa)^{3/2}(1+\kappa^2)U(s)}{D(s)^3}}.$$
+
+##### 8.5.2.2. Arco di circonferenza
+
+Dalla relazione $j_\tau=j_s-v^3/R^2$, risulta
+
+$$\boxed{j_{\tau,a}(s)=-\frac{g\,v_a(s)}{R}\left[3\cos\beta(s)-2\cos\alpha\right]}.$$
+
+Anche questa componente è negativa nell'intervallo interno, nulla agli estremi e minima a $s=L/2$.
 
 ![strappo-vettoriale-tangenziale-spazio.svg](grafici-coerenti/strappo-vettoriale-tangenziale-spazio.svg)
 
