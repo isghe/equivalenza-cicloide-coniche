@@ -12,6 +12,7 @@ Consideriamo l'esempio $A=(-1,0)$, $B=(1,0)$, con coordinate in metri, partenza 
   - [7.4.2. Accelerazione normale nel tempo](#742-accelerazione-normale-nel-tempo)
 - [7.5. Strappo tangenziale nel tempo](#75-strappo-tangenziale-nel-tempo)
   - [7.5.1. Componente tangenziale dello strappo vettoriale](#751-componente-tangenziale-dello-strappo-vettoriale)
+  - [7.5.2. Componente normale dello strappo vettoriale](#752-componente-normale-dello-strappo-vettoriale)
 
 ### 7.1. Spazio percorso nel tempo sulla brachistocrona
 
@@ -180,3 +181,28 @@ I domini temporali sono gli stessi delle rispettive leggi scalari; agli estremi 
 Il grafico della componente tangenziale dello strappo vettoriale è invece:
 
 ![strappo-vettoriale-tangenziale-tempo.svg](grafici-coerenti/strappo-vettoriale-tangenziale-tempo.svg)
+
+#### 7.5.2. Componente normale dello strappo vettoriale
+
+Lo strappo normale è la componente $j_n=\mathbf j\cdot\mathbf n$ dello strappo vettoriale lungo la normale principale. Derivando $\mathbf a=a_\tau\mathbf t+a_n\mathbf n$ e tenendo conto della rotazione dei versori si ottiene
+
+$$j_n(t)=\frac{da_n}{dt}+\frac{v(t)a_\tau(t)}{\rho(t)}.$$
+
+Si misura in $\mathrm{m/s^3}$ e può avere entrambi i segni, poiché è una componente orientata, non un modulo. Per la brachistocrona risulta
+
+$$\boxed{j_{n,c}(t)=g\sqrt{\pi g}\cos\left(\frac{\sqrt{\pi g}}2\,t\right)},\qquad
+0\leq t\leq t_c=2\sqrt{\frac\pi g}.$$
+
+Per la parabola, usando $\varphi(t)=T^{-1}(t)$ definita nella sezione 7.2, otteniamo
+
+$$\boxed{j_{n,p}(t)=\frac{3g\kappa^2\sqrt{g\kappa}(1+\kappa^2)\sin\varphi(t)\cos\varphi(t)}{\left(1+\kappa^2\cos^2\varphi(t)\right)^3}},\qquad
+0\leq t\leq t_p=T(\pi).$$
+
+Entrambe le componenti sono positive durante la discesa, nulle nel punto più basso e negative durante la risalita. Sono antisimmetriche rispetto a metà del rispettivo tempo di percorrenza. Per la parabola lo strappo normale è nullo anche alla partenza e all'arrivo. Per la cicloide, alle cuspidi si intendono invece i limiti dall'interno:
+
+$$j_{n,c}(0^+)=g\sqrt{\pi g},\qquad
+j_{n,c}(t_c^-)=-g\sqrt{\pi g}.$$
+
+Con $g=9.81\,\mathrm{m/s^2}$, tali limiti valgono circa $\pm54.46010\,\mathrm{m/s^3}$.
+
+![strappo-normale-tempo.svg](grafici-coerenti/strappo-normale-tempo.svg)
