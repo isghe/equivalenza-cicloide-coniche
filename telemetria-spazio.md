@@ -19,6 +19,8 @@ Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](RE
   - [8.3.2. Arco di circonferenza](#832-arco-di-circonferenza)
 - [8.4. Accelerazione nello spazio percorso](#84-accelerazione-nello-spazio-percorso)
   - [8.4.1. Accelerazione tangenziale nello spazio percorso](#841-accelerazione-tangenziale-nello-spazio-percorso)
+    - [8.4.1.1. Brachistocrona e parabola](#8411-brachistocrona-e-parabola)
+    - [8.4.1.2. Arco di circonferenza](#8412-arco-di-circonferenza)
   - [8.4.2. Accelerazione normale nello spazio percorso](#842-accelerazione-normale-nello-spazio-percorso)
 - [8.5. Strappo tangenziale nello spazio percorso](#85-strappo-tangenziale-nello-spazio-percorso)
   - [8.5.1. Componente tangenziale dello strappo vettoriale](#851-componente-tangenziale-dello-strappo-vettoriale)
@@ -111,12 +113,22 @@ Anche questa velocità è nulla agli estremi e massima a $s=L/2$, con valore $\s
 
 #### 8.4.1. Accelerazione tangenziale nello spazio percorso
 
+##### 8.4.1.1. Brachistocrona e parabola
+
 L'accelerazione tangenziale è $a_\tau(s)=v(s)\,dv/ds$. Per le due traiettorie risulta
 
 $$\boxed{a_{\tau,c}(s)=gC(s)},\qquad
 \boxed{a_{\tau,p}(s)=-\frac{g\kappa X(s)}{\sqrt{D(s)}}}.$$
 
 È positiva nella discesa, nulla a $s=L/2$ e negativa nella risalita. I valori estremi sono $\pm g$ per la cicloide e $\pm g\kappa/\sqrt{1+\kappa^2}$ per la parabola, con segno positivo alla partenza. Agli estremi si usano i limiti dall'interno del percorso.
+
+##### 8.4.1.2. Arco di circonferenza
+
+Dalla proiezione della gravità sulla tangente, oppure da $a_\tau=v\,dv/ds$, otteniamo
+
+$$\boxed{a_{\tau,a}(s)=-g\sin\beta(s)}.$$
+
+I valori agli estremi sono $g\sin\alpha$ in A e $-g\sin\alpha$ in B. L'accelerazione tangenziale si annulla a $s=L/2$ ed è antisimmetrica rispetto a metà percorso.
 
 ![accelerazione-spazio.svg](grafici-coerenti/accelerazione-spazio.svg)
 
