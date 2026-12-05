@@ -1,0 +1,50 @@
+## 8. Telemetria analitica nello spazio percorso
+
+Consideriamo $A=(-1,0)$ e $B=(1,0)$, con coordinate in metri, partenza da fermo e assenza di attrito. Usiamo la stessa costante $\kappa$ del [README](README.md) e le stesse grandezze della [telemetria nel tempo](telemetria-tempo.md), ma espresse in funzione dello spazio percorso $s$, cioè della lunghezza d'arco misurata da A. Non si tratta della coordinata orizzontale $x$.
+
+Il dominio comune è $0\leq s\leq L=8/\pi$. Le formule sono espresse in unità SI; nei grafici $g=9.81\,\mathrm{m/s^2}$. Velocità, accelerazione e strappo mantengono le loro definizioni come derivate rispetto al tempo: cambia soltanto la variabile con cui li rappresentiamo. Nell'interno del percorso vale la regola
+
+$$\frac{d}{dt}=v(s)\frac{d}{ds}.$$
+
+**Indice**
+
+- [8.1. Parametrizzazione per arco della brachistocrona](#81-parametrizzazione-per-arco-della-brachistocrona)
+- [8.2. Parametrizzazione per arco della parabola](#82-parametrizzazione-per-arco-della-parabola)
+
+### 8.1. Parametrizzazione per arco della brachistocrona
+
+Il raggio della cicloide è $r=1/\pi$ e lo spazio percorso è $s=4r[1-\cos(\theta/2)]$. Definiamo
+
+$$C(s)=1-\frac{\pi s}{4},\qquad Q(s)=\sqrt{1-C(s)^2}.$$
+
+Poiché $0\leq\theta/2\leq\pi$, l'inversione è univoca:
+
+$$\theta(s)=2\arccos C(s),\qquad
+x_c(s)=-1+\frac{\theta(s)-\sin\theta(s)}\pi,\qquad
+y_c(s)=-\frac{2Q(s)^2}\pi.$$
+
+La funzione inversa della legge $s_c(t)$ dà il tempo trascorso al raggiungimento dello spazio $s$:
+
+$$\boxed{t_c(s)=\frac{2}{\sqrt{\pi g}}\arccos C(s)}.$$
+
+### 8.2. Parametrizzazione per arco della parabola
+
+Per la parabola $y=\kappa(x^2-1)/2$, definiamo la lunghezza d'arco da A fino alla coordinata $x$:
+
+$$S(x)=\int_{-1}^{x}\sqrt{1+\kappa^2u^2}\,du
+=\frac12\left[x\sqrt{1+\kappa^2x^2}+\frac{\operatorname{arsinh}(\kappa x)}\kappa
++\sqrt{1+\kappa^2}+\frac{\operatorname{arsinh}\kappa}{\kappa}\right].$$
+
+La funzione $S$ è strettamente crescente su $[-1,1]$, con $S(-1)=0$ e $S(1)=L$. Esiste quindi l'inversa
+
+$$X(s)=S^{-1}(s),\qquad D(s)=1+\kappa^2X(s)^2,\qquad U(s)=\sqrt{1-X(s)^2}.$$
+
+La posizione è $x_p(s)=X(s)$, $y_p(s)=\kappa[X(s)^2-1]/2$. Per valutare le formule basta risolvere numericamente $S(X)=s$ in $[-1,1]$; per simmetria $X(L-s)=-X(s)$ e $X(L/2)=0$.
+
+Ponendo $\Phi(s)=\arccos[-X(s)]$, il tempo trascorso è
+
+$$\boxed{t_p(s)=\frac1{\sqrt{g\kappa}}\int_0^{\Phi(s)}\sqrt{1+\kappa^2\cos^2u}\,du}.$$
+
+Le funzioni $t_c(s)$ e $t_p(s)$ sono le inverse delle rispettive leggi dello spazio percorso nel tempo. I tempi totali sono $t_c(L)=2\sqrt{\pi/g}$ e $t_p(L)$, con $t_c(L)<t_p(L)$.
+
+![tempo-spazio.svg](grafici-coerenti/tempo-spazio.svg)
