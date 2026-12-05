@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="576pt" height="360pt" viewBox="0 0 576 360">
 <title>Velocità nel tempo</title>
-<desc>Velocità nel tempo. Confronto tra brachistocrona, parabola e arco inferiore di circonferenza da A=(-1,0) m a B=(1,0) m; lunghezza comune 8/pi m, g=9.81 m/s^2; partenza da fermo, senza attrito. Ogni curva termina al primo arrivo in B. Lo spazio è la lunghezza d'arco percorsa, non la coordinata orizzontale.</desc>
+<desc>Velocità nel tempo. Confronto tra brachistocrona, parabola e arco inferiore di circonferenza da A=(-1,0) m a B=(1,0) m; lunghezza comune 8/pi m, g=9.81 m/s^2; partenza da fermo, senza attrito. Ogni curva termina al primo arrivo in B.</desc>
 <rect width="576" height="360" fill="white"/>
 <g font-family="DejaVu Sans, Arial, sans-serif" fill="black">
 <text x="305.2800" y="25.2000" text-anchor="middle" font-size="13.2" >Velocità nel tempo</text>
