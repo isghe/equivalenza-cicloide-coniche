@@ -15,6 +15,7 @@ $$\frac{d}{dt}=v(s)\frac{d}{ds}.$$
   - [8.4.1. Accelerazione tangenziale nello spazio percorso](#841-accelerazione-tangenziale-nello-spazio-percorso)
   - [8.4.2. Accelerazione normale nello spazio percorso](#842-accelerazione-normale-nello-spazio-percorso)
 - [8.5. Strappo tangenziale nello spazio percorso](#85-strappo-tangenziale-nello-spazio-percorso)
+  - [8.5.1. Componente tangenziale dello strappo vettoriale](#851-componente-tangenziale-dello-strappo-vettoriale)
 
 ### 8.1. Parametrizzazione per arco della brachistocrona
 
@@ -99,3 +100,12 @@ $$\boxed{j_{s,c}(s)=-\frac{g\sqrt{\pi g}}2\,Q(s)},\qquad
 Entrambe le funzioni sono negative nell'intervallo interno, nulle agli estremi e minime a $s=L/2$.
 
 ![strappo-tangenziale-spazio.svg](grafici-coerenti/strappo-tangenziale-spazio.svg)
+
+#### 8.5.1. Componente tangenziale dello strappo vettoriale
+
+Tenendo conto della rotazione della tangente, $j_\tau=j_s-v^3/\rho^2$, otteniamo
+
+$$\boxed{j_{\tau,c}(s)=-g\sqrt{\pi g}\,Q(s)},\qquad
+\boxed{j_{\tau,p}(s)=-\frac{(g\kappa)^{3/2}(1+\kappa^2)U(s)}{D(s)^3}}.$$
+
+![strappo-vettoriale-tangenziale-spazio.svg](grafici-coerenti/strappo-vettoriale-tangenziale-spazio.svg)
