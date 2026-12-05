@@ -2,7 +2,7 @@
 
 Uso, dalla radice del progetto (richiede soltanto la libreria standard):
 
-    python genera_grafici.py             riscrive i 16 grafici di telemetria e stampa i valori
+    python genera_grafici.py             riscrive i 17 SVG e stampa i valori
     python genera_grafici.py --verifica  confronta senza scrivere nulla
 
 Le ultime cifre dipendono dalla libreria matematica della piattaforma.
@@ -27,28 +27,12 @@ for _ in range(80):
 ALPHA = (lo + hi) / 2
 R = 1 / math.sin(ALPHA)
 CA = math.cos(ALPHA)
-TC = 2 * math.sqrt(math.pi / G)
 NS = {'s': 'http://www.w3.org/2000/svg'}
 
 
 def arc_parabola(x):
     return .5 * (x * math.sqrt(1 + K*K*x*x) + math.asinh(K*x)/K
                  + math.sqrt(1+K*K) + math.asinh(K)/K)
-
-
-def inverse_parabola(s):
-    if s <= 0:
-        return -1.0
-    if s >= L:
-        return 1.0
-    low, high = -1.0, 1.0
-    for _ in range(55):
-        x = (low + high) / 2
-        if arc_parabola(x) < s:
-            low = x
-        else:
-            high = x
-    return (low + high) / 2
 
 
 def delta_circle(beta):
@@ -244,6 +228,80 @@ def grafici_telemetria(series):
             yield file, make_svg(file, titolo, mode, index, series)
 
 
+def geometria():
+    """Le tre traiettorie, con la stessa scala sui due assi."""
+    scala = 426 / 2.6
+    y0 = 67 + .17 * scala
+    X = lambda x: 288 + scala * x
+    Y = lambda y: y0 - scala * y
+    alto, basso = Y(.17), Y(-1.02)
+    griglia = 'stroke="#b0b0b0" opacity=".22" />'
+
+    def testo(x, y, valore, ancora='middle', corpo=11):
+        return f'<text x="{x:.4f}" y="{y:.4f}" text-anchor="{ancora}" font-size="{corpo}">{valore}</text>'
+
+    def segmento(x1, y1, x2, y2, stile):
+        return f'<line x1="{x1:.4f}" y1="{y1:.4f}" x2="{x2:.4f}" y2="{y2:.4f}" {stile}'
+
+    parti = [
+        "<?xml version='1.0' encoding='utf-8'?>",
+        '<svg xmlns="http://www.w3.org/2000/svg" width="576pt" height="360pt" viewBox="0 0 576 360">',
+        '<title>Geometria delle traiettorie</title><desc>Traiettorie da A=(-1, 0) a B=(1, 0): '
+        'brachistocrona (blu), parabola (arancione), arco inferiore di circonferenza (verde). '
+        'Raggio circolare R=1/sin(alpha), alpha/sin(alpha)=4/pi. Lunghezza comune esatta 8/pi. '
+        'Assi con la stessa scala.</desc>',
+        '<rect width="576" height="360" fill="white" />',
+        '<g font-family="DejaVu Sans, Arial, sans-serif" fill="#000">',
+        testo(288, 31, 'Geometria delle traiettorie', corpo=13.2),
+    ]
+    # Le etichette -1 e 1 stanno all'esterno degli estremi, per non essere coperte.
+    for x, etichetta, scarto, ancora in [(-1, '−1', -12, 'end'), (-.5, '−0.5', 0, 'middle'),
+                                         (0, '0', 0, 'middle'), (.5, '0.5', 0, 'middle'),
+                                         (1, '1', 12, 'start')]:
+        parti.append(segmento(X(x), basso, X(x), alto, griglia))
+        parti.append(testo(X(x) + scarto, y0 + 17, etichetta, ancora))
+    for y, etichetta in [(-1, '−1'), (-.75, '−0.75'), (-.5, '−0.5'), (-.25, '−0.25'), (0, None)]:
+        parti.append(segmento(75, Y(y), 501, Y(y), griglia))
+        if etichetta:
+            parti.append(testo(280, Y(y) + 4, etichetta, 'end'))
+    parti.append(segmento(75, y0, 501, y0, 'stroke="black" />'))
+    parti.append(segmento(288, basso, 288, alto, 'stroke="black" />'))
+
+    cicloide = [(-1 + (a - math.sin(a)) / math.pi, -(1 - math.cos(a)) / math.pi)
+                for a in (2 * math.pi * i / 800 for i in range(801))]
+    parabola = [(x, K * (x * x - 1) / 2) for x in (-1 + 2 * i / 800 for i in range(801))]
+    cerchio = [(R * math.sin(b), R * (CA - math.cos(b)))
+               for b in (-ALPHA + 2 * ALPHA * i / 1200 for i in range(1201))]
+    tracciati = [
+        '<path d="M ' + ' L '.join(f'{X(x):.4f} {Y(y):.4f}' for x, y in punti)
+        + f'" fill="none" stroke="{colore}" stroke-width="2" />'
+        for punti, colore in zip([cicloide, parabola, cerchio], ['#1f77b4', '#ff7f0e', '#2ca02c'])
+    ]
+    parti += tracciati[:2]
+    parti.append(tracciati[2] + f'<circle cx="{X(-1):.4f}" cy="{y0:.4f}" r="3" />')
+    parti += [
+        testo(X(-1), y0 - 12, 'A (−1, 0)'),
+        f'<circle cx="{X(1):.4f}" cy="{y0:.4f}" r="3" />',
+        testo(X(1), y0 - 12, 'B (1, 0)'),
+        testo(513, y0 + 4, 'X'),
+        testo(298, 71, 'Y', 'start'),
+        '<line x1="94" y1="315" x2="119" y2="315" stroke="#1f77b4" stroke-width="2" />',
+        testo(127, 319, 'Brachistocrona', 'start').replace('x="127.0000"', 'x="127"'),
+        '<line x1="247" y1="315" x2="272" y2="315" stroke="#ff7f0e" stroke-width="2" />',
+        testo(280, 319, 'Parabola', 'start').replace('x="280.0000"', 'x="280"'),
+        '<line x1="361" y1="315" x2="386" y2="315" stroke="#2ca02c" stroke-width="2" />'
+        '<text x="394" y="319" text-anchor="start" font-size="11">Circonferenza</text>'
+        + testo(288, 351, 'κ = 1.420240026584  •  Lunghezza comune: 8/π m', corpo=10),
+        '</g></svg>',
+    ]
+    return chr(10).join(parti)
+
+
+def grafici(series):
+    yield 'geometria.svg', geometria()
+    yield from grafici_telemetria(series)
+
+
 def kappa_decimale(cifre=60):
     """Radice di sqrt(1+k^2) + arsinh(k)/k = 8/pi in aritmetica decimale."""
     getcontext().prec = cifre + 20
@@ -286,7 +344,7 @@ def main(argomenti):
     series = data_series()
     diversi = 0
     totale = 0
-    for file, testo in grafici_telemetria(series):
+    for file, testo in grafici(series):
         totale += 1
         percorso = CARTELLA / file
         dati = testo.encode('utf-8')
