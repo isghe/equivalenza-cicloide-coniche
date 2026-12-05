@@ -20,10 +20,13 @@ Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](RE
   - [7.4.2. Accelerazione normale nel tempo](#742-accelerazione-normale-nel-tempo)
     - [7.4.2.1. Brachistocrona e parabola](#7421-brachistocrona-e-parabola)
     - [7.4.2.2. Arco di circonferenza](#7422-arco-di-circonferenza)
-- [7.5. Strappo tangenziale nel tempo](#75-strappo-tangenziale-nel-tempo)
-  - [7.5.1. Componente tangenziale dello strappo vettoriale](#751-componente-tangenziale-dello-strappo-vettoriale)
-  - [7.5.2. Componente normale dello strappo vettoriale](#752-componente-normale-dello-strappo-vettoriale)
-  - [7.5.3. Derivata del modulo dell'accelerazione normale](#753-derivata-del-modulo-dellaccelerazione-normale)
+- [7.5. Strappo nel tempo](#75-strappo-nel-tempo)
+  - [7.5.1. Strappo scalare nel tempo](#751-strappo-scalare-nel-tempo)
+    - [7.5.1.1. Brachistocrona e parabola](#7511-brachistocrona-e-parabola)
+    - [7.5.1.2. Arco di circonferenza](#7512-arco-di-circonferenza)
+  - [7.5.2. Componente tangenziale dello strappo vettoriale](#752-componente-tangenziale-dello-strappo-vettoriale)
+  - [7.5.3. Componente normale dello strappo vettoriale](#753-componente-normale-dello-strappo-vettoriale)
+  - [7.5.4. Derivata del modulo dell'accelerazione normale](#754-derivata-del-modulo-dellaccelerazione-normale)
 
 ### 7.1. Spazio percorso nel tempo sulla brachistocrona
 
@@ -203,7 +206,11 @@ Il modulo è nullo agli estremi e raggiunge il massimo $2g(1-\cos\alpha)$ nel pu
 
 ![accelerazione-normale-tempo.svg](grafici-coerenti/accelerazione-normale-tempo.svg)
 
-### 7.5. Strappo tangenziale nel tempo
+### 7.5. Strappo nel tempo
+
+#### 7.5.1. Strappo scalare nel tempo
+
+##### 7.5.1.1. Brachistocrona e parabola
 
 Proseguendo la telemetria scalare, definiamo lo strappo scalare lungo la traiettoria come la derivata temporale dell'accelerazione tangenziale:
 
@@ -228,9 +235,17 @@ j_{s,p}(t_p/2)=-(g\kappa)^{3/2}.$$
 
 Con $g=9.81\,\mathrm{m/s^2}$, i minimi sono circa $-27.23005\,\mathrm{m/s^3}$ per la brachistocrona e $-52.00512\,\mathrm{m/s^3}$ per la parabola.
 
+##### 7.5.1.2. Arco di circonferenza
+
+Derivando $a_{\tau,a}=-g\sin\beta$ e usando $d\beta/dt=v_a/R$, otteniamo
+
+$$\boxed{j_{s,a}(t)=-\frac{g}{R}\,v_a(t)\cos\beta(t)},\qquad 0\leq t\leq t_a.$$
+
+Anche questa funzione è negativa durante il moto, nulla agli estremi e minima nel punto più basso, con valore $-g v_{a,\max}/R$.
+
 ![strappo-tangenziale-tempo.svg](grafici-coerenti/strappo-tangenziale-tempo.svg)
 
-#### 7.5.1. Componente tangenziale dello strappo vettoriale
+#### 7.5.2. Componente tangenziale dello strappo vettoriale
 
 Poiché la tangente ruota durante il moto, la proiezione $j_\tau=\mathbf j\cdot\mathbf t$ contiene anche un termine dovuto alla curvatura:
 
@@ -248,7 +263,7 @@ Il grafico della componente tangenziale dello strappo vettoriale è invece:
 
 ![strappo-vettoriale-tangenziale-tempo.svg](grafici-coerenti/strappo-vettoriale-tangenziale-tempo.svg)
 
-#### 7.5.2. Componente normale dello strappo vettoriale
+#### 7.5.3. Componente normale dello strappo vettoriale
 
 Lo strappo normale è la componente $j_n=\mathbf j\cdot\mathbf n$ dello strappo vettoriale lungo la normale principale. Derivando $\mathbf a=a_\tau\mathbf t+a_n\mathbf n$ e tenendo conto della rotazione dei versori si ottiene
 
@@ -273,7 +288,7 @@ Con $g=9.81\,\mathrm{m/s^2}$, tali limiti valgono circa $\pm54.46010\,\mathrm{m/
 
 ![strappo-normale-tempo.svg](grafici-coerenti/strappo-normale-tempo.svg)
 
-#### 7.5.3. Derivata del modulo dell'accelerazione normale
+#### 7.5.4. Derivata del modulo dell'accelerazione normale
 
 In continuità con la distinzione della sezione 7.5, indichiamo separatamente $q_n=da_n/dt$. Questa grandezza non include il termine $va_\tau/\rho$ e quindi differisce dallo strappo normale vettoriale:
 
