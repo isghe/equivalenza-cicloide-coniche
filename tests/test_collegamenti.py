@@ -1,0 +1,43 @@
+"""Collegamenti, immagini e ancore dei documenti."""
+import re
+import unittest
+from pathlib import Path
+
+RADICE = Path(__file__).resolve().parents[1]
+DOCUMENTI = ('README.md', 'telemetria-tempo.md', 'telemetria-spazio.md')
+
+
+def ancora(titolo):
+    return ''.join(c for c in titolo.lower() if c.isalnum() or c in ' -_').replace(' ', '-')
+
+
+def contenuto(nome):
+    return (RADICE / nome).read_text(encoding='utf-8')
+
+
+def collegamenti(testo):
+    return re.findall(r'\]\(([^)\s]+)\)', testo)
+
+
+class Collegamenti(unittest.TestCase):
+    def test_destinazioni(self):
+        for nome in DOCUMENTI:
+            testo = contenuto(nome)
+            ancore = {ancora(t) for t in re.findall(r'^#{1,6} (.+)$', testo, re.M)}
+            for destinazione in collegamenti(testo):
+                with self.subTest(documento=nome, destinazione=destinazione):
+                    self.assertNotIn('\\', destinazione)
+                    if destinazione.startswith('#'):
+                        self.assertIn(destinazione[1:], ancore)
+                    elif not destinazione.startswith(('http:', 'https:')):
+                        self.assertTrue((RADICE / destinazione).is_file())
+
+    def test_ogni_grafico_e_citato(self):
+        citati = {d for nome in DOCUMENTI for d in collegamenti(contenuto(nome))}
+        for grafico in (RADICE / 'grafici-coerenti').glob('*.svg'):
+            with self.subTest(grafico=grafico.name):
+                self.assertIn('grafici-coerenti/' + grafico.name, citati)
+
+
+if __name__ == '__main__':
+    unittest.main()
