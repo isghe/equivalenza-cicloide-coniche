@@ -2,6 +2,7 @@
 import math
 import re
 import unittest
+from decimal import ROUND_DOWN, ROUND_HALF_EVEN, Decimal, localcontext
 from pathlib import Path
 
 import riferimento as r
@@ -15,25 +16,65 @@ def pubblicati(nome):
     return re.findall(r'-?\d+\.\d{5,}', testo)
 
 
+def kappa_decimale():
+    """Metodo delle secanti, con pi dalla formula di Eulero."""
+    def arcotangente_inverso(n):
+        potenza = somma = Decimal(1) / n
+        k = 1
+        while abs(potenza) > Decimal(10) ** -85:
+            potenza *= -Decimal(1) / (n * n)
+            k += 2
+            somma += potenza / k
+        return somma
+
+    pi = 4 * (arcotangente_inverso(2) + arcotangente_inverso(3))
+
+    def scarto(k):
+        radice = (1 + k * k).sqrt()
+        return radice + (k + radice).ln() / k - 8 / pi
+
+    a, b = Decimal('1.4'), Decimal('1.45')
+    fa, fb = scarto(a), scarto(b)
+    while abs(b - a) > Decimal(10) ** -75 and fa != fb:
+        a, b, fa = b, b - fb * (b - a) / (fb - fa), fb
+        fb = scarto(b)
+    return b
+
+
 class NumeriPubblicati(unittest.TestCase):
     def confronta(self, nome, attesi):
         trovati = pubblicati(nome)
         self.assertEqual(len(trovati), len(attesi), f'{nome}: {trovati}')
         for posizione, (scritto, valore) in enumerate(zip(trovati, attesi), 1):
             decimali = len(scritto.split('.')[1])
-            # Un'unità sull'ultima cifra, fino alla precisione dei numeri macchina.
-            tolleranza = 10 ** -min(decimali, 14)
-            if decimali <= 5:
-                # I massimi cercati numericamente hanno un errore relativo.
-                tolleranza += 2e-7 * abs(valore)
             with self.subTest(documento=nome, posizione=posizione, scritto=scritto):
-                self.assertLessEqual(abs(float(scritto) - valore), tolleranza)
+                if valore is None:
+                    continue  # kappa: controllata a parte, cifra per cifra
+                if decimali <= 12:
+                    self.assertEqual(scritto, f'{valore:.{decimali}f}')
+                else:
+                    # Oltre la dodicesima cifra decide la precisione di macchina.
+                    self.assertLessEqual(abs(float(scritto) - valore), 2e-15)
+
+    def test_kappa_tutte_le_cifre(self):
+        scritto = pubblicati('README.md')[0]
+        with localcontext() as contesto:
+            contesto.prec = 90
+            atteso = kappa_decimale()
+            cifre = Decimal(1).scaleb(-len(scritto.split('.')[1]))
+            ammessi = {str(atteso.quantize(cifre, rounding=modo))
+                       for modo in (ROUND_DOWN, ROUND_HALF_EVEN)}
+        self.assertIn(scritto, ammessi)
+
+    def test_g_dichiarato(self):
+        testo = (RADICE / 'README.md').read_text(encoding='utf-8')
+        self.assertEqual(re.findall(r'g=(\d+(?:\.\d+)?)', testo), [str(r.G)])
 
     def test_readme(self):
         t = r.tempi()
         profondita = -r.KAPPA / 2
         self.confronta('README.md', [
-            r.KAPPA, r.ALFA, r.KAPPA / 2, profondita, r.RAGGIO,
+            None, r.ALFA, r.KAPPA / 2, profondita, r.RAGGIO,
             r.RAGGIO * math.cos(r.ALFA), r.RAGGIO * (math.cos(r.ALFA) - 1), r.LUNGHEZZA,
             t['cicloide'], t['cerchio'], t['parabola']])
 

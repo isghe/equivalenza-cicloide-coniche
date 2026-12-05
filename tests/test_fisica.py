@@ -26,7 +26,7 @@ class LeggiFisiche(unittest.TestCase):
         for _, curva, _ in CASI:
             punto, a, b = r.CURVE[curva]
             passo = (b - a) / 20000
-            punti = [punto(a + i * passo) for i in range(20001)]
+            punti = [punto(a + i * passo)[0] for i in range(20001)]
             lunghezza = sum(math.dist(p, q) for p, q in zip(punti, punti[1:]))
             with self.subTest(curva=curva):
                 self.assertAlmostEqual(lunghezza, r.LUNGHEZZA, delta=1e-7)
@@ -41,7 +41,16 @@ class LeggiFisiche(unittest.TestCase):
                     with self.subTest(curva=curva, grandezza=nome, phi=round(phi, 3)):
                         self.assertAlmostEqual(
                             calcolati[nome], attesi[nome],
-                            delta=2e-6 * max(1, abs(attesi[nome])))
+                            delta=1e-9 * max(1, abs(attesi[nome])))
+
+    def test_tempi_e_percorso_intermedi(self):
+        for (indice, curva, _), righe in zip(CASI, g.data_series()):
+            attesi = r.campioni(curva)
+            self.assertEqual(len(righe), len(attesi))
+            for passo, ((tempo, valori), (t, s, _)) in enumerate(zip(righe, attesi)):
+                with self.subTest(curva=curva, passo=passo):
+                    self.assertAlmostEqual(tempo, t, delta=1e-7)
+                    self.assertAlmostEqual(valori[0], s, delta=1e-7)
 
     def test_tempi_di_arrivo(self):
         attesi = r.tempi()

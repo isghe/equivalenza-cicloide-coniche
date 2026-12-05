@@ -27,53 +27,68 @@ KAPPA = bisezione(lambda k: math.sqrt(1 + k * k) + math.asinh(k) / k - 8 / math.
 ALFA = bisezione(lambda a: a / math.sin(a) - 4 / math.pi, 0.5, 1.5)
 RAGGIO = 1 / math.sin(ALFA)
 
+def cicloide(p):
+    s, c = math.sin(p), math.cos(p)
+    return (((-1 + (p - s) / math.pi), -2 * math.sin(p / 2) ** 2 / math.pi),
+            ((1 - c) / math.pi, -s / math.pi),
+            (s / math.pi, -c / math.pi),
+            (c / math.pi, s / math.pi))
+
+
+def parabola(x):
+    return ((x, KAPPA * (x * x - 1) / 2), (1.0, KAPPA * x), (0.0, KAPPA), (0.0, 0.0))
+
+
+def cerchio(b):
+    s, c = math.sin(b), math.cos(b)
+    quota = -2 * RAGGIO * math.sin((ALFA + b) / 2) * math.sin((ALFA - b) / 2)
+    return ((RAGGIO * s, quota), (RAGGIO * c, RAGGIO * s),
+            (-RAGGIO * s, RAGGIO * c), (-RAGGIO * c, -RAGGIO * s))
+
+
+# Per ogni curva: punto e prime tre derivate rispetto al parametro, e dominio.
 CURVE = {
-    'cicloide': (lambda p: (-1 + (p - math.sin(p)) / math.pi, -(1 - math.cos(p)) / math.pi),
-                 0.0, 2 * math.pi),
-    'parabola': (lambda x: (x, KAPPA * (x * x - 1) / 2), -1.0, 1.0),
-    'cerchio': (lambda b: (RAGGIO * math.sin(b), RAGGIO * (math.cos(ALFA) - math.cos(b))),
-                -ALFA, ALFA),
+    'cicloide': (cicloide, 0.0, 2 * math.pi),
+    'parabola': (parabola, -1.0, 1.0),
+    'cerchio': (cerchio, -ALFA, ALFA),
 }
-# Passo di minimo errore complessivo (troncamento e arrotondamento).
-H = 4e-3
 
 
-def derivata(f, p):
-    """Derivata a cinque punti di una funzione a valori in una tupla."""
-    campioni = [f(p + k * H) for k in (-2, -1, 1, 2)]
-    return tuple((a - 8 * b + 8 * c - d) / (12 * H) for a, b, c, d in zip(*campioni))
-
-
-def stato(curva, p):
-    punto = CURVE[curva][0]
-    d1 = derivata(punto, p)
-    d2 = derivata(lambda q: derivata(punto, q), p)
-    modulo = math.hypot(*d1)
-    tangente = (d1[0] / modulo, d1[1] / modulo)
-    normale = (-tangente[1], tangente[0])
-    curvatura = (d1[0] * d2[1] - d1[1] * d2[0]) / modulo ** 3
-    v = math.sqrt(-2 * G * punto(p)[1])
-    return v, -G * tangente[1], v * v * curvatura, tangente, normale, modulo
+def prodotto(a, b):
+    return a[0] * b[0] + a[1] * b[1]
 
 
 def grandezze(curva, p):
     """Velocità, accelerazioni e strappi in un punto interno della curva."""
-    v, at, an, tangente, normale, modulo = stato(curva, p)
-
-    def vettori(q):
-        _, a_t, a_n, t, n, _ = stato(curva, q)
-        return (a_t * t[0] + a_n * n[0], a_t * t[1] + a_n * n[1], a_t, a_n)
-
-    jx, jy, js, qn = (d * v / modulo for d in derivata(vettori, p))
-    return {'v': v, 'at': at, 'an': an, 'js': js,
-            'jt': jx * tangente[0] + jy * tangente[1],
-            'jn': jx * normale[0] + jy * normale[1], 'qn': qn}
+    punto, d1, d2, d3 = CURVE[curva][0](p)
+    # Conservazione dell'energia: (dp/dt)^2 = N/D, funzione del solo parametro.
+    n, n1, n2 = (-2 * G * q for q in (punto[1], d1[1], d2[1]))
+    d = prodotto(d1, d1)
+    e1 = 2 * prodotto(d1, d2)
+    e2 = 2 * (prodotto(d2, d2) + prodotto(d1, d3))
+    f = n / d
+    f1 = (n1 - f * e1) / d
+    f2 = (n2 - 2 * f1 * e1 - f * e2) / d
+    w = math.sqrt(f)
+    w1, w2 = f1 / 2, f2 * w / 2
+    a = [d2[i] * f + d1[i] * w1 for i in (0, 1)]
+    j = [d3[i] * w ** 3 + 3 * d2[i] * w * w1 + d1[i] * w2 for i in (0, 1)]
+    modulo = math.sqrt(d)
+    tangente = (d1[0] / modulo, d1[1] / modulo)
+    normale = (-tangente[1], tangente[0])
+    curvatura = (d1[0] * d2[1] - d1[1] * d2[0]) / modulo ** 3
+    v = w * modulo
+    at, an = prodotto(a, tangente), prodotto(a, normale)
+    jt, jn = prodotto(j, tangente), prodotto(j, normale)
+    # I versori ruotano con velocità angolare curvatura * v.
+    return {'v': v, 'at': at, 'an': an, 'js': jt + an * curvatura * v,
+            'jt': jt, 'jn': jn, 'qn': jn - at * curvatura * v}
 
 
 def massimo(curva, nome):
     """Massimo di una grandezza all'interno della curva (sezione aurea)."""
     _, a, b = CURVE[curva]
-    margine = 5 * H
+    margine = 1e-3 * (b - a)
     a, b = a + margine, b - margine
     valore = lambda p: grandezze(curva, p)[nome]
     griglia = [a + (b - a) * i / 400 for i in range(401)]
@@ -104,3 +119,36 @@ def tempi():
 
     cerchio = math.sqrt(RAGGIO / (2 * G)) * simpson(integrando, 0, math.pi)
     return {'cicloide': cicloide, 'parabola': parabola, 'cerchio': cerchio}
+
+
+def campioni(curva, n=800):
+    """Tempo, lunghezza percorsa e parametro geometrico in n+1 istanti.
+
+    I punti sono equispaziati in phi: theta = 2 phi sulla cicloide,
+    x = -cos(phi) sulla parabola, beta = -alfa cos(phi) sulla circonferenza.
+    """
+    parametro, velocita_parametro = {
+        'cicloide': (lambda f: 2 * f, lambda f: 2.0),
+        'parabola': (lambda f: -math.cos(f), math.sin),
+        'cerchio': (lambda f: -ALFA * math.cos(f), lambda f: ALFA * math.sin(f)),
+    }[curva]
+
+    def ds(f):
+        return math.hypot(*CURVE[curva][0](parametro(f))[1]) * velocita_parametro(f)
+
+    def dt(f):
+        if curva == 'cicloide':
+            return 2 / math.sqrt(math.pi * G)
+        return ds(f) / grandezze(curva, parametro(f))['v']
+
+    passo = math.pi / n
+    tempo = percorso = 0.0
+    righe = [(0.0, 0.0, parametro(0.0))]
+    for i in range(n):
+        a, b = i * passo, (i + 1) * passo
+        # Ai due estremi dt/dphi ha un limite finito: si valuta poco all'interno.
+        interno = lambda f: dt(min(max(f, 1e-4), math.pi - 1e-4))
+        tempo += simpson(interno, a, b, 4)
+        percorso += simpson(ds, a, b, 4)
+        righe.append((tempo, percorso, parametro(b)))
+    return righe
