@@ -9,6 +9,7 @@ Consideriamo l'esempio $A=(-1,0)$, $B=(1,0)$, con coordinate in metri, partenza 
 - [7.3. Velocità nel tempo](#73-velocità-nel-tempo)
 - [7.4. Accelerazione nel tempo](#74-accelerazione-nel-tempo)
   - [7.4.1. Accelerazione tangenziale nel tempo](#741-accelerazione-tangenziale-nel-tempo)
+  - [7.4.2. Accelerazione normale nel tempo](#742-accelerazione-normale-nel-tempo)
 
 ### 7.1. Spazio percorso nel tempo sulla brachistocrona
 
@@ -100,3 +101,35 @@ a_{\tau,p}(t_p)=-\frac{g\kappa}{\sqrt{1+\kappa^2}}.$$
 Agli estremi si intendono le derivate unilaterali relative al tratto da A a B. Nel punto più basso l'accelerazione tangenziale è nulla, mentre la componente normale dell'accelerazione è diversa da zero.
 
 ![accelerazione-tempo.svg](grafici-coerenti/accelerazione-tempo.svg)
+
+#### 7.4.2. Accelerazione normale nel tempo
+
+L'accelerazione normale è diretta verso il centro di curvatura della traiettoria. Il suo modulo è
+
+$$a_n(t)=\frac{v(t)^2}{\rho(t)},$$
+
+dove $\rho$ è il raggio di curvatura. Insieme all'accelerazione tangenziale determina l'accelerazione vettoriale totale: $\mathbf a=a_\tau\mathbf t+a_n\mathbf n$, con $\mathbf t$ versore tangente orientato da A a B e $\mathbf n$ versore normale principale.
+
+Per la brachistocrona, il raggio di curvatura nei punti interni è $\rho_c(\theta)=4r\sin(\theta/2)$. Usando $r=1/\pi$ e $\theta(t)=\sqrt{\pi g}\,t$, si ottiene
+
+$$\boxed{a_{n,c}(t)=g\sin\left(\frac{\sqrt{\pi g}}2\,t\right)},\qquad
+0\leq t\leq t_c=2\sqrt{\frac\pi g}.$$
+
+Alle cuspidi A e B il raggio di curvatura si annulla: i valori $a_{n,c}(0)=a_{n,c}(t_c)=0$ indicano i limiti dall'interno dell'arco.
+
+Per la parabola $y=\kappa(x^2-1)/2$, il raggio di curvatura è
+
+$$\rho_p(x)=\frac{(1+\kappa^2x^2)^{3/2}}{\kappa}.$$
+
+Sostituendo $x(t)=-\cos\varphi(t)$ e $v_p(t)^2=g\kappa\sin^2\varphi(t)$, con $\varphi(t)=T^{-1}(t)$ definita nella sezione 7.2, risulta
+
+$$\boxed{a_{n,p}(t)=\frac{g\kappa^2\sin^2\varphi(t)}{\left(1+\kappa^2\cos^2\varphi(t)\right)^{3/2}}},\qquad
+0\leq t\leq t_p=T(\pi).$$
+
+Entrambi i moduli sono non negativi, nulli agli estremi e massimi nel punto più basso, a metà del rispettivo tempo di percorrenza:
+
+$$a_{n,c}(t_c/2)=g,\qquad a_{n,p}(t_p/2)=g\kappa^2.$$
+
+Con $g=9.81\,\mathrm{m/s^2}$, i massimi sono $9.81\,\mathrm{m/s^2}$ per la brachistocrona e circa $19.78757\,\mathrm{m/s^2}$ per la parabola.
+
+![accelerazione-normale-tempo.svg](grafici-coerenti/accelerazione-normale-tempo.svg)
