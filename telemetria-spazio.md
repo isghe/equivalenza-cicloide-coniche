@@ -2,7 +2,7 @@
 
 Consideriamo $A=(-1,0)$ e $B=(1,0)$, con coordinate in metri, partenza da fermo e assenza di attrito. Usiamo la stessa costante $\kappa$ del [README](README.md) e le stesse grandezze della [telemetria nel tempo](telemetria-tempo.md), ma espresse in funzione dello spazio percorso $s$, cioè della lunghezza d'arco misurata da A. Non si tratta della coordinata orizzontale $x$.
 
-Il dominio comune è $0\leq s\leq L=8/\pi$. Le formule sono espresse in unità SI; per i valori numerici e i grafici si adotta $g=9.81\,\mathrm{m/s^2}$. Velocità, accelerazione e strappo mantengono le loro definizioni come derivate rispetto al tempo: cambia soltanto la variabile con cui li rappresentiamo. Nell'interno del percorso vale la regola
+Il dominio comune è $0\leq s\leq L=8/\pi$. Le formule sono espresse in unità SI. Velocità, accelerazione e strappo mantengono le loro definizioni come derivate rispetto al tempo: cambia soltanto la variabile con cui li rappresentiamo. Nell'interno del percorso vale la regola
 
 $$\frac{d}{dt}=v(s)\frac{d}{ds}.$$
 
