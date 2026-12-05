@@ -13,6 +13,7 @@ $$\frac{d}{dt}=v(s)\frac{d}{ds}.$$
 - [8.3. Velocità nello spazio percorso](#83-velocità-nello-spazio-percorso)
 - [8.4. Accelerazione nello spazio percorso](#84-accelerazione-nello-spazio-percorso)
   - [8.4.1. Accelerazione tangenziale nello spazio percorso](#841-accelerazione-tangenziale-nello-spazio-percorso)
+  - [8.4.2. Accelerazione normale nello spazio percorso](#842-accelerazione-normale-nello-spazio-percorso)
 
 ### 8.1. Parametrizzazione per arco della brachistocrona
 
@@ -75,3 +76,14 @@ $$\boxed{a_{\tau,c}(s)=gC(s)},\qquad
 È positiva nella discesa, nulla a $s=L/2$ e negativa nella risalita. I valori estremi sono $\pm g$ per la cicloide e $\pm g\kappa/\sqrt{1+\kappa^2}$ per la parabola, con segno positivo alla partenza. Agli estremi si usano i limiti dall'interno del percorso.
 
 ![accelerazione-spazio.svg](grafici-coerenti/accelerazione-spazio.svg)
+
+#### 8.4.2. Accelerazione normale nello spazio percorso
+
+Il modulo dell'accelerazione normale è $a_n=v^2/\rho$. I raggi di curvatura sono $\rho_c(s)=4Q(s)/\pi$ e $\rho_p(s)=D(s)^{3/2}/\kappa$, da cui
+
+$$\boxed{a_{n,c}(s)=gQ(s)},\qquad
+\boxed{a_{n,p}(s)=\frac{g\kappa^2U(s)^2}{D(s)^{3/2}}}.$$
+
+I moduli sono nulli agli estremi e massimi a $s=L/2$: $g$ per la cicloide e $g\kappa^2$ per la parabola. Alle cuspidi della cicloide la formula indica il limite dall'interno, poiché $\rho_c$ si annulla.
+
+![accelerazione-normale-spazio.svg](grafici-coerenti/accelerazione-normale-spazio.svg)
