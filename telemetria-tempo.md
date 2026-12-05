@@ -11,6 +11,8 @@ Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](RE
   - [7.2.1. Parabola](#721-parabola)
   - [7.2.2. Arco di circonferenza](#722-arco-di-circonferenza)
 - [7.3. Velocità nel tempo](#73-velocità-nel-tempo)
+  - [7.3.1. Brachistocrona e parabola](#731-brachistocrona-e-parabola)
+  - [7.3.2. Arco di circonferenza](#732-arco-di-circonferenza)
 - [7.4. Accelerazione nel tempo](#74-accelerazione-nel-tempo)
   - [7.4.1. Accelerazione tangenziale nel tempo](#741-accelerazione-tangenziale-nel-tempo)
   - [7.4.2. Accelerazione normale nel tempo](#742-accelerazione-normale-nel-tempo)
@@ -78,6 +80,8 @@ Anche $s_a(0)=0$ e $s_a(t_a)=8/\pi$. Con $g=9.81\,\mathrm{m/s^2}$, i tempi total
 
 ### 7.3. Velocità nel tempo
 
+#### 7.3.1. Brachistocrona e parabola
+
 La velocità scalare lungo ciascuna traiettoria è $v(t)=ds/dt$. Derivando le due leggi dello spazio percorso, per la brachistocrona otteniamo
 
 $$\boxed{v_c(t)=2\sqrt{\frac g\pi}\sin\left(\frac{\sqrt{\pi g}}2\,t\right)},\qquad
@@ -95,6 +99,18 @@ $$v_{c,\max}=v_c(t_c/2)=2\sqrt{\frac g\pi},\qquad
 v_{p,\max}=v_p(t_p/2)=\sqrt{g\kappa}.$$
 
 Con $g=9.81\,\mathrm{m/s^2}$, i valori massimi sono circa $3.53419\,\mathrm{m/s}$ per la brachistocrona e $3.73263\,\mathrm{m/s}$ per la parabola.
+
+#### 7.3.2. Arco di circonferenza
+
+Con $\beta(t)=H^{-1}(t)$, definita nella sezione 7.2.2, la conservazione dell'energia fornisce
+
+$$\boxed{v_a(t)=\sqrt{2gR\left[\cos\beta(t)-\cos\alpha\right]}},\qquad 0\leq t\leq t_a.$$
+
+La velocità è nulla agli estremi e massima a $t_a/2$, quando $\beta=0$:
+
+$$v_{a,\max}=\sqrt{2gR(1-\cos\alpha)}\approx3.61391\,\mathrm{m/s}.$$
+
+L'approssimazione numerica usa $g=9.81\,\mathrm{m/s^2}$. Anche per la circonferenza la velocità è simmetrica rispetto a metà del tempo di percorrenza.
 
 ![velocita-tempo.svg](grafici-coerenti\velocita-tempo.svg)
 
