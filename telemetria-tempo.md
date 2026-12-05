@@ -6,6 +6,7 @@ Consideriamo l'esempio $A=(-1,0)$, $B=(1,0)$, con coordinate in metri, partenza 
 
 - [7.1. Spazio percorso nel tempo sulla brachistocrona](#71-spazio-percorso-nel-tempo-sulla-brachistocrona)
 - [7.2. Spazio percorso nel tempo sulla parabola](#72-spazio-percorso-nel-tempo-sulla-parabola)
+- [7.3. Velocità nel tempo](#73-velocità-nel-tempo)
 
 ### 7.1. Spazio percorso nel tempo sulla brachistocrona
 
@@ -44,3 +45,25 @@ Questa è una rappresentazione esatta tramite l'inversa di un integrale ellittic
 Entrambe le funzioni partono da zero e raggiungono la stessa lunghezza: $s_c(t_c)=s_p(t_p)=8/\pi$. I tempi di arrivo sono diversi, con $t_c<t_p$.
 
 ![spazio-tempo.svg](grafici-coerenti\spazio-tempo.svg)
+
+### 7.3. Velocità nel tempo
+
+La velocità scalare lungo ciascuna traiettoria è $v(t)=ds/dt$. Derivando le due leggi dello spazio percorso, per la brachistocrona otteniamo
+
+$$\boxed{v_c(t)=2\sqrt{\frac g\pi}\sin\left(\frac{\sqrt{\pi g}}2\,t\right)},\qquad
+0\leq t\leq t_c=2\sqrt{\frac\pi g}.$$
+
+Per la parabola, usando $x(t)=-\cos\varphi(t)$ e $\varphi(t)=T^{-1}(t)$ definiti nella sezione 7.2, risulta
+
+$$\boxed{v_p(t)=\sqrt{g\kappa}\sin\varphi(t)
+=\sqrt{g\kappa}\sin\bigl(T^{-1}(t)\bigr)},\qquad
+0\leq t\leq t_p=T(\pi).$$
+
+Entrambe le velocità sono nulle alla partenza e all'arrivo. Per simmetria, raggiungono il massimo a metà del rispettivo tempo di percorrenza, nel punto più basso della traiettoria:
+
+$$v_{c,\max}=v_c(t_c/2)=2\sqrt{\frac g\pi},\qquad
+v_{p,\max}=v_p(t_p/2)=\sqrt{g\kappa}.$$
+
+Con $g=9.81\,\mathrm{m/s^2}$, i valori massimi sono circa $3.53419\,\mathrm{m/s}$ per la brachistocrona e $3.73263\,\mathrm{m/s}$ per la parabola.
+
+![velocita-tempo.svg](grafici-coerenti\velocita-tempo.svg)
