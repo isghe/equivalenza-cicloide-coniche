@@ -13,6 +13,7 @@ Consideriamo l'esempio $A=(-1,0)$, $B=(1,0)$, con coordinate in metri, partenza 
 - [7.5. Strappo tangenziale nel tempo](#75-strappo-tangenziale-nel-tempo)
   - [7.5.1. Componente tangenziale dello strappo vettoriale](#751-componente-tangenziale-dello-strappo-vettoriale)
   - [7.5.2. Componente normale dello strappo vettoriale](#752-componente-normale-dello-strappo-vettoriale)
+  - [7.5.3. Derivata del modulo dell'accelerazione normale](#753-derivata-del-modulo-dellaccelerazione-normale)
 
 ### 7.1. Spazio percorso nel tempo sulla brachistocrona
 
@@ -206,3 +207,15 @@ j_{n,c}(t_c^-)=-g\sqrt{\pi g}.$$
 Con $g=9.81\,\mathrm{m/s^2}$, tali limiti valgono circa $\pm54.46010\,\mathrm{m/s^3}$.
 
 ![strappo-normale-tempo.svg](grafici-coerenti/strappo-normale-tempo.svg)
+
+#### 7.5.3. Derivata del modulo dell'accelerazione normale
+
+In continuità con la distinzione della sezione 7.5, indichiamo separatamente $q_n=da_n/dt$. Questa grandezza non include il termine $va_\tau/\rho$ e quindi differisce dallo strappo normale vettoriale:
+
+$$q_{n,c}(t)=\frac{g\sqrt{\pi g}}2\cos\left(\frac{\sqrt{\pi g}}2\,t\right),$$
+
+$$q_{n,p}(t)=\frac{g\kappa^2\sqrt{g\kappa}\sin\varphi(t)\cos\varphi(t)\left[2+\kappa^2\left(3-\cos^2\varphi(t)\right)\right]}{\left(1+\kappa^2\cos^2\varphi(t)\right)^3}.$$
+
+I domini temporali sono gli stessi delle rispettive componenti vettoriali, con derivate unilaterali agli estremi.
+
+![derivata-accelerazione-normale-tempo.svg](grafici-coerenti/derivata-accelerazione-normale-tempo.svg)
