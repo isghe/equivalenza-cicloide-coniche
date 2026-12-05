@@ -10,7 +10,7 @@ Le ultime cifre dipendono dalla libreria matematica della piattaforma.
 import math
 import sys
 import xml.etree.ElementTree as ET
-from decimal import Decimal, getcontext
+from decimal import Decimal, localcontext
 from pathlib import Path
 
 CARTELLA = Path(__file__).resolve().parents[1] / 'grafici-coerenti'
@@ -304,8 +304,12 @@ def grafici(series):
 
 def kappa_decimale(cifre=60):
     """Radice di sqrt(1+k^2) + arsinh(k)/k = 8/pi in aritmetica decimale."""
-    getcontext().prec = cifre + 20
+    with localcontext() as contesto:
+        contesto.prec = cifre + 20
+        return _radice_kappa(cifre)
 
+
+def _radice_kappa(cifre):
     def arcotangente_inverso(n):
         potenza = somma = Decimal(1) / n
         k = 1
@@ -327,8 +331,8 @@ def kappa_decimale(cifre=60):
     return str(basso)[:cifre + 1]
 
 
-def stampa_valori(series):
-    print('kappa  =', kappa_decimale())
+def stampa_valori(series, kappa):
+    print('kappa  =', kappa)
     print(f'alpha  = {ALPHA:.15f} rad')
     print(f'R      = {R:.15f}')
     print(f'L      = {L:.15f}')
@@ -339,7 +343,8 @@ def stampa_valori(series):
 def main(argomenti):
     if argomenti not in ([], ['--verifica']):
         raise SystemExit('Uso: python scripts/genera_grafici.py [--verifica]')
-    assert float(kappa_decimale()) == K
+    kappa = kappa_decimale()
+    assert float(kappa) == K
     validate_math()
     series = data_series()
     diversi = 0
@@ -353,7 +358,7 @@ def main(argomenti):
         elif not percorso.is_file() or percorso.read_bytes().replace(bytes([13, 10]), bytes([10])) != dati:
             print('diverso:', file)
             diversi += 1
-    stampa_valori(series)
+    stampa_valori(series, kappa)
     print(f'grafici: {totale}, diversi: {diversi}' if argomenti else f'grafici scritti: {totale}')
     return 1 if diversi else 0
 
