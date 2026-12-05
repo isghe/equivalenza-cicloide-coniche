@@ -14,6 +14,7 @@ $$\frac{d}{dt}=v(s)\frac{d}{ds}.$$
 - [8.4. Accelerazione nello spazio percorso](#84-accelerazione-nello-spazio-percorso)
   - [8.4.1. Accelerazione tangenziale nello spazio percorso](#841-accelerazione-tangenziale-nello-spazio-percorso)
   - [8.4.2. Accelerazione normale nello spazio percorso](#842-accelerazione-normale-nello-spazio-percorso)
+- [8.5. Strappo tangenziale nello spazio percorso](#85-strappo-tangenziale-nello-spazio-percorso)
 
 ### 8.1. Parametrizzazione per arco della brachistocrona
 
@@ -87,3 +88,14 @@ $$\boxed{a_{n,c}(s)=gQ(s)},\qquad
 I moduli sono nulli agli estremi e massimi a $s=L/2$: $g$ per la cicloide e $g\kappa^2$ per la parabola. Alle cuspidi della cicloide la formula indica il limite dall'interno, poiché $\rho_c$ si annulla.
 
 ![accelerazione-normale-spazio.svg](grafici-coerenti/accelerazione-normale-spazio.svg)
+
+### 8.5. Strappo tangenziale nello spazio percorso
+
+Come nella telemetria nel tempo, distinguiamo lo strappo scalare $j_s=da_\tau/dt=d^3s/dt^3$ dalle componenti dello strappo vettoriale $\mathbf j=d\mathbf a/dt$. Esprimere lo strappo in funzione di $s$ non significa sostituire la derivata temporale con una derivata spaziale: vale $j_s(s)=v(s)\,da_\tau/ds$.
+
+$$\boxed{j_{s,c}(s)=-\frac{g\sqrt{\pi g}}2\,Q(s)},\qquad
+\boxed{j_{s,p}(s)=-\frac{(g\kappa)^{3/2}U(s)}{D(s)^2}}.$$
+
+Entrambe le funzioni sono negative nell'intervallo interno, nulle agli estremi e minime a $s=L/2$.
+
+![strappo-tangenziale-spazio.svg](grafici-coerenti/strappo-tangenziale-spazio.svg)
