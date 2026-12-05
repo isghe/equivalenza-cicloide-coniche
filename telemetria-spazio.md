@@ -24,10 +24,13 @@ Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](RE
   - [8.4.2. Accelerazione normale nello spazio percorso](#842-accelerazione-normale-nello-spazio-percorso)
     - [8.4.2.1. Brachistocrona e parabola](#8421-brachistocrona-e-parabola)
     - [8.4.2.2. Arco di circonferenza](#8422-arco-di-circonferenza)
-- [8.5. Strappo tangenziale nello spazio percorso](#85-strappo-tangenziale-nello-spazio-percorso)
-  - [8.5.1. Componente tangenziale dello strappo vettoriale](#851-componente-tangenziale-dello-strappo-vettoriale)
-  - [8.5.2. Componente normale dello strappo vettoriale](#852-componente-normale-dello-strappo-vettoriale)
-  - [8.5.3. Derivata del modulo dell'accelerazione normale](#853-derivata-del-modulo-dellaccelerazione-normale)
+- [8.5. Strappo nello spazio percorso](#85-strappo-nello-spazio-percorso)
+  - [8.5.1. Strappo scalare nello spazio percorso](#851-strappo-scalare-nello-spazio-percorso)
+    - [8.5.1.1. Brachistocrona e parabola](#8511-brachistocrona-e-parabola)
+    - [8.5.1.2. Arco di circonferenza](#8512-arco-di-circonferenza)
+  - [8.5.2. Componente tangenziale dello strappo vettoriale](#852-componente-tangenziale-dello-strappo-vettoriale)
+  - [8.5.3. Componente normale dello strappo vettoriale](#853-componente-normale-dello-strappo-vettoriale)
+  - [8.5.4. Derivata del modulo dell'accelerazione normale](#854-derivata-del-modulo-dellaccelerazione-normale)
 
 ### 8.1. Parametrizzazione per arco della brachistocrona
 
@@ -155,7 +158,11 @@ Il modulo è nullo agli estremi e massimo a $s=L/2$, con valore $2g(1-\cos\alpha
 
 ![accelerazione-normale-spazio.svg](grafici-coerenti/accelerazione-normale-spazio.svg)
 
-### 8.5. Strappo tangenziale nello spazio percorso
+### 8.5. Strappo nello spazio percorso
+
+#### 8.5.1. Strappo scalare nello spazio percorso
+
+##### 8.5.1.1. Brachistocrona e parabola
 
 Come nella telemetria nel tempo, distinguiamo lo strappo scalare $j_s=da_\tau/dt=d^3s/dt^3$ dalle componenti dello strappo vettoriale $\mathbf j=d\mathbf a/dt$. Esprimere lo strappo in funzione di $s$ non significa sostituire la derivata temporale con una derivata spaziale: vale $j_s(s)=v(s)\,da_\tau/ds$.
 
@@ -164,9 +171,17 @@ $$\boxed{j_{s,c}(s)=-\frac{g\sqrt{\pi g}}2\,Q(s)},\qquad
 
 Entrambe le funzioni sono negative nell'intervallo interno, nulle agli estremi e minime a $s=L/2$.
 
+##### 8.5.1.2. Arco di circonferenza
+
+Applicando $j_s=v\,da_\tau/ds$ e $d\beta/ds=1/R$, troviamo
+
+$$\boxed{j_{s,a}(s)=-\frac{g}{R}\,v_a(s)\cos\beta(s)}.$$
+
+La funzione è negativa nell'intervallo interno, nulla agli estremi e minima a $s=L/2$.
+
 ![strappo-tangenziale-spazio.svg](grafici-coerenti/strappo-tangenziale-spazio.svg)
 
-#### 8.5.1. Componente tangenziale dello strappo vettoriale
+#### 8.5.2. Componente tangenziale dello strappo vettoriale
 
 Tenendo conto della rotazione della tangente, $j_\tau=j_s-v^3/\rho^2$, otteniamo
 
@@ -175,7 +190,7 @@ $$\boxed{j_{\tau,c}(s)=-g\sqrt{\pi g}\,Q(s)},\qquad
 
 ![strappo-vettoriale-tangenziale-spazio.svg](grafici-coerenti/strappo-vettoriale-tangenziale-spazio.svg)
 
-#### 8.5.2. Componente normale dello strappo vettoriale
+#### 8.5.3. Componente normale dello strappo vettoriale
 
 Dalla relazione $j_n=v\,da_n/ds+va_\tau/\rho$ si ricavano
 
@@ -186,7 +201,7 @@ Le componenti sono positive nella discesa, nulle a $s=L/2$ e negative nella risa
 
 ![strappo-normale-spazio.svg](grafici-coerenti/strappo-normale-spazio.svg)
 
-#### 8.5.3. Derivata del modulo dell'accelerazione normale
+#### 8.5.4. Derivata del modulo dell'accelerazione normale
 
 La grandezza distinta $q_n=da_n/dt=v\,da_n/ds$ è
 
