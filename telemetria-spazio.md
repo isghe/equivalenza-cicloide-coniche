@@ -32,6 +32,8 @@ Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](RE
     - [8.5.2.1. Brachistocrona e parabola](#8521-brachistocrona-e-parabola)
     - [8.5.2.2. Arco di circonferenza](#8522-arco-di-circonferenza)
   - [8.5.3. Componente normale dello strappo vettoriale](#853-componente-normale-dello-strappo-vettoriale)
+    - [8.5.3.1. Brachistocrona e parabola](#8531-brachistocrona-e-parabola)
+    - [8.5.3.2. Arco di circonferenza](#8532-arco-di-circonferenza)
   - [8.5.4. Derivata del modulo dell'accelerazione normale](#854-derivata-del-modulo-dellaccelerazione-normale)
 
 ### 8.1. Parametrizzazione per arco della brachistocrona
@@ -204,12 +206,22 @@ Anche questa componente è negativa nell'intervallo interno, nulla agli estremi 
 
 #### 8.5.3. Componente normale dello strappo vettoriale
 
+##### 8.5.3.1. Brachistocrona e parabola
+
 Dalla relazione $j_n=v\,da_n/ds+va_\tau/\rho$ si ricavano
 
 $$\boxed{j_{n,c}(s)=g\sqrt{\pi g}\,C(s)},\qquad
 \boxed{j_{n,p}(s)=-\frac{3g\kappa^2\sqrt{g\kappa}(1+\kappa^2)X(s)U(s)}{D(s)^3}}.$$
 
 Le componenti sono positive nella discesa, nulle a $s=L/2$ e negative nella risalita. Per la parabola sono nulle anche agli estremi. Per la cicloide i limiti in A e B sono rispettivamente $g\sqrt{\pi g}$ e $-g\sqrt{\pi g}$.
+
+##### 8.5.3.2. Arco di circonferenza
+
+Usando $j_n=v\,da_n/ds+v a_\tau/R$, si ottiene
+
+$$\boxed{j_{n,a}(s)=-\frac{3g}{R}\,v_a(s)\sin\beta(s)}.$$
+
+La componente è positiva nella discesa e negativa nella risalita. È nulla agli estremi e a $s=L/2$, ed è antisimmetrica rispetto a metà percorso.
 
 ![strappo-normale-spazio.svg](grafici-coerenti/strappo-normale-spazio.svg)
 
