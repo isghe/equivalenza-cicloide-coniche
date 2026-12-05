@@ -28,6 +28,8 @@ Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](RE
     - [7.5.2.1. Brachistocrona e parabola](#7521-brachistocrona-e-parabola)
     - [7.5.2.2. Arco di circonferenza](#7522-arco-di-circonferenza)
   - [7.5.3. Componente normale dello strappo vettoriale](#753-componente-normale-dello-strappo-vettoriale)
+    - [7.5.3.1. Brachistocrona e parabola](#7531-brachistocrona-e-parabola)
+    - [7.5.3.2. Arco di circonferenza](#7532-arco-di-circonferenza)
   - [7.5.4. Derivata del modulo dell'accelerazione normale](#754-derivata-del-modulo-dellaccelerazione-normale)
 
 ### 7.1. Spazio percorso nel tempo sulla brachistocrona
@@ -277,6 +279,8 @@ La componente è negativa nell'intervallo interno, nulla agli estremi e minima n
 
 #### 7.5.3. Componente normale dello strappo vettoriale
 
+##### 7.5.3.1. Brachistocrona e parabola
+
 Lo strappo normale è la componente $j_n=\mathbf j\cdot\mathbf n$ dello strappo vettoriale lungo la normale principale. Derivando $\mathbf a=a_\tau\mathbf t+a_n\mathbf n$ e tenendo conto della rotazione dei versori si ottiene
 
 $$j_n(t)=\frac{da_n}{dt}+\frac{v(t)a_\tau(t)}{\rho(t)}.$$
@@ -297,6 +301,14 @@ $$j_{n,c}(0^+)=g\sqrt{\pi g},\qquad
 j_{n,c}(t_c^-)=-g\sqrt{\pi g}.$$
 
 Con $g=9.81\,\mathrm{m/s^2}$, tali limiti valgono circa $\pm54.46010\,\mathrm{m/s^3}$.
+
+##### 7.5.3.2. Arco di circonferenza
+
+La normale principale è $(-\sin\beta,\cos\beta)$. Poiché $\rho=R$, la relazione $j_n=da_n/dt+v a_\tau/R$ dà
+
+$$\boxed{j_{n,a}(t)=-\frac{3g}{R}\,v_a(t)\sin\beta(t)},\qquad 0\leq t\leq t_a.$$
+
+La componente è positiva nella discesa, negativa nella risalita e nulla alla partenza, nel punto più basso e all'arrivo. È antisimmetrica rispetto a $t_a/2$.
 
 ![strappo-normale-tempo.svg](grafici-coerenti/strappo-normale-tempo.svg)
 
