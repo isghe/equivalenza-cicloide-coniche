@@ -342,7 +342,7 @@ Per la cicloide gli estremi sono limiti alle cuspidi: massimo in A e minimo in B
 
 #### 7.5.4. Derivata del modulo dell'accelerazione normale
 
-In continuità con la distinzione della sezione 7.5, indichiamo separatamente $q_n=da_n/dt$. Questa grandezza non include il termine $va_\tau/\rho$ e quindi differisce dallo strappo normale vettoriale:
+In continuità con la distinzione della sezione 7.5, indichiamo separatamente $q_n=da_n/dt$. Questa grandezza non include il termine $va_\tau/\rho$ e quindi differisce dallo strappo normale vettoriale.
 
 ##### 7.5.4.1. Brachistocrona e parabola
 
