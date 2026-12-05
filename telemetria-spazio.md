@@ -2,7 +2,7 @@
 
 Consideriamo $A=(-1,0)$ e $B=(1,0)$, con coordinate in metri, partenza da fermo e assenza di attrito. Usiamo la stessa costante $\kappa$ del [README](README.md) e le stesse grandezze della [telemetria nel tempo](telemetria-tempo.md), ma espresse in funzione dello spazio percorso $s$, cioè della lunghezza d'arco misurata da A. Non si tratta della coordinata orizzontale $x$.
 
-Il dominio comune è $0\leq s\leq L=8/\pi$. Le formule sono espresse in unità SI; nei grafici $g=9.81\,\mathrm{m/s^2}$. Velocità, accelerazione e strappo mantengono le loro definizioni come derivate rispetto al tempo: cambia soltanto la variabile con cui li rappresentiamo. Nell'interno del percorso vale la regola
+Il dominio comune è $0\leq s\leq L=8/\pi$. Le formule sono espresse in unità SI. Velocità, accelerazione e strappo mantengono le loro definizioni come derivate rispetto al tempo: cambia soltanto la variabile con cui li rappresentiamo. Nell'interno del percorso vale la regola
 
 $$\frac{d}{dt}=v(s)\frac{d}{ds}.$$
 
@@ -14,29 +14,37 @@ Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](RE
 - [8.2. Parametrizzazione per arco di parabola e circonferenza](#82-parametrizzazione-per-arco-di-parabola-e-circonferenza)
   - [8.2.1. Parabola](#821-parabola)
   - [8.2.2. Arco di circonferenza](#822-arco-di-circonferenza)
+  - [8.2.3. Lunghezza comune e tempi di arrivo](#823-lunghezza-comune-e-tempi-di-arrivo)
 - [8.3. Velocità nello spazio percorso](#83-velocità-nello-spazio-percorso)
   - [8.3.1. Brachistocrona e parabola](#831-brachistocrona-e-parabola)
   - [8.3.2. Arco di circonferenza](#832-arco-di-circonferenza)
+  - [8.3.3. Velocità massime](#833-velocità-massime)
 - [8.4. Accelerazione nello spazio percorso](#84-accelerazione-nello-spazio-percorso)
   - [8.4.1. Accelerazione tangenziale nello spazio percorso](#841-accelerazione-tangenziale-nello-spazio-percorso)
     - [8.4.1.1. Brachistocrona e parabola](#8411-brachistocrona-e-parabola)
     - [8.4.1.2. Arco di circonferenza](#8412-arco-di-circonferenza)
+    - [8.4.1.3. Valori massimi e minimi](#8413-valori-massimi-e-minimi)
   - [8.4.2. Accelerazione normale nello spazio percorso](#842-accelerazione-normale-nello-spazio-percorso)
     - [8.4.2.1. Brachistocrona e parabola](#8421-brachistocrona-e-parabola)
     - [8.4.2.2. Arco di circonferenza](#8422-arco-di-circonferenza)
+    - [8.4.2.3. Accelerazioni normali massime](#8423-accelerazioni-normali-massime)
 - [8.5. Strappo nello spazio percorso](#85-strappo-nello-spazio-percorso)
   - [8.5.1. Strappo scalare nello spazio percorso](#851-strappo-scalare-nello-spazio-percorso)
     - [8.5.1.1. Brachistocrona e parabola](#8511-brachistocrona-e-parabola)
     - [8.5.1.2. Arco di circonferenza](#8512-arco-di-circonferenza)
+    - [8.5.1.3. Valori minimi](#8513-valori-minimi)
   - [8.5.2. Componente tangenziale dello strappo vettoriale](#852-componente-tangenziale-dello-strappo-vettoriale)
     - [8.5.2.1. Brachistocrona e parabola](#8521-brachistocrona-e-parabola)
     - [8.5.2.2. Arco di circonferenza](#8522-arco-di-circonferenza)
+    - [8.5.2.3. Valori minimi](#8523-valori-minimi)
   - [8.5.3. Componente normale dello strappo vettoriale](#853-componente-normale-dello-strappo-vettoriale)
     - [8.5.3.1. Brachistocrona e parabola](#8531-brachistocrona-e-parabola)
     - [8.5.3.2. Arco di circonferenza](#8532-arco-di-circonferenza)
+    - [8.5.3.3. Valori massimi e minimi](#8533-valori-massimi-e-minimi)
   - [8.5.4. Derivata del modulo dell'accelerazione normale](#854-derivata-del-modulo-dellaccelerazione-normale)
     - [8.5.4.1. Brachistocrona e parabola](#8541-brachistocrona-e-parabola)
     - [8.5.4.2. Arco di circonferenza](#8542-arco-di-circonferenza)
+    - [8.5.4.3. Valori massimi e minimi](#8543-valori-massimi-e-minimi)
 
 ### 8.1. Parametrizzazione per arco della brachistocrona
 
@@ -56,6 +64,8 @@ $$\boxed{t_c(s)=\frac{2}{\sqrt{\pi g}}\arccos C(s)}.$$
 
 ### 8.2. Parametrizzazione per arco di parabola e circonferenza
 
+Le tre funzioni $t_c(s)$, $t_p(s)$ e $t_a(s)$ sono le inverse delle rispettive leggi dello spazio percorso nel tempo. Tutte partono da zero, hanno dominio $0\leq s\leq L=8/\pi$ e raggiungono B con tempi totali diversi, ordinati come $t_c(L)<t_a(L)<t_p(L)$.
+
 #### 8.2.1. Parabola
 
 Per la parabola $y=\kappa(x^2-1)/2$, definiamo la lunghezza d'arco da A fino alla coordinata $x$:
@@ -74,8 +84,6 @@ Ponendo $\Phi(s)=\arccos[-X(s)]$, il tempo trascorso è
 
 $$\boxed{t_p(s)=\frac1{\sqrt{g\kappa}}\int_0^{\Phi(s)}\sqrt{1+\kappa^2\cos^2u}\,du}.$$
 
-Le funzioni $t_c(s)$ e $t_p(s)$ sono le inverse delle rispettive leggi dello spazio percorso nel tempo. I tempi totali sono $t_c(L)=2\sqrt{\pi/g}$ e $t_p(L)$, con $t_c(L)<t_p(L)$.
-
 #### 8.2.2. Arco di circonferenza
 
 Usiamo $\alpha/\sin\alpha=4/\pi$ e $R=1/\sin\alpha$, definiti nel [README](README.md). Poiché la curvatura è costante, l'angolo dipende linearmente dalla lunghezza percorsa:
@@ -93,20 +101,28 @@ $$\boxed{t_a(s)=\sqrt{\frac{R}{2g}}\int_{-\alpha}^{\beta(s)}\frac{du}{\sqrt{\cos
 
 Gli integrali impropri agli estremi convergono. È la stessa funzione $H(\beta(s))$ definita nella telemetria nel tempo, inversa della legge $s_a(t)$.
 
-Con $g=9.81\,\mathrm{m/s^2}$, $t_a(L)\approx1.142180878\,\mathrm{s}$, intermedio tra $t_c(L)\approx1.131801925\,\mathrm{s}$ e $t_p(L)\approx1.172769223\,\mathrm{s}$.
+#### 8.2.3. Lunghezza comune e tempi di arrivo
+
+La lunghezza comune è $L=8/\pi$. I tempi totali sono:
+
+- **Brachistocrona:** $t_c(L)=2\sqrt{\pi/g}\approx1.131801925\,\mathrm{s}$.
+- **Arco di circonferenza:** $t_a(L)=H(\alpha)\approx1.142180878\,\mathrm{s}$.
+- **Parabola:** $t_p(L)=T(\pi)\approx1.172769223\,\mathrm{s}$.
+
+I tempi di arrivo sono ordinati come $t_c(L)<t_a(L)<t_p(L)$.
 
 ![tempo-spazio.svg](grafici-coerenti/tempo-spazio.svg)
 
 ### 8.3. Velocità nello spazio percorso
 
+Dalla conservazione dell'energia, $v(s)=\sqrt{-2gy(s)}$. Le tre velocità sono nulle agli estremi e massime nel punto più basso, a $s=L/2$.
+
 #### 8.3.1. Brachistocrona e parabola
 
-Dalla conservazione dell'energia, $v(s)=\sqrt{-2gy(s)}$, si ricavano
+Per brachistocrona e parabola si ricavano
 
 $$\boxed{v_c(s)=2\sqrt{\frac g\pi}\,Q(s)},\qquad
 \boxed{v_p(s)=\sqrt{g\kappa}\,U(s)}.$$
-
-Entrambe sono nulle agli estremi e massime a $s=L/2$, con valori $2\sqrt{g/\pi}$ e $\sqrt{g\kappa}$ rispettivamente.
 
 #### 8.3.2. Arco di circonferenza
 
@@ -114,24 +130,26 @@ Con $\beta(s)$ e $\Delta(s)$ definiti nella sezione 8.2.2, la conservazione dell
 
 $$\boxed{v_a(s)=\sqrt{2gR\Delta(s)}}.$$
 
-Anche questa velocità è nulla agli estremi e massima a $s=L/2$, con valore $\sqrt{2gR(1-\cos\alpha)}\approx3.61391\,\mathrm{m/s}$ per $g=9.81\,\mathrm{m/s^2}$.
+#### 8.3.3. Velocità massime
+
+- **Brachistocrona:** $v_{c,\max}=v_c(L/2)=2\sqrt{g/\pi}\approx3.53419\,\mathrm{m/s}$.
+- **Arco di circonferenza:** $v_{a,\max}=v_a(L/2)=\sqrt{2gR(1-\cos\alpha)}\approx3.61391\,\mathrm{m/s}$.
+- **Parabola:** $v_{p,\max}=v_p(L/2)=\sqrt{g\kappa}\approx3.73263\,\mathrm{m/s}$.
 
 ![velocita-spazio.svg](grafici-coerenti/velocita-spazio.svg)
 
 ### 8.4. Accelerazione nello spazio percorso
 
-
-
 #### 8.4.1. Accelerazione tangenziale nello spazio percorso
+
+L'accelerazione tangenziale è $a_\tau(s)=v(s)\,dv/ds$. Per tutte e tre le traiettorie è positiva nella discesa, nulla a $s=L/2$ e negativa nella risalita.
 
 ##### 8.4.1.1. Brachistocrona e parabola
 
-L'accelerazione tangenziale è $a_\tau(s)=v(s)\,dv/ds$. Per le due traiettorie risulta
+Per brachistocrona e parabola risulta
 
 $$\boxed{a_{\tau,c}(s)=gC(s)},\qquad
 \boxed{a_{\tau,p}(s)=-\frac{g\kappa X(s)}{\sqrt{D(s)}}}.$$
-
-È positiva nella discesa, nulla a $s=L/2$ e negativa nella risalita. I valori estremi sono $\pm g$ per la cicloide e $\pm g\kappa/\sqrt{1+\kappa^2}$ per la parabola, con segno positivo alla partenza. Agli estremi si usano i limiti dall'interno del percorso.
 
 ##### 8.4.1.2. Arco di circonferenza
 
@@ -139,20 +157,28 @@ Dalla proiezione della gravità sulla tangente, oppure da $a_\tau=v\,dv/ds$, ott
 
 $$\boxed{a_{\tau,a}(s)=-g\sin\beta(s)}.$$
 
-I valori agli estremi sono $g\sin\alpha$ in A e $-g\sin\alpha$ in B. L'accelerazione tangenziale si annulla a $s=L/2$ ed è antisimmetrica rispetto a metà percorso.
+##### 8.4.1.3. Valori massimi e minimi
+
+Per ciascuna traiettoria il massimo si raggiunge in A e il minimo in B, con valori opposti. I massimi sono:
+
+- **Brachistocrona:** $a_{\tau,c,\max}=g$.
+- **Arco di circonferenza:** $a_{\tau,a,\max}=g\sin\alpha\approx9.05014\,\mathrm{m/s^2}$.
+- **Parabola:** $a_{\tau,p,\max}=g\kappa/\sqrt{1+\kappa^2}\approx8.02116\,\mathrm{m/s^2}$.
+
+I minimi sono i rispettivi valori negativi. Agli estremi si intendono le derivate unilaterali relative al tratto da A a B.
 
 ![accelerazione-spazio.svg](grafici-coerenti/accelerazione-spazio.svg)
 
 #### 8.4.2. Accelerazione normale nello spazio percorso
 
+Il modulo dell'accelerazione normale è $a_n=v^2/\rho$. Per tutte e tre le traiettorie è nullo agli estremi e massimo a $s=L/2$, con limiti dall'interno alle cuspidi della cicloide.
+
 ##### 8.4.2.1. Brachistocrona e parabola
 
-Il modulo dell'accelerazione normale è $a_n=v^2/\rho$. I raggi di curvatura sono $\rho_c(s)=4Q(s)/\pi$ e $\rho_p(s)=D(s)^{3/2}/\kappa$, da cui
+I raggi di curvatura sono $\rho_c(s)=4Q(s)/\pi$ e $\rho_p(s)=D(s)^{3/2}/\kappa$, da cui
 
 $$\boxed{a_{n,c}(s)=gQ(s)},\qquad
 \boxed{a_{n,p}(s)=\frac{g\kappa^2U(s)^2}{D(s)^{3/2}}}.$$
-
-I moduli sono nulli agli estremi e massimi a $s=L/2$: $g$ per la cicloide e $g\kappa^2$ per la parabola. Alle cuspidi della cicloide la formula indica il limite dall'interno, poiché $\rho_c$ si annulla.
 
 ##### 8.4.2.2. Arco di circonferenza
 
@@ -160,7 +186,15 @@ Il raggio di curvatura è $\rho_a=R$, costante. Quindi
 
 $$\boxed{a_{n,a}(s)=\frac{v_a(s)^2}{R}=2g\Delta(s)}.$$
 
-Il modulo è nullo agli estremi e massimo a $s=L/2$, con valore $2g(1-\cos\alpha)$.
+##### 8.4.2.3. Accelerazioni normali massime
+
+I massimi si raggiungono nel punto più basso di ciascuna traiettoria:
+
+- **Brachistocrona:** $a_{n,c,\max}=g$.
+- **Arco di circonferenza:** $a_{n,a,\max}=2g(1-\cos\alpha)\approx12.04872\,\mathrm{m/s^2}$.
+- **Parabola:** $a_{n,p,\max}=g\kappa^2\approx19.78757\,\mathrm{m/s^2}$.
+
+Il minimo comune è zero, raggiunto agli estremi.
 
 ![accelerazione-normale-spazio.svg](grafici-coerenti/accelerazione-normale-spazio.svg)
 
@@ -168,14 +202,14 @@ Il modulo è nullo agli estremi e massimo a $s=L/2$, con valore $2g(1-\cos\alpha
 
 #### 8.5.1. Strappo scalare nello spazio percorso
 
-##### 8.5.1.1. Brachistocrona e parabola
-
 Come nella telemetria nel tempo, distinguiamo lo strappo scalare $j_s=da_\tau/dt=d^3s/dt^3$ dalle componenti dello strappo vettoriale $\mathbf j=d\mathbf a/dt$. Esprimere lo strappo in funzione di $s$ non significa sostituire la derivata temporale con una derivata spaziale: vale $j_s(s)=v(s)\,da_\tau/ds$.
+
+Per tutte e tre le traiettorie, lo strappo scalare è negativo nell'intervallo interno, nullo agli estremi e minimo a $s=L/2$.
+
+##### 8.5.1.1. Brachistocrona e parabola
 
 $$\boxed{j_{s,c}(s)=-\frac{g\sqrt{\pi g}}2\,Q(s)},\qquad
 \boxed{j_{s,p}(s)=-\frac{(g\kappa)^{3/2}U(s)}{D(s)^2}}.$$
-
-Entrambe le funzioni sono negative nell'intervallo interno, nulle agli estremi e minime a $s=L/2$.
 
 ##### 8.5.1.2. Arco di circonferenza
 
@@ -183,15 +217,25 @@ Applicando $j_s=v\,da_\tau/ds$ e $d\beta/ds=1/R$, troviamo
 
 $$\boxed{j_{s,a}(s)=-\frac{g}{R}\,v_a(s)\cos\beta(s)}.$$
 
-La funzione è negativa nell'intervallo interno, nulla agli estremi e minima a $s=L/2$.
+##### 8.5.1.3. Valori minimi
+
+I minimi si raggiungono nel punto più basso di ciascuna traiettoria:
+
+- **Brachistocrona:** $j_{s,c,\min}=-g\sqrt{\pi g}/2\approx-27.23005\,\mathrm{m/s^3}$.
+- **Arco di circonferenza:** $j_{s,a,\min}=-g v_{a,\max}/R\approx-32.70638\,\mathrm{m/s^3}$.
+- **Parabola:** $j_{s,p,\min}=-(g\kappa)^{3/2}\approx-52.00512\,\mathrm{m/s^3}$.
+
+Il massimo comune è zero, raggiunto agli estremi. Il simbolo $v_{a,\max}$ è definito nella sezione 8.3.3.
 
 ![strappo-tangenziale-spazio.svg](grafici-coerenti/strappo-tangenziale-spazio.svg)
 
 #### 8.5.2. Componente tangenziale dello strappo vettoriale
 
+Tenendo conto della rotazione della tangente, vale $j_\tau=j_s-v^3/\rho^2$ per tutte e tre le traiettorie.
+
 ##### 8.5.2.1. Brachistocrona e parabola
 
-Tenendo conto della rotazione della tangente, $j_\tau=j_s-v^3/\rho^2$, otteniamo
+Per brachistocrona e parabola otteniamo
 
 $$\boxed{j_{\tau,c}(s)=-g\sqrt{\pi g}\,Q(s)},\qquad
 \boxed{j_{\tau,p}(s)=-\frac{(g\kappa)^{3/2}(1+\kappa^2)U(s)}{D(s)^3}}.$$
@@ -202,20 +246,28 @@ Dalla relazione $j_\tau=j_s-v^3/R^2$, risulta
 
 $$\boxed{j_{\tau,a}(s)=-\frac{g\,v_a(s)}{R}\left[3\cos\beta(s)-2\cos\alpha\right]}.$$
 
-Anche questa componente è negativa nell'intervallo interno, nulla agli estremi e minima a $s=L/2$.
+##### 8.5.2.3. Valori minimi
+
+I minimi si raggiungono nel punto più basso di ciascuna traiettoria:
+
+- **Brachistocrona:** $j_{\tau,c,\min}=-g\sqrt{\pi g}\approx-54.46010\,\mathrm{m/s^3}$.
+- **Arco di circonferenza:** $j_{\tau,a,\min}=-(g v_{a,\max}/R)(3-2\cos\alpha)\approx-72.87660\,\mathrm{m/s^3}$.
+- **Parabola:** $j_{\tau,p,\min}=-(g\kappa)^{3/2}(1+\kappa^2)\approx-156.90371\,\mathrm{m/s^3}$.
+
+Il massimo comune è zero, raggiunto agli estremi.
 
 ![strappo-vettoriale-tangenziale-spazio.svg](grafici-coerenti/strappo-vettoriale-tangenziale-spazio.svg)
 
 #### 8.5.3. Componente normale dello strappo vettoriale
 
+La relazione generale è $j_n=v\,da_n/ds+va_\tau/\rho$. Per tutte e tre le traiettorie, la componente è positiva nella discesa, nulla a $s=L/2$ e negativa nella risalita. Per parabola e circonferenza è nulla anche agli estremi.
+
 ##### 8.5.3.1. Brachistocrona e parabola
 
-Dalla relazione $j_n=v\,da_n/ds+va_\tau/\rho$ si ricavano
+Per brachistocrona e parabola si ricavano
 
 $$\boxed{j_{n,c}(s)=g\sqrt{\pi g}\,C(s)},\qquad
 \boxed{j_{n,p}(s)=-\frac{3g\kappa^2\sqrt{g\kappa}(1+\kappa^2)X(s)U(s)}{D(s)^3}}.$$
-
-Le componenti sono positive nella discesa, nulle a $s=L/2$ e negative nella risalita. Per la parabola sono nulle anche agli estremi. Per la cicloide i limiti in A e B sono rispettivamente $g\sqrt{\pi g}$ e $-g\sqrt{\pi g}$.
 
 ##### 8.5.3.2. Arco di circonferenza
 
@@ -225,13 +277,25 @@ $$\boxed{j_{n,a}(s)=-\frac{3g}{R}\,v_a(s)\sin\beta(s)}.$$
 
 La componente è positiva nella discesa e negativa nella risalita. È nulla agli estremi e a $s=L/2$, ed è antisimmetrica rispetto a metà percorso.
 
+##### 8.5.3.3. Valori massimi e minimi
+
+Per ciascuna traiettoria il minimo è l'opposto del massimo. I massimi sono:
+
+- **Brachistocrona:** $j_{n,c,\max}=g\sqrt{\pi g}\approx54.46010\,\mathrm{m/s^3}$.
+- **Arco di circonferenza:** $j_{n,a,\max}\approx50.22464\,\mathrm{m/s^3}$.
+- **Parabola:** $j_{n,p,\max}\approx116.00289\,\mathrm{m/s^3}$.
+
+Per la cicloide gli estremi sono limiti alle cuspidi: massimo in A e minimo in B. Per circonferenza e parabola i valori sono ottenuti numericamente dalle leggi precedenti e si raggiungono in punti interni, prima e dopo il punto più basso rispettivamente.
+
 ![strappo-normale-spazio.svg](grafici-coerenti/strappo-normale-spazio.svg)
 
 #### 8.5.4. Derivata del modulo dell'accelerazione normale
 
+La grandezza distinta $q_n=da_n/dt=v\,da_n/ds$ si calcola con la stessa regola su tutte e tre le traiettorie.
+
 ##### 8.5.4.1. Brachistocrona e parabola
 
-La grandezza distinta $q_n=da_n/dt=v\,da_n/ds$ è
+Per brachistocrona e parabola risulta
 
 $$\boxed{q_{n,c}(s)=\frac{g\sqrt{\pi g}}2\,C(s)},\qquad
 \boxed{q_{n,p}(s)=-\frac{g\kappa^2\sqrt{g\kappa}X(s)U(s)\left[2+\kappa^2\left(3-X(s)^2\right)\right]}{D(s)^3}}.$$
@@ -243,6 +307,16 @@ La grandezza distinta $q_n=v\,da_n/ds$ vale
 $$\boxed{q_{n,a}(s)=-\frac{2g}{R}\,v_a(s)\sin\beta(s)}.$$
 
 Ha gli stessi zeri e lo stesso segno di $j_{n,a}$, con $j_{n,a}=\tfrac32 q_{n,a}$. Tutte le formule circolari di questa sezione valgono su $0\leq s\leq L$, con limiti dall'interno agli estremi, e conservano le unità fisiche delle corrispondenti leggi nel tempo.
+
+##### 8.5.4.3. Valori massimi e minimi
+
+Per ciascuna traiettoria il minimo è l'opposto del massimo. I massimi sono:
+
+- **Brachistocrona:** $q_{n,c,\max}=g\sqrt{\pi g}/2\approx27.23005\,\mathrm{m/s^3}$.
+- **Arco di circonferenza:** $q_{n,a,\max}\approx33.48309\,\mathrm{m/s^3}$.
+- **Parabola:** $q_{n,p,\max}\approx100.97064\,\mathrm{m/s^3}$.
+
+Per la cicloide si intendono i limiti alle cuspidi. Per circonferenza e parabola gli estremi sono interni e i valori sono ottenuti numericamente dalle leggi precedenti.
 
 ![derivata-accelerazione-normale-spazio.svg](grafici-coerenti/derivata-accelerazione-normale-spazio.svg)
 

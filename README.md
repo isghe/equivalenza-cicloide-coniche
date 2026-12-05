@@ -10,6 +10,8 @@ I casi sviluppati sono la **parabola ad asse verticale, concava verso l'alto**, 
 
 L'equivalenza riguarda la lunghezza geometrica. Il confronto dinamico considera la discesa in un campo gravitazionale uniforme, senza attrito e con partenza da fermo: a parità di lunghezza, le traiettorie possono avere tempi, velocità e accelerazioni diversi.
 
+Per tutti i valori numerici e i grafici si adotta $g=9.81\,\mathrm{m/s^2}$.
+
 ## 2. Brachistocrona
 
 La brachistocrona è un arco completo di cicloide, parametrizzato da
@@ -109,6 +111,16 @@ Le tre traiettorie hanno quindi gli stessi estremi e la stessa lunghezza esatta:
 
 $$\boxed{L_c=L_p=L_a=\frac8\pi\approx2.546479089470326}.$$
 
+### 4.3. Tempi di percorrenza
+
+Con coordinate in metri, partenza da fermo e assenza di attrito, i tempi di percorrenza da A a B sono:
+
+- **Brachistocrona:** $t_c=2\sqrt{\pi/g}\approx1.131801925\,\mathrm{s}$.
+- **Arco di circonferenza:** $t_a\approx1.142180878\,\mathrm{s}$.
+- **Parabola:** $t_p\approx1.172769223\,\mathrm{s}$.
+
+Le espressioni integrali dei tempi per circonferenza e parabola sono definite nella [telemetria analitica nel tempo](telemetria-tempo.md). A parità di estremi e lunghezza, risulta $t_c<t_a<t_p$.
+
 ## 5. Telemetria analitica
 
 Le leggi di spazio percorso, velocità, accelerazione e strappo per brachistocrona, parabola e arco di circonferenza sono sviluppate nei documenti:
@@ -116,7 +128,7 @@ Le leggi di spazio percorso, velocità, accelerazione e strappo per brachistocro
 - [Telemetria analitica nel tempo](telemetria-tempo.md).
 - [Telemetria analitica nello spazio percorso](telemetria-spazio.md).
 
-Lo spazio percorso $s$ è la lunghezza d'arco misurata da A. Nei grafici le coordinate sono espresse in metri e l'accelerazione di gravità è $g=9.81\,\mathrm{m/s^2}$.
+Lo spazio percorso $s$ è la lunghezza d'arco misurata da A.
 
 ## 6. Stato della questione
 
