@@ -2,10 +2,14 @@
 
 Consideriamo l'esempio $A=(-1,0)$, $B=(1,0)$, con coordinate in metri, partenza da fermo e assenza di attrito. Indichiamo con $g>0$ l'accelerazione di gravità (nei grafici $g=9.81\,\mathrm{m/s^2}$). Le formule seguenti sono espresse in unità SI. Lo spazio $s(t)$ è la lunghezza d'arco percorsa da A, non la coordinata orizzontale $x(t)$; poniamo $t=0$ alla partenza e consideriamo il moto fino al primo arrivo in B.
 
+Nel confronto includiamo anche l'arco inferiore di circonferenza del [README](README.md). L'indice $a$ identifica le sue grandezze; i parametri $\alpha$ e $R$ sono definiti dalla condizione di lunghezza comune $L=8/\pi$.
+
 **Indice**
 
 - [7.1. Spazio percorso nel tempo sulla brachistocrona](#71-spazio-percorso-nel-tempo-sulla-brachistocrona)
-- [7.2. Spazio percorso nel tempo sulla parabola](#72-spazio-percorso-nel-tempo-sulla-parabola)
+- [7.2. Spazio percorso nel tempo su parabola e circonferenza](#72-spazio-percorso-nel-tempo-su-parabola-e-circonferenza)
+  - [7.2.1. Parabola](#721-parabola)
+  - [7.2.2. Arco di circonferenza](#722-arco-di-circonferenza)
 - [7.3. Velocità nel tempo](#73-velocità-nel-tempo)
 - [7.4. Accelerazione nel tempo](#74-accelerazione-nel-tempo)
   - [7.4.1. Accelerazione tangenziale nel tempo](#741-accelerazione-tangenziale-nel-tempo)
@@ -28,7 +32,9 @@ Integrando da $\theta=0$ e sostituendo $\theta=\sqrt{\pi g}\,t$, otteniamo
 $$\boxed{s_c(t)=\frac4\pi\left[1-\cos\left(\frac{\sqrt{\pi g}}2\,t\right)\right]},\qquad
 0\leq t\leq t_c=2\sqrt{\frac\pi g}.$$
 
-### 7.2. Spazio percorso nel tempo sulla parabola
+### 7.2. Spazio percorso nel tempo su parabola e circonferenza
+
+#### 7.2.1. Parabola
 
 Per la parabola $y=\kappa(x^2-1)/2$, la conservazione dell'energia fornisce
 
@@ -51,6 +57,23 @@ Questa è una rappresentazione esatta tramite l'inversa di un integrale ellittic
 
 Entrambe le funzioni partono da zero e raggiungono la stessa lunghezza: $s_c(t_c)=s_p(t_p)=8/\pi$. I tempi di arrivo sono diversi, con $t_c<t_p$.
 
+#### 7.2.2. Arco di circonferenza
+
+Usiamo il semiangolo $\alpha$ e il raggio $R$ definiti nel [README](README.md), con $\alpha/\sin\alpha=4/\pi$ e $R=1/\sin\alpha$. Il parametro angolare $\beta$ cresce da $-\alpha$ in A a $\alpha$ in B; la lunghezza percorsa è $s=R(\beta+\alpha)$.
+
+Dalla conservazione dell'energia definiamo la funzione tempo
+
+$$H(\beta)=\sqrt{\frac{R}{2g}}\int_{-\alpha}^{\beta}\frac{du}{\sqrt{\cos u-\cos\alpha}}.$$
+
+Le singolarità agli estremi sono integrabili. La funzione $H$ è continua e strettamente crescente su $[-\alpha,\alpha]$, quindi ammette l'inversa $\beta(t)=H^{-1}(t)$. La terza legge dello spazio percorso è
+
+$$\boxed{s_a(t)=R\left[\alpha+\beta(t)\right]},\qquad
+0\leq t\leq t_a=H(\alpha).$$
+
+La rappresentazione è esatta e usa l'inversa di un integrale ellittico. Per il calcolo numerico si può porre $\beta=-\alpha\cos\psi$, con $0\leq\psi\leq\pi$, eliminando le singolarità dell'integrando con i rispettivi limiti finiti.
+
+Anche $s_a(0)=0$ e $s_a(t_a)=8/\pi$. Con $g=9.81\,\mathrm{m/s^2}$, i tempi totali sono circa $t_c=1.131801925\,\mathrm{s}$, $t_a=1.142180878\,\mathrm{s}$ e $t_p=1.172769223\,\mathrm{s}$: $t_c<t_a<t_p$.
+
 ![spazio-tempo.svg](grafici-coerenti\spazio-tempo.svg)
 
 ### 7.3. Velocità nel tempo
@@ -60,7 +83,7 @@ La velocità scalare lungo ciascuna traiettoria è $v(t)=ds/dt$. Derivando le du
 $$\boxed{v_c(t)=2\sqrt{\frac g\pi}\sin\left(\frac{\sqrt{\pi g}}2\,t\right)},\qquad
 0\leq t\leq t_c=2\sqrt{\frac\pi g}.$$
 
-Per la parabola, usando $x(t)=-\cos\varphi(t)$ e $\varphi(t)=T^{-1}(t)$ definiti nella sezione 7.2, risulta
+Per la parabola, usando $x(t)=-\cos\varphi(t)$ e $\varphi(t)=T^{-1}(t)$ definiti nella sezione 7.2.1, risulta
 
 $$\boxed{v_p(t)=\sqrt{g\kappa}\sin\varphi(t)
 =\sqrt{g\kappa}\sin\bigl(T^{-1}(t)\bigr)},\qquad
@@ -76,6 +99,8 @@ Con $g=9.81\,\mathrm{m/s^2}$, i valori massimi sono circa $3.53419\,\mathrm{m/s}
 ![velocita-tempo.svg](grafici-coerenti\velocita-tempo.svg)
 
 ### 7.4. Accelerazione nel tempo
+
+
 
 #### 7.4.1. Accelerazione tangenziale nel tempo
 
@@ -125,7 +150,7 @@ Per la parabola $y=\kappa(x^2-1)/2$, il raggio di curvatura è
 
 $$\rho_p(x)=\frac{(1+\kappa^2x^2)^{3/2}}{\kappa}.$$
 
-Sostituendo $x(t)=-\cos\varphi(t)$ e $v_p(t)^2=g\kappa\sin^2\varphi(t)$, con $\varphi(t)=T^{-1}(t)$ definita nella sezione 7.2, risulta
+Sostituendo $x(t)=-\cos\varphi(t)$ e $v_p(t)^2=g\kappa\sin^2\varphi(t)$, con $\varphi(t)=T^{-1}(t)$ definita nella sezione 7.2.1, risulta
 
 $$\boxed{a_{n,p}(t)=\frac{g\kappa^2\sin^2\varphi(t)}{\left(1+\kappa^2\cos^2\varphi(t)\right)^{3/2}}},\qquad
 0\leq t\leq t_p=T(\pi).$$
@@ -194,7 +219,7 @@ Si misura in $\mathrm{m/s^3}$ e può avere entrambi i segni, poiché è una comp
 $$\boxed{j_{n,c}(t)=g\sqrt{\pi g}\cos\left(\frac{\sqrt{\pi g}}2\,t\right)},\qquad
 0\leq t\leq t_c=2\sqrt{\frac\pi g}.$$
 
-Per la parabola, usando $\varphi(t)=T^{-1}(t)$ definita nella sezione 7.2, otteniamo
+Per la parabola, usando $\varphi(t)=T^{-1}(t)$ definita nella sezione 7.2.1, otteniamo
 
 $$\boxed{j_{n,p}(t)=\frac{3g\kappa^2\sqrt{g\kappa}(1+\kappa^2)\sin\varphi(t)\cos\varphi(t)}{\left(1+\kappa^2\cos^2\varphi(t)\right)^3}},\qquad
 0\leq t\leq t_p=T(\pi).$$
