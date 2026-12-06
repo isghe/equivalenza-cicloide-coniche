@@ -197,7 +197,7 @@ def make_svg(name, title, mode, index, series):
     parts += [xml_text(305.28, 300, xlabel), xml_text(33, 156.6, ylabel, extra='transform="rotate(-90 33 156.6)"')]
     for x, label, color in [(94, 'Brachistocrona', '#1f77b4'), (247, 'Parabola', '#ff7f0e'), (361, 'Circonferenza', '#2ca02c')]:
         parts += [xml_line(x, 323, x+25, 323, color=color, width=2), xml_text(x+33, 327, label, anchor='start')]
-    parts += [xml_text(288, 351, 'κ = 1.420240026584  •  Lunghezza comune: 8/π m', size=10), '</g></svg>']
+    parts += [xml_text(288, 351, 'Lunghezza comune: 8/π m', size=10), '</g></svg>']
     svg = '\n'.join(parts)+'\n'
     root = ET.fromstring(svg)
     assert len(root.findall('.//s:path', NS)) == 3
@@ -291,7 +291,7 @@ def geometria():
         testo(280, 319, 'Parabola', 'start').replace('x="280.0000"', 'x="280"'),
         '<line x1="361" y1="315" x2="386" y2="315" stroke="#2ca02c" stroke-width="2" />'
         '<text x="394" y="319" text-anchor="start" font-size="11">Circonferenza</text>'
-        + testo(288, 351, 'κ = 1.420240026584  •  Lunghezza comune: 8/π m', corpo=10),
+        + testo(288, 351, 'Lunghezza comune: 8/π m', corpo=10),
         '</g></svg>',
     ]
     return chr(10).join(parti)
