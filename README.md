@@ -14,6 +14,23 @@ Per tutti i valori numerici e i grafici si adotta $g=9.81\thinspace\mathrm{m/s^2
 
 ![Geometria delle traiettorie: brachistocrona, parabola e arco di circonferenza](grafici-coerenti/geometria.svg)
 
+**Indice**
+
+- [1. Problema](#1-problema)
+- [2. Brachistocrona](#2-brachistocrona)
+- [3. Archi di coniche equivalenti](#3-archi-di-coniche-equivalenti)
+  - [3.1. Parabola](#31-parabola)
+  - [3.2. Arco di circonferenza](#32-arco-di-circonferenza)
+  - [3.3. Altri rapporti di lunghezza](#33-altri-rapporti-di-lunghezza)
+- [4. Valori numerici ed esempio](#4-valori-numerici-ed-esempio)
+  - [4.1. Parametri adimensionali](#41-parametri-adimensionali)
+  - [4.2. Estremi A=(-1,0) e B=(1,0)](#42-estremi-a-10-e-b10)
+  - [4.3. Tempi di percorrenza](#43-tempi-di-percorrenza)
+  - [4.4. Archi con il tempo di discesa minimo](#44-archi-con-il-tempo-di-discesa-minimo)
+- [5. Telemetria analitica](#5-telemetria-analitica)
+- [6. Stato della questione](#6-stato-della-questione)
+- [Grafici, test e licenze](#grafici-test-e-licenze)
+
 ## 2. Brachistocrona
 
 La brachistocrona è un arco completo di cicloide, parametrizzato da
