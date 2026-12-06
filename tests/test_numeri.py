@@ -82,15 +82,15 @@ class NumeriPubblicati(unittest.TestCase):
         g, k = r.G, r.KAPPA
         basso = {'cicloide': math.pi, 'parabola': 0.0, 'cerchio': 0.0}
         nel_punto_basso = {c: r.grandezze(c, p) for c, p in basso.items()}
-        ordine = ('cicloide', 'cerchio', 'parabola')
+        ordine = ('cicloide', 'parabola', 'cerchio')
         velocita = [nel_punto_basso[c]['v'] for c in ordine]
-        tangenziale = [g * math.sin(r.ALFA), g * k / math.sqrt(1 + k * k)]
-        normale = [nel_punto_basso[c]['an'] for c in ('cerchio', 'parabola')]
+        tangenziale = [g * k / math.sqrt(1 + k * k), g * math.sin(r.ALFA)]
+        normale = [nel_punto_basso[c]['an'] for c in ('parabola', 'cerchio')]
         scalare = [nel_punto_basso[c]['js'] for c in ordine]
         vettoriale = [nel_punto_basso[c]['jt'] for c in ordine]
         # Sulla cicloide i massimi di j_n e q_n sono limiti alla cuspide.
-        jn = [g * math.sqrt(math.pi * g), r.massimo('cerchio', 'jn'), r.massimo('parabola', 'jn')]
-        qn = [jn[0] / 2, r.massimo('cerchio', 'qn'), r.massimo('parabola', 'qn')]
+        jn = [g * math.sqrt(math.pi * g), r.massimo('parabola', 'jn'), r.massimo('cerchio', 'jn')]
+        qn = [jn[0] / 2, r.massimo('parabola', 'qn'), r.massimo('cerchio', 'qn')]
         return velocita + tangenziale + normale + scalare + vettoriale + jn + qn
 
     def test_telemetrie(self):
