@@ -71,6 +71,22 @@ Anche $\alpha$ è indipendente da $x_0$, $h$ e $d$: la condizione di lunghezza d
 
 $$y=h+R\cos\alpha-\sqrt{R^2-(x-m)^2},\qquad x_0\leq x\leq x_0+d.$$
 
+### 3.3. Altri rapporti di lunghezza
+
+Le condizioni precedenti valgono anche per altri valori del rapporto $\lambda=L/d$ fra la lunghezza dell'arco e la corda AB. La brachistocrona impone il caso $\lambda=4/\pi$.
+
+- **Parabola:** per ogni $\lambda>1$ l'equazione $F(\kappa)=\lambda$ ha un'unica soluzione positiva $\kappa(\lambda)$, per le proprietà di $F$ viste nella sezione 3.1.
+- **Arco inferiore di circonferenza:** per ogni $\lambda$ compreso fra 1 e $\pi/2$, estremi esclusi, l'equazione $\alpha/\sin\alpha=\lambda$ ha un'unica soluzione $\alpha(\lambda)$ nell'intervallo $(0,\pi/2)$.
+
+Per ciascuna curva c'è un rapporto di riferimento, che si ottiene quando la corda AB è il lato retto, cioè la corda per il fuoco perpendicolare all'asse (per la circonferenza, un diametro):
+
+- **Parabola:** si ha $\kappa=1$ e $\lambda=P/2$, dove $P=\sqrt2+\ln(1+\sqrt2)$ è la [costante parabolica universale](https://mathworld.wolfram.com/UniversalParabolicConstant.html).
+- **Circonferenza:** si ha $\alpha=\pi/2$ e $\lambda=\pi/2$, cioè la semicirconferenza.
+
+Poiché $P/2<4/\pi<\pi/2$, nel caso della brachistocrona risulta $\kappa>1$, mentre $\alpha<\pi/2$.
+
+La condizione per la parabola ammette anche una lettura probabilistica. Se $X$ è una variabile uniforme su $[0,1]$, allora $F(k)=\mathbb{E}\left[\sqrt{1+k^2X^2}\right]$. Quindi $\kappa$ è il valore per cui un punto scelto uniformemente sul segmento da $(1,0)$ a $(1,\kappa)$ ha distanza media $4/\pi$ dall'origine. È la stessa identità integrale, riformulata.
+
 ## 4. Valori numerici ed esempio
 
 ### 4.1. Parametri adimensionali
