@@ -104,9 +104,12 @@ def tempo_minimo_circonferenza(alfa, n=2000):
 
 
 def validate_math():
-    # I parametri di tempo minimo sono un minimo locale del tempo di discesa.
+    # I parametri di tempo minimo sono un minimo locale del tempo di discesa e lo rendono
+    # stazionario: la derivata (differenza centrata) è nulla entro 1e-7, cioè il parametro
+    # è esatto entro circa 1e-6.
     for tempo, centro in ((tempo_minimo_parabola, K_MIN), (tempo_minimo_circonferenza, ALPHA_MIN)):
         assert tempo(centro) < tempo(centro-1e-3) and tempo(centro) < tempo(centro+1e-3)
+        assert abs((tempo(centro+1e-4)-tempo(centro-1e-4))/2e-4) < 1e-7
     assert math.isclose(2*R*ALPHA, L, rel_tol=1e-14)
     for curve in range(3):
         first, last = values(curve, 0), values(curve, math.pi)

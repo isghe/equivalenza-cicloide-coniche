@@ -14,8 +14,23 @@ NOMI = {'velocita': 'v', 'accelerazione': 'at', 'accelerazione-normale': 'an',
         'strappo-normale': 'jn', 'derivata-accelerazione-normale': 'qn'}
 
 
+# Le due figure di geometria, controllate da `Geometria`: ogni altro file è di telemetria.
+GEOMETRIE = {'geometria.svg', 'geometria-tempo-minimo.svg'}
+COLORI = {'cicloide': '#1f77b4', 'parabola': '#ff7f0e', 'cerchio': '#2ca02c'}
+LEGENDA = {'cicloide': 'Brachistocrona', 'parabola': 'Parabola', 'cerchio': 'Circonferenza'}
+
+
 def leggi(nome):
     return (CARTELLA / nome).read_text(encoding='utf-8')
+
+
+def colori_dei_tracciati(svg):
+    return re.findall(r'<path d="[^"]+" fill="none" stroke="(#\w+)"', svg)
+
+
+def voci_di_legenda(svg):
+    """Coppie (colore, nome) della legenda, nell'ordine in cui compaiono."""
+    return re.findall(r'<line [^>]*stroke="(#\w+)" stroke-width="2" />\s*<text[^>]*>([^<]+)</text>', svg)
 
 
 def tracciati(svg):
@@ -92,6 +107,9 @@ class Geometria(unittest.TestCase):
         }
         curve = tracciati(svg)
         self.assertEqual(len(curve), 3)
+        # Colore di ogni tracciato e legenda: la curva geometrica è quella con il nome e il colore giusti.
+        self.assertEqual(colori_dei_tracciati(svg), [COLORI[c] for c in CURVE])
+        self.assertEqual(voci_di_legenda(svg), [(COLORI[c], LEGENDA[c]) for c in CURVE])
         for curva, pixel, lunghezza_attesa in zip(CURVE, curve, lunghezze):
             punti = [fisico(p) for p in pixel]
             with self.subTest(grafico=nome, curva=curva):
@@ -105,7 +123,7 @@ class Geometria(unittest.TestCase):
 class Telemetria(unittest.TestCase):
     def test_punti_dei_grafici(self):
         campioni = {c: r.campioni(c) for c in CURVE}
-        file = sorted(p.name for p in CARTELLA.glob('*.svg') if not p.name.startswith('geometria'))
+        file = sorted(p.name for p in CARTELLA.glob('*.svg') if p.name not in GEOMETRIE)
         self.assertEqual(len(file), 16)
         for nome in file:
             svg = leggi(nome)

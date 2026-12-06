@@ -40,25 +40,31 @@ def tempo_cerchio_integrale(a):
 
 def sezione_4_4():
     """Testo visibile della sezione 4.4: fino al titolo successivo di livello 1-3, senza commenti."""
-    testo = (RADICE / 'README.md').read_text(encoding='utf-8')
+    # I commenti si tolgono per primi: un titolo dentro un commento non è un titolo.
+    testo = re.sub(r'<!--.*?-->', '', (RADICE / 'README.md').read_text(encoding='utf-8'), flags=re.S)
     inizio = testo.index('### 4.4.')
     dopo_titolo = testo.index('\n', inizio) + 1
     seguente = re.search(r'^#{1,3} ', testo[dopo_titolo:], re.M)
     fine = dopo_titolo + seguente.start() if seguente else len(testo)
-    return re.sub(r'<!--.*?-->', '', testo[inizio:fine], flags=re.S)
+    return testo[inizio:fine]
 
 
 def tabelle(sezione):
-    """Tabelle della sezione, ciascuna come elenco di righe di celle; senza la riga dei trattini."""
-    risultato, corrente = [], []
+    """Tabelle della sezione, ciascuna come elenco di righe di celle; senza la riga dei trattini.
+
+    Un gruppo di righe che comincia con una barra è una tabella solo se la seconda riga è il
+    separatore, con tante celle quante l'intestazione.
+    """
+    risultato, gruppo = [], []
     for riga in sezione.splitlines() + ['']:
         if riga.startswith('|'):
-            celle = [c.strip() for c in riga.strip().strip('|').split('|')]
-            if not all(re.fullmatch(r':?-+:?', c) for c in celle):
-                corrente.append(celle)
-        elif corrente:
-            risultato.append(corrente)
-            corrente = []
+            gruppo.append([c.strip() for c in riga.strip().strip('|').split('|')])
+        elif gruppo:
+            intestazione = gruppo[0]
+            assert len(gruppo) > 1 and len(gruppo[1]) == len(intestazione) and all(
+                re.fullmatch(r':?-+:?', c) for c in gruppo[1]), f'tabella senza separatore: {intestazione}'
+            risultato.append([intestazione] + gruppo[2:])
+            gruppo = []
     return risultato
 
 
