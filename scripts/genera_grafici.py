@@ -2,7 +2,7 @@
 
 Uso, dalla radice del progetto (richiede soltanto la libreria standard):
 
-    python scripts/genera_grafici.py             riscrive i 17 SVG e stampa i valori
+    python scripts/genera_grafici.py             riscrive i 18 SVG e stampa i valori
     python scripts/genera_grafici.py --verifica  confronta senza scrivere nulla
 
 Le ultime cifre dipendono dalla libreria matematica della piattaforma.
@@ -27,6 +27,9 @@ for _ in range(80):
 ALPHA = (lo + hi) / 2
 R = 1 / math.sin(ALPHA)
 CA = math.cos(ALPHA)
+# Parametri di tempo minimo nelle due famiglie, a parità di estremi (tests/riferimento.py li ricava).
+K_MIN = 1.532366944047892
+ALPHA_MIN = 1.243324375156368
 NS = {'s': 'http://www.w3.org/2000/svg'}
 
 
@@ -81,7 +84,32 @@ def simpson_time(curve, n):
                 + sum((4 if i % 2 else 2)*dt_dphi(curve, i*h) for i in range(1, n)))
 
 
+def tempo_minimo_parabola(k, n=2000):
+    h = math.pi/n
+    f = lambda phi: math.sqrt((1+k*k*math.cos(phi)**2)/(G*k))
+    return h/3*(f(0)+f(math.pi)+sum((4 if i % 2 else 2)*f(i*h) for i in range(1, n)))
+
+
+def tempo_minimo_circonferenza(alfa, n=2000):
+    h = math.pi/n
+
+    def f(phi):
+        if phi == 0 or phi == math.pi:
+            return alfa/math.sqrt(alfa*math.sin(alfa)/2)
+        delta = 2 * math.sin(alfa*math.sin(phi/2)**2) * math.sin(alfa*math.cos(phi/2)**2)
+        return alfa*math.sin(phi)/math.sqrt(delta)
+
+    return math.sqrt(1/math.sin(alfa)/(2*G))*h/3*(
+        f(0)+f(math.pi)+sum((4 if i % 2 else 2)*f(i*h) for i in range(1, n)))
+
+
 def validate_math():
+    # I parametri di tempo minimo sono un minimo locale del tempo di discesa e lo rendono
+    # stazionario: la derivata (differenza centrata) è nulla entro 1e-7, cioè il parametro
+    # è esatto entro circa 1e-6.
+    for tempo, centro in ((tempo_minimo_parabola, K_MIN), (tempo_minimo_circonferenza, ALPHA_MIN)):
+        assert tempo(centro) < tempo(centro-1e-3) and tempo(centro) < tempo(centro+1e-3)
+        assert abs((tempo(centro+1e-4)-tempo(centro-1e-4))/2e-4) < 1e-7
     assert math.isclose(2*R*ALPHA, L, rel_tol=1e-14)
     for curve in range(3):
         first, last = values(curve, 0), values(curve, math.pi)
@@ -229,7 +257,30 @@ def grafici_telemetria(series):
 
 
 def geometria():
-    """Le tre traiettorie, con la stessa scala sui due assi."""
+    """Le tre traiettorie di pari lunghezza, con la stessa scala sui due assi."""
+    return disegna_geometria(
+        'Geometria delle traiettorie',
+        'Traiettorie da A=(-1, 0) a B=(1, 0): '
+        'brachistocrona (blu), parabola (arancione), arco inferiore di circonferenza (verde). '
+        'Raggio circolare R=1/sin(alpha), alpha/sin(alpha)=4/pi. Lunghezza comune esatta 8/pi. '
+        'Assi con la stessa scala.',
+        K, ALPHA, 'Lunghezza comune: 8/π m')
+
+
+def geometria_tempo_minimo():
+    """Brachistocrona e le due curve che minimizzano il tempo di discesa nelle loro famiglie."""
+    return disegna_geometria(
+        'Geometria delle traiettorie di tempo minimo',
+        'Traiettorie da A=(-1, 0) a B=(1, 0): '
+        'brachistocrona (blu), parabola di tempo minimo (arancione), '
+        'arco inferiore di circonferenza di tempo minimo (verde). '
+        'Raggio circolare R=1/sin(alpha). Assi con la stessa scala.',
+        K_MIN, ALPHA_MIN, 'Parabola e circonferenza di tempo minimo')
+
+
+def disegna_geometria(titolo, descrizione, k, alfa, piede):
+    raggio = 1 / math.sin(alfa)
+    ca = math.cos(alfa)
     scala = 426 / 2.6
     y0 = 67 + .17 * scala
     X = lambda x: 288 + scala * x
@@ -246,13 +297,10 @@ def geometria():
     parti = [
         "<?xml version='1.0' encoding='utf-8'?>",
         '<svg xmlns="http://www.w3.org/2000/svg" width="576pt" height="360pt" viewBox="0 0 576 360">',
-        '<title>Geometria delle traiettorie</title><desc>Traiettorie da A=(-1, 0) a B=(1, 0): '
-        'brachistocrona (blu), parabola (arancione), arco inferiore di circonferenza (verde). '
-        'Raggio circolare R=1/sin(alpha), alpha/sin(alpha)=4/pi. Lunghezza comune esatta 8/pi. '
-        'Assi con la stessa scala.</desc>',
+        f'<title>{titolo}</title><desc>{descrizione}</desc>',
         '<rect width="576" height="360" fill="white" />',
         '<g font-family="DejaVu Sans, Arial, sans-serif" fill="#000">',
-        testo(288, 31, 'Geometria delle traiettorie', corpo=13.2),
+        testo(288, 31, titolo, corpo=13.2),
     ]
     # Le etichette -1 e 1 stanno all'esterno degli estremi, per non essere coperte.
     for x, etichetta, scarto, ancora in [(-1, '−1', -12, 'end'), (-.5, '−0.5', 0, 'middle'),
@@ -269,9 +317,9 @@ def geometria():
 
     cicloide = [(-1 + (a - math.sin(a)) / math.pi, -(1 - math.cos(a)) / math.pi)
                 for a in (2 * math.pi * i / 800 for i in range(801))]
-    parabola = [(x, K * (x * x - 1) / 2) for x in (-1 + 2 * i / 800 for i in range(801))]
-    cerchio = [(R * math.sin(b), R * (CA - math.cos(b)))
-               for b in (-ALPHA + 2 * ALPHA * i / 1200 for i in range(1201))]
+    parabola = [(x, k * (x * x - 1) / 2) for x in (-1 + 2 * i / 800 for i in range(801))]
+    cerchio = [(raggio * math.sin(b), raggio * (ca - math.cos(b)))
+               for b in (-alfa + 2 * alfa * i / 1200 for i in range(1201))]
     tracciati = [
         '<path d="M ' + ' L '.join(f'{X(x):.4f} {Y(y):.4f}' for x, y in punti)
         + f'" fill="none" stroke="{colore}" stroke-width="2" />'
@@ -291,7 +339,7 @@ def geometria():
         testo(280, 319, 'Parabola', 'start').replace('x="280.0000"', 'x="280"'),
         '<line x1="361" y1="315" x2="386" y2="315" stroke="#2ca02c" stroke-width="2" />'
         '<text x="394" y="319" text-anchor="start" font-size="11">Circonferenza</text>'
-        + testo(288, 351, 'Lunghezza comune: 8/π m', corpo=10),
+        + testo(288, 351, piede, corpo=10),
         '</g></svg>',
     ]
     return chr(10).join(parti)
@@ -299,6 +347,7 @@ def geometria():
 
 def grafici(series):
     yield 'geometria.svg', geometria()
+    yield 'geometria-tempo-minimo.svg', geometria_tempo_minimo()
     yield from grafici_telemetria(series)
 
 

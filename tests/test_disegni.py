@@ -14,8 +14,23 @@ NOMI = {'velocita': 'v', 'accelerazione': 'at', 'accelerazione-normale': 'an',
         'strappo-normale': 'jn', 'derivata-accelerazione-normale': 'qn'}
 
 
+# Le due figure di geometria, controllate da `Geometria`: ogni altro file è di telemetria.
+GEOMETRIE = {'geometria.svg', 'geometria-tempo-minimo.svg'}
+COLORI = {'cicloide': '#1f77b4', 'parabola': '#ff7f0e', 'cerchio': '#2ca02c'}
+LEGENDA = {'cicloide': 'Brachistocrona', 'parabola': 'Parabola', 'cerchio': 'Circonferenza'}
+
+
 def leggi(nome):
     return (CARTELLA / nome).read_text(encoding='utf-8')
+
+
+def colori_dei_tracciati(svg):
+    return re.findall(r'<path d="[^"]+" fill="none" stroke="(#\w+)"', svg)
+
+
+def voci_di_legenda(svg):
+    """Coppie (colore, nome) della legenda, nell'ordine in cui compaiono."""
+    return re.findall(r'<line [^>]*stroke="(#\w+)" stroke-width="2" />\s*<text[^>]*>([^<]+)</text>', svg)
 
 
 def tracciati(svg):
@@ -57,7 +72,15 @@ def distanza_cicloide(punto):
 
 class Geometria(unittest.TestCase):
     def test_curve_estremi_e_scala(self):
-        svg = leggi('geometria.svg')
+        self.verifica('geometria.svg', r.KAPPA, r.ALFA, (r.LUNGHEZZA, r.LUNGHEZZA, r.LUNGHEZZA))
+
+    def test_curve_di_tempo_minimo(self):
+        k, a = r.KAPPA_MIN, r.ALFA_MIN
+        self.verifica('geometria-tempo-minimo.svg', k, a,
+                      (r.LUNGHEZZA, 2 * r.lunghezza_relativa_parabola(k), 2 * a / math.sin(a)))
+
+    def verifica(self, nome, kappa, alfa, lunghezze):
+        svg = leggi(nome)
         cerchi = [(float(x), float(y)) for x, y in
                   re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)"', svg)]
         (ax, ay), (bx, by) = cerchi
@@ -75,28 +98,32 @@ class Geometria(unittest.TestCase):
         for x, _, valore in etichette(svg, 'middle'):
             self.assertAlmostEqual(fisico((x, 0))[0], valore, delta=1e-5)
 
-        raggio_y = r.RAGGIO * math.cos(r.ALFA)
+        raggio = 1 / math.sin(alfa)
+        raggio_y = raggio * math.cos(alfa)
         errori = {
             'cicloide': distanza_cicloide,
-            'parabola': lambda p: abs(p[1] - r.KAPPA * (p[0] ** 2 - 1) / 2),
-            'cerchio': lambda p: abs(math.hypot(p[0], p[1] - raggio_y) - r.RAGGIO),
+            'parabola': lambda p: abs(p[1] - kappa * (p[0] ** 2 - 1) / 2),
+            'cerchio': lambda p: abs(math.hypot(p[0], p[1] - raggio_y) - raggio),
         }
         curve = tracciati(svg)
         self.assertEqual(len(curve), 3)
-        for nome, pixel in zip(CURVE, curve):
+        # Colore di ogni tracciato e legenda: la curva geometrica è quella con il nome e il colore giusti.
+        self.assertEqual(colori_dei_tracciati(svg), [COLORI[c] for c in CURVE])
+        self.assertEqual(voci_di_legenda(svg), [(COLORI[c], LEGENDA[c]) for c in CURVE])
+        for curva, pixel, lunghezza_attesa in zip(CURVE, curve, lunghezze):
             punti = [fisico(p) for p in pixel]
-            with self.subTest(curva=nome):
+            with self.subTest(grafico=nome, curva=curva):
                 for estremo, atteso in ((punti[0], (-1, 0)), (punti[-1], (1, 0))):
                     self.assertLess(math.dist(estremo, atteso), 2e-6)
-                self.assertLess(max(errori[nome](p) for p in punti), 3e-6)
+                self.assertLess(max(errori[curva](p) for p in punti), 3e-6)
                 lunghezza = sum(math.dist(p, q) for p, q in zip(punti, punti[1:]))
-                self.assertAlmostEqual(lunghezza, r.LUNGHEZZA, delta=1e-5)
+                self.assertAlmostEqual(lunghezza, lunghezza_attesa, delta=1e-5)
 
 
 class Telemetria(unittest.TestCase):
     def test_punti_dei_grafici(self):
         campioni = {c: r.campioni(c) for c in CURVE}
-        file = sorted(p.name for p in CARTELLA.glob('*.svg') if p.name != 'geometria.svg')
+        file = sorted(p.name for p in CARTELLA.glob('*.svg') if p.name not in GEOMETRIE)
         self.assertEqual(len(file), 16)
         for nome in file:
             svg = leggi(nome)

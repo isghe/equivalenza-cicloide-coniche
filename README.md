@@ -137,6 +137,42 @@ Con coordinate in metri, partenza da fermo e assenza di attrito, i tempi di perc
 
 Le espressioni integrali dei tempi per circonferenza e parabola sono definite nella [telemetria analitica nel tempo](telemetria-tempo.md). A parità di estremi e lunghezza, risulta $t_c<t_a<t_p$.
 
+### 4.4. Archi con il tempo di discesa minimo
+
+Finora le due curve sono state scelte con la stessa lunghezza della brachistocrona. Se si abbandona questa condizione e si cerca, in ciascuna famiglia, la curva più veloce fra gli stessi estremi, con partenza da fermo e senza attrito, si trovano altri parametri.
+
+Con $d=2$ i tempi di discesa sono
+
+$$t_p(\kappa)=2\sqrt{\frac{1+\kappa^2}{g\kappa}}\thinspace\mathrm{E}\left(\frac{\kappa^2}{1+\kappa^2}\right),\qquad
+t_a(\alpha)=\frac{2}{\sqrt{g\sin\alpha}}\thinspace\mathrm{K}\left(\sin^2\frac\alpha2\right),$$
+
+dove $\mathrm{E}(m)=\int_0^{\pi/2}\sqrt{1-m\sin^2\theta}\thinspace d\theta$ e $\mathrm{K}(m)=\int_0^{\pi/2}\dfrac{d\theta}{\sqrt{1-m\sin^2\theta}}$ sono gli integrali ellittici completi di seconda e di prima specie. Sono gli stessi integrali dei tempi definiti nella [telemetria analitica nel tempo](telemetria-tempo.md), scritti in forma ellittica. Per un $d$ qualsiasi i tempi si moltiplicano per $\sqrt{d/2}$: i parametri che li minimizzano non dipendono da $d$, da $x_0$ né da $h$.
+
+Annullando la derivata del logaritmo dei tempi si ottiene:
+
+| Curva | Parametro | $\lambda=L/d$ | Tempo (s) |
+|---|---|---|---|
+| Parabola | $\kappa_{\min}\approx1.532367$ | 1.310555 | 1.171240479 |
+| Arco di circonferenza | $\alpha_{\min}\approx1.243324\ \text{rad}$ | 1.313105 | 1.140218057 |
+
+I tempi sono in secondi, con le stesse coordinate in metri della sezione 4.3.
+
+![Geometria delle traiettorie di tempo minimo: brachistocrona, parabola e arco di circonferenza](grafici-coerenti/geometria-tempo-minimo.svg)
+
+Il minimo è stato cercato numericamente. L'unicità non è dimostrata: su 2001 punti equidistanti, con $\kappa$ fra 0.05 e 20 e $\alpha$ fra 0.02 e $\pi/2$, il tempo diminuisce prima del minimo e cresce dopo. Non si escludono altri estremi fra due punti della griglia o fuori da questi intervalli.
+
+Le due curve appartengono alle famiglie della sezione 3.3, con i rapporti $\lambda$ della tabella. Non hanno la lunghezza della brachistocrona e rispetto alle curve di pari lunghezza della sezione 4.3 guadagnano poco tempo:
+
+| Confronto | Parabola | Arco di circonferenza |
+|---|---|---|
+| Lunghezza in più rispetto alla brachistocrona | 2.93% | 3.13% |
+| Tempo in meno rispetto alla curva di pari lunghezza | 0.13% | 0.17% |
+| Tempo in più rispetto alla brachistocrona | 3.48% | 0.74% |
+
+La brachistocrona resta la più veloce fra tutte le curve con gli stessi estremi, in gravità uniforme, con partenza da fermo e senza attrito. L'ordine di arrivo non cambia: $t_c<t_{a,\min}<t_{p,\min}$.
+
+Le telemetrie e gli altri grafici restano riferiti al confronto a pari lunghezza: la geometria sopra è l'unica figura che descrive queste due curve.
+
 ## 5. Telemetria analitica
 
 Le leggi di spazio percorso, velocità, accelerazione e strappo per brachistocrona, parabola e arco di circonferenza sono sviluppate nei documenti:
