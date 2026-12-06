@@ -35,6 +35,18 @@ class Collegamenti(unittest.TestCase):
                     elif not destinazione.startswith(('http:', 'https:')):
                         self.assertTrue((RADICE / destinazione).is_file())
 
+    def test_indice_del_readme(self):
+        # L'indice elenca, nell'ordine e al livello giusto, tutte le sezioni e le sottosezioni.
+        testo = contenuto('README.md')
+        attesi = [(len(livello), titolo, ancora(titolo))
+                  for livello, titolo in re.findall(r'^(#{2,3}) (.+)$', testo, re.M)]
+        inizio = testo.index('**Indice**')
+        fine = testo.index('\n## ', inizio)
+        trovate = [(3 if rientro else 2, titolo, destinazione)
+                   for rientro, titolo, destinazione in
+                   re.findall(r'^( *)- \[([^\]]+)\]\(#([^)]+)\)$', testo[inizio:fine], re.M)]
+        self.assertEqual(trovate, attesi)
+
     def test_ogni_grafico_e_citato(self):
         citati = {d for nome in DOCUMENTI for d in collegamenti(contenuto(nome))}
         for grafico in (RADICE / 'grafici-coerenti').glob('*.svg'):
