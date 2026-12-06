@@ -55,11 +55,11 @@ Il raggio della cicloide è $r=1/\pi$. Dalla conservazione dell'energia e dalla 
 
 $$v_c(\theta)=2\sqrt{gr}\sin\frac\theta2,\qquad
 \frac{ds_c}{d\theta}=2r\sin\frac\theta2,\qquad
-t=\sqrt{\frac rg}\,\theta.$$
+t=\sqrt{\frac rg}\thinspace\theta.$$
 
-Integrando da $\theta=0$ e sostituendo $\theta=\sqrt{\pi g}\,t$, otteniamo
+Integrando da $\theta=0$ e sostituendo $\theta=\sqrt{\pi g}\thinspace t$, otteniamo
 
-$$\boxed{s_c(t)=\frac4\pi\left[1-\cos\left(\frac{\sqrt{\pi g}}2\,t\right)\right]},\qquad
+$$\boxed{s_c(t)=\frac4\pi\left[1-\cos\left(\frac{\sqrt{\pi g}}2\thinspace t\right)\right]},\qquad
 0\leq t\leq t_c=2\sqrt{\frac\pi g}.$$
 
 ### 7.2. Spazio percorso nel tempo su parabola e circonferenza
@@ -73,14 +73,14 @@ $$v_p(x)=\sqrt{g\kappa(1-x^2)},\qquad
 
 Introduciamo il parametro $\varphi\in[0,\pi]$ mediante $x=-\cos\varphi$ e definiamo la funzione tempo
 
-$$T(\varphi)=\frac1{\sqrt{g\kappa}}\int_0^\varphi\sqrt{1+\kappa^2\cos^2 u}\,du.$$
+$$T(\varphi)=\frac1{\sqrt{g\kappa}}\int_0^\varphi\sqrt{1+\kappa^2\cos^2 u}\thinspace du.$$
 
 Poiché $T$ è strettamente crescente, esiste l'inversa $\varphi(t)=T^{-1}(t)$. La seconda legge dello spazio percorso è quindi
 
 $$\boxed{s_p(t)=\frac12\left[
-\sqrt{1+\kappa^2}+\frac{\operatorname{arsinh}\kappa}{\kappa}
+\sqrt{1+\kappa^2}+\frac{\mathrm{arsinh}\thinspace\kappa}{\kappa}
 -\cos\varphi(t)\sqrt{1+\kappa^2\cos^2\varphi(t)}
--\frac{\operatorname{arsinh}(\kappa\cos\varphi(t))}{\kappa}
+-\frac{\mathrm{arsinh}(\kappa\cos\varphi(t))}{\kappa}
 \right]},$$
 
 $$0\leq t\leq t_p=T(\pi).$$
@@ -108,9 +108,9 @@ Le tre leggi dello spazio percorso partono da zero e raggiungono la stessa lungh
 
 $$s_c(0)=s_p(0)=s_a(0)=0,\qquad s_c(t_c)=s_a(t_a)=s_p(t_p)=\frac8\pi.$$
 
-- **Brachistocrona:** $t_c=2\sqrt{\pi/g}\approx1.131801925\,\mathrm{s}$.
-- **Arco di circonferenza:** $t_a=H(\alpha)\approx1.142180878\,\mathrm{s}$.
-- **Parabola:** $t_p=T(\pi)\approx1.172769223\,\mathrm{s}$.
+- **Brachistocrona:** $t_c=2\sqrt{\pi/g}\approx1.131801925\thinspace\mathrm{s}$.
+- **Arco di circonferenza:** $t_a=H(\alpha)\approx1.142180878\thinspace\mathrm{s}$.
+- **Parabola:** $t_p=T(\pi)\approx1.172769223\thinspace\mathrm{s}$.
 
 I tempi di arrivo sono ordinati come $t_c<t_a<t_p$.
 
@@ -124,7 +124,7 @@ La velocità scalare è $v(t)=ds/dt$. Le tre velocità sono nulle alla partenza 
 
 Derivando la legge dello spazio percorso sulla brachistocrona, otteniamo
 
-$$\boxed{v_c(t)=2\sqrt{\frac g\pi}\sin\left(\frac{\sqrt{\pi g}}2\,t\right)},\qquad
+$$\boxed{v_c(t)=2\sqrt{\frac g\pi}\sin\left(\frac{\sqrt{\pi g}}2\thinspace t\right)},\qquad
 0\leq t\leq t_c=2\sqrt{\frac\pi g}.$$
 
 #### 7.3.2. Parabola
@@ -143,9 +143,9 @@ $$\boxed{v_a(t)=\sqrt{2gR\left[\cos\beta(t)-\cos\alpha\right]}},\qquad 0\leq t\l
 
 #### 7.3.4. Velocità massime
 
-- **Brachistocrona:** $v_{c,\max}=v_c(t_c/2)=2\sqrt{g/\pi}\approx3.53419\,\mathrm{m/s}$.
-- **Parabola:** $v_{p,\max}=v_p(t_p/2)=\sqrt{g\kappa}\approx3.73263\,\mathrm{m/s}$.
-- **Arco di circonferenza:** $v_{a,\max}=v_a(t_a/2)=\sqrt{2gR(1-\cos\alpha)}\approx3.61391\,\mathrm{m/s}$.
+- **Brachistocrona:** $v_{c,\max}=v_c(t_c/2)=2\sqrt{g/\pi}\approx3.53419\thinspace\mathrm{m/s}$.
+- **Parabola:** $v_{p,\max}=v_p(t_p/2)=\sqrt{g\kappa}\approx3.73263\thinspace\mathrm{m/s}$.
+- **Arco di circonferenza:** $v_{a,\max}=v_a(t_a/2)=\sqrt{2gR(1-\cos\alpha)}\approx3.61391\thinspace\mathrm{m/s}$.
 
 ![velocita-tempo.svg](grafici-coerenti/velocita-tempo.svg)
 
@@ -161,7 +161,7 @@ Per tutte e tre le traiettorie, l'accelerazione tangenziale è positiva nella di
 
 Per la brachistocrona risulta
 
-$$\boxed{a_{\tau,c}(t)=g\cos\left(\frac{\sqrt{\pi g}}2\,t\right)},\qquad
+$$\boxed{a_{\tau,c}(t)=g\cos\left(\frac{\sqrt{\pi g}}2\thinspace t\right)},\qquad
 0\leq t\leq t_c=2\sqrt{\frac\pi g}.$$
 
 ##### 7.4.1.2. Parabola
@@ -186,8 +186,8 @@ $$\boxed{a_{\tau,a}(t)=-g\sin\beta(t)},\qquad 0\leq t\leq t_a.$$
 Per ciascuna traiettoria il massimo si raggiunge in A e il minimo in B, con valori opposti. I massimi sono:
 
 - **Brachistocrona:** $a_{\tau,c,\max}=g$.
-- **Parabola:** $a_{\tau,p,\max}=g\kappa/\sqrt{1+\kappa^2}\approx8.02116\,\mathrm{m/s^2}$.
-- **Arco di circonferenza:** $a_{\tau,a,\max}=g\sin\alpha\approx9.05014\,\mathrm{m/s^2}$.
+- **Parabola:** $a_{\tau,p,\max}=g\kappa/\sqrt{1+\kappa^2}\approx8.02116\thinspace\mathrm{m/s^2}$.
+- **Arco di circonferenza:** $a_{\tau,a,\max}=g\sin\alpha\approx9.05014\thinspace\mathrm{m/s^2}$.
 
 I minimi sono i rispettivi valori negativi. Agli estremi si intendono le derivate unilaterali relative al tratto da A a B.
 
@@ -205,9 +205,9 @@ Per tutte e tre le traiettorie, il modulo è non negativo, nullo agli estremi e 
 
 ##### 7.4.2.1. Brachistocrona
 
-Per la brachistocrona, il raggio di curvatura nei punti interni è $\rho_c(\theta)=4r\sin(\theta/2)$. Usando $r=1/\pi$ e $\theta(t)=\sqrt{\pi g}\,t$, si ottiene
+Per la brachistocrona, il raggio di curvatura nei punti interni è $\rho_c(\theta)=4r\sin(\theta/2)$. Usando $r=1/\pi$ e $\theta(t)=\sqrt{\pi g}\thinspace t$, si ottiene
 
-$$\boxed{a_{n,c}(t)=g\sin\left(\frac{\sqrt{\pi g}}2\,t\right)},\qquad
+$$\boxed{a_{n,c}(t)=g\sin\left(\frac{\sqrt{\pi g}}2\thinspace t\right)},\qquad
 0\leq t\leq t_c=2\sqrt{\frac\pi g}.$$
 
 Alle cuspidi A e B il raggio di curvatura si annulla: i valori $a_{n,c}(0)=a_{n,c}(t_c)=0$ indicano i limiti dall'interno dell'arco.
@@ -234,8 +234,8 @@ $$\boxed{a_{n,a}(t)=\frac{v_a(t)^2}{R}=2g\left[\cos\beta(t)-\cos\alpha\right]},\
 I massimi si raggiungono nel punto più basso di ciascuna traiettoria:
 
 - **Brachistocrona:** $a_{n,c,\max}=g$.
-- **Parabola:** $a_{n,p,\max}=g\kappa^2\approx19.78757\,\mathrm{m/s^2}$.
-- **Arco di circonferenza:** $a_{n,a,\max}=2g(1-\cos\alpha)\approx12.04872\,\mathrm{m/s^2}$.
+- **Parabola:** $a_{n,p,\max}=g\kappa^2\approx19.78757\thinspace\mathrm{m/s^2}$.
+- **Arco di circonferenza:** $a_{n,a,\max}=2g(1-\cos\alpha)\approx12.04872\thinspace\mathrm{m/s^2}$.
 
 Il minimo comune è zero, raggiunto agli estremi.
 
@@ -257,7 +257,7 @@ Per tutte e tre le traiettorie, lo strappo scalare è negativo nell'intervallo i
 
 Derivando la formula della sezione 7.4.1, per la brachistocrona otteniamo
 
-$$\boxed{j_{s,c}(t)=-\frac{g\sqrt{\pi g}}2\sin\left(\frac{\sqrt{\pi g}}2\,t\right)},\qquad
+$$\boxed{j_{s,c}(t)=-\frac{g\sqrt{\pi g}}2\sin\left(\frac{\sqrt{\pi g}}2\thinspace t\right)},\qquad
 0\leq t\leq t_c=2\sqrt{\frac\pi g}.$$
 
 ##### 7.5.1.2. Parabola
@@ -271,15 +271,15 @@ $$\boxed{j_{s,p}(t)=-\frac{(g\kappa)^{3/2}\sin\varphi(t)}{\left(1+\kappa^2\cos^2
 
 Derivando $a_{\tau,a}=-g\sin\beta$ e usando $d\beta/dt=v_a/R$, otteniamo
 
-$$\boxed{j_{s,a}(t)=-\frac{g}{R}\,v_a(t)\cos\beta(t)},\qquad 0\leq t\leq t_a.$$
+$$\boxed{j_{s,a}(t)=-\frac{g}{R}\thinspace v_a(t)\cos\beta(t)},\qquad 0\leq t\leq t_a.$$
 
 ##### 7.5.1.4. Valori minimi
 
 I minimi si raggiungono nel punto più basso di ciascuna traiettoria:
 
-- **Brachistocrona:** $j_{s,c,\min}=-g\sqrt{\pi g}/2\approx-27.23005\,\mathrm{m/s^3}$.
-- **Parabola:** $j_{s,p,\min}=-(g\kappa)^{3/2}\approx-52.00512\,\mathrm{m/s^3}$.
-- **Arco di circonferenza:** $j_{s,a,\min}=-g v_{a,\max}/R\approx-32.70638\,\mathrm{m/s^3}$.
+- **Brachistocrona:** $j_{s,c,\min}=-g\sqrt{\pi g}/2\approx-27.23005\thinspace\mathrm{m/s^3}$.
+- **Parabola:** $j_{s,p,\min}=-(g\kappa)^{3/2}\approx-52.00512\thinspace\mathrm{m/s^3}$.
+- **Arco di circonferenza:** $j_{s,a,\min}=-g v_{a,\max}/R\approx-32.70638\thinspace\mathrm{m/s^3}$.
 
 Il massimo comune è zero, raggiunto agli estremi. Il simbolo $v_{a,\max}$ è definito nella sezione 7.3.4.
 
@@ -295,7 +295,7 @@ $$j_\tau=\frac{da_\tau}{dt}-\frac{v^3}{\rho^2}.$$
 
 Per la brachistocrona risulta
 
-$$\boxed{j_{\tau,c}(t)=-g\sqrt{\pi g}\sin\left(\frac{\sqrt{\pi g}}2\,t\right)}.$$
+$$\boxed{j_{\tau,c}(t)=-g\sqrt{\pi g}\sin\left(\frac{\sqrt{\pi g}}2\thinspace t\right)}.$$
 
 Il dominio è quello della legge scalare; agli estremi si intendono i limiti dall'interno.
 
@@ -311,15 +311,15 @@ Il dominio è quello della legge scalare.
 
 Applicando $j_\tau=j_s-v^3/R^2$ e la legge dell'energia, ricaviamo
 
-$$\boxed{j_{\tau,a}(t)=-\frac{g\,v_a(t)}{R}\left[3\cos\beta(t)-2\cos\alpha\right]},\qquad 0\leq t\leq t_a.$$
+$$\boxed{j_{\tau,a}(t)=-\frac{g\thinspace v_a(t)}{R}\left[3\cos\beta(t)-2\cos\alpha\right]},\qquad 0\leq t\leq t_a.$$
 
 ##### 7.5.2.4. Valori minimi
 
 I minimi si raggiungono nel punto più basso di ciascuna traiettoria:
 
-- **Brachistocrona:** $j_{\tau,c,\min}=-g\sqrt{\pi g}\approx-54.46010\,\mathrm{m/s^3}$.
-- **Parabola:** $j_{\tau,p,\min}=-(g\kappa)^{3/2}(1+\kappa^2)\approx-156.90371\,\mathrm{m/s^3}$.
-- **Arco di circonferenza:** $j_{\tau,a,\min}=-(g v_{a,\max}/R)(3-2\cos\alpha)\approx-72.87660\,\mathrm{m/s^3}$.
+- **Brachistocrona:** $j_{\tau,c,\min}=-g\sqrt{\pi g}\approx-54.46010\thinspace\mathrm{m/s^3}$.
+- **Parabola:** $j_{\tau,p,\min}=-(g\kappa)^{3/2}(1+\kappa^2)\approx-156.90371\thinspace\mathrm{m/s^3}$.
+- **Arco di circonferenza:** $j_{\tau,a,\min}=-(g v_{a,\max}/R)(3-2\cos\alpha)\approx-72.87660\thinspace\mathrm{m/s^3}$.
 
 Il massimo comune è zero, raggiunto agli estremi. Il grafico seguente rappresenta la componente $j_\tau$; quello della sezione 7.5.1 rappresenta invece $j_s=da_\tau/dt$.
 
@@ -337,7 +337,7 @@ Si misura in $\mathrm{m/s^3}$ e può avere entrambi i segni, poiché è una comp
 
 Per la brachistocrona risulta
 
-$$\boxed{j_{n,c}(t)=g\sqrt{\pi g}\cos\left(\frac{\sqrt{\pi g}}2\,t\right)},\qquad
+$$\boxed{j_{n,c}(t)=g\sqrt{\pi g}\cos\left(\frac{\sqrt{\pi g}}2\thinspace t\right)},\qquad
 0\leq t\leq t_c=2\sqrt{\frac\pi g}.$$
 
 ##### 7.5.3.2. Parabola
@@ -351,15 +351,15 @@ $$\boxed{j_{n,p}(t)=\frac{3g\kappa^2\sqrt{g\kappa}(1+\kappa^2)\sin\varphi(t)\cos
 
 La normale principale è $(-\sin\beta,\cos\beta)$. Poiché $\rho=R$, la relazione $j_n=da_n/dt+v a_\tau/R$ dà
 
-$$\boxed{j_{n,a}(t)=-\frac{3g}{R}\,v_a(t)\sin\beta(t)},\qquad 0\leq t\leq t_a.$$
+$$\boxed{j_{n,a}(t)=-\frac{3g}{R}\thinspace v_a(t)\sin\beta(t)},\qquad 0\leq t\leq t_a.$$
 
 ##### 7.5.3.4. Valori massimi e minimi
 
 Per ciascuna traiettoria il minimo è l'opposto del massimo. I massimi sono:
 
-- **Brachistocrona:** $j_{n,c,\max}=g\sqrt{\pi g}\approx54.46010\,\mathrm{m/s^3}$.
-- **Parabola:** $j_{n,p,\max}\approx116.00289\,\mathrm{m/s^3}$.
-- **Arco di circonferenza:** $j_{n,a,\max}\approx50.22464\,\mathrm{m/s^3}$.
+- **Brachistocrona:** $j_{n,c,\max}=g\sqrt{\pi g}\approx54.46010\thinspace\mathrm{m/s^3}$.
+- **Parabola:** $j_{n,p,\max}\approx116.00289\thinspace\mathrm{m/s^3}$.
+- **Arco di circonferenza:** $j_{n,a,\max}\approx50.22464\thinspace\mathrm{m/s^3}$.
 
 Per la cicloide gli estremi sono limiti alle cuspidi: massimo in A e minimo in B. Per parabola e circonferenza i valori sono ottenuti numericamente dalle leggi precedenti e si raggiungono in punti interni, prima e dopo il punto più basso rispettivamente.
 
@@ -373,7 +373,7 @@ In continuità con la distinzione della sezione 7.5, indichiamo separatamente $q
 
 Per la brachistocrona risulta
 
-$$\boxed{q_{n,c}(t)=\frac{g\sqrt{\pi g}}2\cos\left(\frac{\sqrt{\pi g}}2\,t\right)}.$$
+$$\boxed{q_{n,c}(t)=\frac{g\sqrt{\pi g}}2\cos\left(\frac{\sqrt{\pi g}}2\thinspace t\right)}.$$
 
 Il dominio è quello della componente vettoriale, con derivate unilaterali agli estremi.
 
@@ -389,7 +389,7 @@ Il dominio è quello della componente vettoriale, con derivate unilaterali agli 
 
 La derivata del modulo dell'accelerazione normale è
 
-$$\boxed{q_{n,a}(t)=-\frac{2g}{R}\,v_a(t)\sin\beta(t)},\qquad 0\leq t\leq t_a.$$
+$$\boxed{q_{n,a}(t)=-\frac{2g}{R}\thinspace v_a(t)\sin\beta(t)},\qquad 0\leq t\leq t_a.$$
 
 È nulla agli estremi e nel punto più basso, positiva nella discesa e negativa nella risalita. Per la circonferenza vale $j_{n,a}=\tfrac32 q_{n,a}$: il fattore aggiuntivo deriva dalla rotazione dei versori.
 
@@ -397,9 +397,9 @@ $$\boxed{q_{n,a}(t)=-\frac{2g}{R}\,v_a(t)\sin\beta(t)},\qquad 0\leq t\leq t_a.$$
 
 Per ciascuna traiettoria il minimo è l'opposto del massimo. I massimi sono:
 
-- **Brachistocrona:** $q_{n,c,\max}=g\sqrt{\pi g}/2\approx27.23005\,\mathrm{m/s^3}$.
-- **Parabola:** $q_{n,p,\max}\approx100.97064\,\mathrm{m/s^3}$.
-- **Arco di circonferenza:** $q_{n,a,\max}\approx33.48309\,\mathrm{m/s^3}$.
+- **Brachistocrona:** $q_{n,c,\max}=g\sqrt{\pi g}/2\approx27.23005\thinspace\mathrm{m/s^3}$.
+- **Parabola:** $q_{n,p,\max}\approx100.97064\thinspace\mathrm{m/s^3}$.
+- **Arco di circonferenza:** $q_{n,a,\max}\approx33.48309\thinspace\mathrm{m/s^3}$.
 
 Per la cicloide si intendono i limiti alle cuspidi. Per parabola e circonferenza gli estremi sono interni e i valori sono ottenuti numericamente dalle leggi precedenti.
 

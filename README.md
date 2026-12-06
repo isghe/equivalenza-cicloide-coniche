@@ -10,7 +10,7 @@ I casi sviluppati sono la **parabola ad asse verticale, concava verso l'alto**, 
 
 L'equivalenza riguarda la lunghezza geometrica. Il confronto dinamico considera la discesa in un campo gravitazionale uniforme, senza attrito e con partenza da fermo: a parità di lunghezza, le traiettorie possono avere tempi, velocità e accelerazioni diversi.
 
-Per tutti i valori numerici e i grafici si adotta $g=9.81\,\mathrm{m/s^2}$.
+Per tutti i valori numerici e i grafici si adotta $g=9.81\thinspace\mathrm{m/s^2}$.
 
 ![Geometria delle traiettorie: brachistocrona, parabola e arco di circonferenza](grafici-coerenti/geometria.svg)
 
@@ -34,16 +34,16 @@ $$y=h+\frac{\kappa}{d}(x-x_0)(x-x_0-d),\qquad \kappa>0.$$
 
 Il parametro adimensionale $\kappa$ coincide con il valore assoluto della pendenza agli estremi. Con $u=2(x-x_0)/d-1$, la lunghezza diventa
 
-$$L_p=d\int_0^1\sqrt{1+\kappa^2u^2}\,du
-=\frac d2\left(\sqrt{1+\kappa^2}+\frac{\operatorname{arsinh}\kappa}{\kappa}\right).$$
+$$L_p=d\int_0^1\sqrt{1+\kappa^2u^2}\thinspace du
+=\frac d2\left(\sqrt{1+\kappa^2}+\frac{\mathrm{arsinh}\thinspace\kappa}{\kappa}\right).$$
 
 Imponendo $L_p=L_c$ si ottiene
 
-$$\boxed{\sqrt{1+\kappa^2}+\frac{\operatorname{arsinh}\kappa}{\kappa}=\frac8\pi}.$$
+$$\boxed{\sqrt{1+\kappa^2}+\frac{\mathrm{arsinh}\thinspace\kappa}{\kappa}=\frac8\pi}.$$
 
 Definiamo la **costante di equivalenza parabolico-cicloidale** come l'unica radice positiva di questa equazione.
 
-La funzione integrale $F(k)=\int_0^1\sqrt{1+k^2u^2}\,du$ è continua, strettamente crescente per $k>0$, vale 1 in zero e diverge all'infinito. Poiché $4/\pi>1$, la soluzione esiste ed è unica.
+La funzione integrale $F(k)=\int_0^1\sqrt{1+k^2u^2}\thinspace du$ è continua, strettamente crescente per $k>0$, vale 1 in zero e diverge all'infinito. Poiché $4/\pi>1$, la soluzione esiste ed è unica.
 
 La costante $\kappa$ è indipendente da $x_0$, $h$ e $d$ e determina un'unica parabola nella famiglia considerata.
 
@@ -115,9 +115,9 @@ $$\boxed{L_c=L_p=L_a=\frac8\pi\approx2.546479089470326}.$$
 
 Con coordinate in metri, partenza da fermo e assenza di attrito, i tempi di percorrenza da A a B sono:
 
-- **Brachistocrona:** $t_c=2\sqrt{\pi/g}\approx1.131801925\,\mathrm{s}$.
-- **Arco di circonferenza:** $t_a\approx1.142180878\,\mathrm{s}$.
-- **Parabola:** $t_p\approx1.172769223\,\mathrm{s}$.
+- **Brachistocrona:** $t_c=2\sqrt{\pi/g}\approx1.131801925\thinspace\mathrm{s}$.
+- **Arco di circonferenza:** $t_a\approx1.142180878\thinspace\mathrm{s}$.
+- **Parabola:** $t_p\approx1.172769223\thinspace\mathrm{s}$.
 
 Le espressioni integrali dei tempi per circonferenza e parabola sono definite nella [telemetria analitica nel tempo](telemetria-tempo.md). A parità di estremi e lunghezza, risulta $t_c<t_a<t_p$.
 
