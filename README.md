@@ -157,6 +157,8 @@ Annullando la derivata del logaritmo dei tempi si ottiene:
 
 I tempi sono in secondi, con le stesse coordinate in metri della sezione 4.3.
 
+![Geometria delle traiettorie di tempo minimo: brachistocrona, parabola e arco di circonferenza](grafici-coerenti/geometria-tempo-minimo.svg)
+
 Il minimo è stato cercato numericamente. L'unicità non è dimostrata: su 2001 punti equidistanti, con $\kappa$ fra 0.05 e 20 e $\alpha$ fra 0.02 e $\pi/2$, il tempo diminuisce prima del minimo e cresce dopo. Non si escludono altri estremi fra due punti della griglia o fuori da questi intervalli.
 
 Le due curve appartengono alle famiglie della sezione 3.3, con i rapporti $\lambda$ della tabella. Non hanno la lunghezza della brachistocrona e rispetto alle curve di pari lunghezza della sezione 4.3 guadagnano poco tempo:
@@ -169,7 +171,7 @@ Le due curve appartengono alle famiglie della sezione 3.3, con i rapporti $\lamb
 
 La brachistocrona resta la più veloce fra tutte le curve con gli stessi estremi, in gravità uniforme, con partenza da fermo e senza attrito. L'ordine di arrivo non cambia: $t_c<t_{a,\min}<t_{p,\min}$.
 
-Le telemetrie e i grafici restano riferiti al confronto a pari lunghezza: non descrivono queste due curve.
+Le telemetrie e gli altri grafici restano riferiti al confronto a pari lunghezza: la geometria sopra è l'unica figura che descrive queste due curve.
 
 ## 5. Telemetria analitica
 
