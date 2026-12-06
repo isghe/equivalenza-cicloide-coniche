@@ -76,7 +76,9 @@ class NumeriPubblicati(unittest.TestCase):
         self.confronta('README.md', [
             None, r.ALFA, r.KAPPA / 2, profondita, r.RAGGIO,
             r.RAGGIO * math.cos(r.ALFA), r.RAGGIO * (math.cos(r.ALFA) - 1), r.LUNGHEZZA,
-            t['cicloide'], t['cerchio'], t['parabola']])
+            t['cicloide'], t['cerchio'], t['parabola'],
+            r.KAPPA_MIN, r.lunghezza_relativa_parabola(r.KAPPA_MIN), r.tempo_parabola(r.KAPPA_MIN),
+            r.ALFA_MIN, r.ALFA_MIN / math.sin(r.ALFA_MIN), r.tempo_cerchio(r.ALFA_MIN)])
 
     def valori_telemetria(self):
         g, k = r.G, r.KAPPA

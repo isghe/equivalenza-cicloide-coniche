@@ -121,6 +121,61 @@ def tempi():
     return {'cicloide': cicloide, 'parabola': parabola, 'cerchio': cerchio}
 
 
+def media_aritmetico_geometrica(a, b):
+    while abs(a - b) > 1e-15 * a:
+        a, b = (a + b) / 2, math.sqrt(a * b)
+    return a
+
+
+def ellittico_k(m):
+    """Integrale ellittico completo di prima specie, di parametro m = k^2."""
+    return math.pi / (2 * media_aritmetico_geometrica(1, math.sqrt(1 - m)))
+
+
+def ellittico_e(m):
+    """Integrale ellittico completo di seconda specie (serie di Gauss)."""
+    a, b = 1.0, math.sqrt(1 - m)
+    somma, peso = m / 2, 1.0
+    while abs(a - b) > 1e-15 * a:
+        a, b, c = (a + b) / 2, math.sqrt(a * b), (a - b) / 2
+        peso *= 2
+        somma += peso * c * c / 2
+    return ellittico_k(m) * (1 - somma)
+
+
+def tempo_parabola(k):
+    """Tempo di discesa sulla parabola di coefficiente k, con A=(-1,0) e B=(1,0)."""
+    return 2 * math.sqrt((1 + k * k) / (G * k)) * ellittico_e(k * k / (1 + k * k))
+
+
+def tempo_cerchio(a):
+    """Tempo di discesa sull'arco di semiangolo a, con A=(-1,0) e B=(1,0)."""
+    return 2 / math.sqrt(G * math.sin(a)) * ellittico_k(math.sin(a / 2) ** 2)
+
+
+def lunghezza_relativa_parabola(k):
+    """Rapporto fra la lunghezza dell'arco di parabola e la corda."""
+    return simpson(lambda u: math.sqrt(1 + (k * u) ** 2), 0, 1)
+
+
+def _derivata_log_parabola(k):
+    m = k * k / (1 + k * k)
+    e, kk = ellittico_e(m), ellittico_k(m)
+    return (k / (1 + k * k) - 1 / (2 * k)
+            + (e - kk) / (2 * m * e) * 2 * k / (1 + k * k) ** 2)
+
+
+def _derivata_log_cerchio(a):
+    m = math.sin(a / 2) ** 2
+    e, kk = ellittico_e(m), ellittico_k(m)
+    return -0.5 / math.tan(a) + (e - (1 - m) * kk) / (2 * m * (1 - m) * kk) * math.sin(a) / 2
+
+
+# Tempo minimo nelle due famiglie: si annulla la derivata del logaritmo del tempo.
+KAPPA_MIN = bisezione(_derivata_log_parabola, 0.5, 4)
+ALFA_MIN = bisezione(_derivata_log_cerchio, 0.3, 1.5)
+
+
 def campioni(curva, n=800):
     """Tempo, lunghezza percorsa e parametro geometrico in n+1 istanti.
 
