@@ -1,12 +1,16 @@
 """Parabola e arco con il tempo di discesa minimo fra gli stessi estremi."""
 import math
+import re
 import unittest
 from pathlib import Path
 
 import riferimento as r
 
 RADICE = Path(__file__).resolve().parents[1]
+# Griglia con cui si verifica un solo minimo: gli stessi valori devono comparire nel README.
 GRIGLIA_PUNTI = 2001
+INTERVALLO_KAPPA = (0.05, 20)
+INTERVALLO_ALFA = (0.02, math.pi / 2)
 
 
 def minimo_per_sezione_aurea(funzione, basso, alto):
@@ -32,6 +36,30 @@ def tempo_cerchio_integrale(a):
         beta = -a * math.cos(f)
         return a * math.sin(f) / math.sqrt(math.cos(beta) - math.cos(a))
     return math.sqrt(1 / math.sin(a) / (2 * r.G)) * r.simpson(integrando, 0, math.pi)
+
+
+def sezione_4_4():
+    """Testo visibile della sezione 4.4: fino al titolo successivo di livello 1-3, senza commenti."""
+    testo = (RADICE / 'README.md').read_text(encoding='utf-8')
+    inizio = testo.index('### 4.4.')
+    dopo_titolo = testo.index('\n', inizio) + 1
+    seguente = re.search(r'^#{1,3} ', testo[dopo_titolo:], re.M)
+    fine = dopo_titolo + seguente.start() if seguente else len(testo)
+    return re.sub(r'<!--.*?-->', '', testo[inizio:fine], flags=re.S)
+
+
+def tabelle(sezione):
+    """Tabelle della sezione, ciascuna come elenco di righe di celle; senza la riga dei trattini."""
+    risultato, corrente = [], []
+    for riga in sezione.splitlines() + ['']:
+        if riga.startswith('|'):
+            celle = [c.strip() for c in riga.strip().strip('|').split('|')]
+            if not all(re.fullmatch(r':?-+:?', c) for c in celle):
+                corrente.append(celle)
+        elif corrente:
+            risultato.append(corrente)
+            corrente = []
+    return risultato
 
 
 class TempoMigliore(unittest.TestCase):
@@ -61,8 +89,8 @@ class TempoMigliore(unittest.TestCase):
         self.assertAlmostEqual(a, r.ALFA_MIN, delta=1e-6)
 
     def test_un_solo_minimo_su_una_griglia(self):
-        for tempo, minimo, basso, alto in ((r.tempo_parabola, r.KAPPA_MIN, 0.05, 20),
-                                          (r.tempo_cerchio, r.ALFA_MIN, 0.02, math.pi / 2)):
+        for tempo, minimo, (basso, alto) in ((r.tempo_parabola, r.KAPPA_MIN, INTERVALLO_KAPPA),
+                                            (r.tempo_cerchio, r.ALFA_MIN, INTERVALLO_ALFA)):
             punti = [basso + (alto - basso) * i / (GRIGLIA_PUNTI - 1) for i in range(GRIGLIA_PUNTI)]
             valori = [tempo(p) for p in punti]
             with self.subTest(minimo=minimo):
@@ -115,56 +143,67 @@ class TempoMigliore(unittest.TestCase):
         self.assertGreater(r.KAPPA_MIN, r.KAPPA)
         self.assertGreater(r.ALFA_MIN, r.ALFA)
 
-    def righe_della_sezione(self):
-        """Righe delle tabelle della sezione 4.4, per etichetta della prima cella."""
-        testo = (RADICE / 'README.md').read_text(encoding='utf-8')
-        inizio = testo.index('### 4.4.')
-        sezione = testo[inizio:testo.index('\n## ', inizio)]
-        righe = {}
-        for riga in sezione.splitlines():
-            if riga.startswith('|'):
-                celle = [c.strip() for c in riga.strip('|').split('|')]
-                righe[celle[0]] = celle[1:]
-        return sezione, righe
+    def test_due_tabelle_con_intestazioni(self):
+        parametri, percentuali = self.leggi_tabelle()
+        self.assertEqual(parametri[0], ['Curva', 'Parametro', r'$\lambda=L/d$', 'Tempo (s)'])
+        self.assertEqual(percentuali[0], ['Confronto', 'Parabola', 'Arco di circonferenza'])
+        # Etichette uniche e nell'ordine atteso: nessuna riga in più, nessun duplicato.
+        self.assertEqual([riga[0] for riga in parametri[1:]], ['Parabola', 'Arco di circonferenza'])
+        self.assertEqual([riga[0] for riga in percentuali[1:]], [
+            'Lunghezza in più rispetto alla brachistocrona',
+            'Tempo in meno rispetto alla curva di pari lunghezza',
+            'Tempo in più rispetto alla brachistocrona'])
+
+    def leggi_tabelle(self):
+        trovate = tabelle(sezione_4_4())
+        self.assertEqual(len(trovate), 2)
+        self.assertEqual({len(riga) for riga in trovate[0]}, {4})
+        self.assertEqual({len(riga) for riga in trovate[1]}, {3})
+        return trovate
 
     def test_tabella_dei_parametri_nel_readme(self):
-        _, righe = self.righe_della_sezione()
+        parametri, _ = self.leggi_tabelle()
         k, a = r.KAPPA_MIN, r.ALFA_MIN
         attesi = {
-            'Parabola': (r'\kappa_{\min}', k, r.lunghezza_relativa_parabola(k), r.tempo_parabola(k)),
-            'Arco di circonferenza': (r'\alpha_{\min}', a, a / math.sin(a), r.tempo_cerchio(a)),
+            'Parabola': (r'\\kappa_\{\\min\}\\approx(\d+\.\d+)', k,
+                         r.lunghezza_relativa_parabola(k), r.tempo_parabola(k)),
+            'Arco di circonferenza': (r'\\alpha_\{\\min\}\\approx(\d+\.\d+)\\ \\text\{rad\}', a,
+                                      a / math.sin(a), r.tempo_cerchio(a)),
         }
-        for curva, (simbolo, parametro, rapporto, tempo) in attesi.items():
+        for riga in parametri[1:]:
+            curva, parametro_scritto, rapporto_scritto, tempo_scritto = riga
+            modello, parametro, rapporto, tempo = attesi[curva]
             with self.subTest(curva=curva):
-                celle = righe[curva]
-                self.assertIn(simbolo, celle[0])
-                self.assertIn(f'{parametro:.6f}', celle[0])
-                self.assertEqual(celle[1], f'{rapporto:.6f}')
-                self.assertEqual(celle[2], f'{tempo:.9f}')
+                formula = re.fullmatch(r'\$(.+)\$', parametro_scritto)
+                self.assertIsNotNone(formula, parametro_scritto)
+                valore = re.fullmatch(modello, formula.group(1))
+                self.assertIsNotNone(valore, parametro_scritto)
+                self.assertEqual(valore.group(1), f'{parametro:.6f}')
+                self.assertEqual(rapporto_scritto, f'{rapporto:.6f}')
+                self.assertEqual(tempo_scritto, f'{tempo:.9f}')
 
     def test_percentuali_nel_readme(self):
-        _, righe = self.righe_della_sezione()
+        _, percentuali = self.leggi_tabelle()
         t = r.tempi()
         lc = 4 / math.pi
         k, a = r.KAPPA_MIN, r.ALFA_MIN
         tp, ta = r.tempo_parabola(k), r.tempo_cerchio(a)
-        attese = {
-            'Lunghezza in più rispetto alla brachistocrona': (
-                (r.lunghezza_relativa_parabola(k) / lc - 1) * 100, (a / math.sin(a) / lc - 1) * 100),
-            'Tempo in meno rispetto alla curva di pari lunghezza': (
-                (1 - tp / t['parabola']) * 100, (1 - ta / t['cerchio']) * 100),
-            'Tempo in più rispetto alla brachistocrona': (
-                (tp / t['cicloide'] - 1) * 100, (ta / t['cicloide'] - 1) * 100),
-        }
-        for etichetta, (parabola, cerchio) in attese.items():
-            with self.subTest(riga=etichetta):
-                self.assertEqual(righe[etichetta], [f'{parabola:.2f}%', f'{cerchio:.2f}%'])
+        attese = [
+            ((r.lunghezza_relativa_parabola(k) / lc - 1) * 100, (a / math.sin(a) / lc - 1) * 100),
+            ((1 - tp / t['parabola']) * 100, (1 - ta / t['cerchio']) * 100),
+            ((tp / t['cicloide'] - 1) * 100, (ta / t['cicloide'] - 1) * 100),
+        ]
+        for riga, (parabola, cerchio) in zip(percentuali[1:], attese):
+            with self.subTest(riga=riga[0]):
+                self.assertEqual(riga[1:], [f'{parabola:.2f}%', f'{cerchio:.2f}%'])
 
     def test_intervalli_della_griglia_nel_readme(self):
-        sezione, _ = self.righe_della_sezione()
+        # Gli estremi vengono dalle stesse costanti con cui si costruisce la griglia.
+        sezione = sezione_4_4()
+        self.assertAlmostEqual(INTERVALLO_ALFA[1], math.pi / 2, delta=1e-15)
         self.assertIn(f'{GRIGLIA_PUNTI} punti', sezione)
-        self.assertIn(r'fra 0.05 e 20', sezione)
-        self.assertIn(r'fra 0.02 e $\pi/2$', sezione)
+        self.assertIn(f'fra {INTERVALLO_KAPPA[0]} e {INTERVALLO_KAPPA[1]}', sezione)
+        self.assertIn(f'fra {INTERVALLO_ALFA[0]} e $' + r'\pi/2$', sezione)
 
 
 if __name__ == '__main__':
