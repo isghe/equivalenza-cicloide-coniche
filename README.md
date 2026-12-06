@@ -155,11 +155,21 @@ Annullando la derivata del logaritmo dei tempi si ottiene:
 | Parabola | $\kappa_{\min}\approx1.532367$ | 1.310555 | 1.171240479 |
 | Arco di circonferenza | $\alpha_{\min}\approx1.243324\ \text{rad}$ | 1.313105 | 1.140218057 |
 
-I tempi sono in secondi, con le stesse coordinate in metri della sezione 4.3. Il minimo è stato cercato numericamente: la sua unicità non è dimostrata, ma è verificata su una griglia di valori dei parametri.
+I tempi sono in secondi, con le stesse coordinate in metri della sezione 4.3.
 
-Le curve più veloci non hanno la lunghezza della brachistocrona: la parabola è più lunga del 2.93% e l'arco del 3.13%. Rispetto alle curve di pari lunghezza della sezione 4.3 il guadagno è piccolo: il tempo scende dello 0.13% per la parabola e dello 0.17% per l'arco. Restano più lente della brachistocrona, che è la più veloce fra tutte le curve, del 3.48% la parabola e dello 0.74% l'arco; l'ordine di arrivo non cambia: $t_c<t_{a,\min}<t_{p,\min}$.
+Il minimo è stato cercato numericamente. L'unicità non è dimostrata: su 2001 punti equidistanti, con $\kappa$ fra 0.05 e 20 e $\alpha$ fra 0.02 e $\pi/2$, il tempo diminuisce prima del minimo e cresce dopo. Non si escludono altri estremi fra due punti della griglia o fuori da questi intervalli.
 
-Entrambe appartengono alle famiglie della sezione 3.3, con i rapporti $\lambda$ della tabella.
+Le due curve appartengono alle famiglie della sezione 3.3, con i rapporti $\lambda$ della tabella. Non hanno la lunghezza della brachistocrona e rispetto alle curve di pari lunghezza della sezione 4.3 guadagnano poco tempo:
+
+| Confronto | Parabola | Arco di circonferenza |
+|---|---|---|
+| Lunghezza in più rispetto alla brachistocrona | 2.93% | 3.13% |
+| Tempo in meno rispetto alla curva di pari lunghezza | 0.13% | 0.17% |
+| Tempo in più rispetto alla brachistocrona | 3.48% | 0.74% |
+
+La brachistocrona resta la più veloce fra tutte le curve con gli stessi estremi, in gravità uniforme, con partenza da fermo e senza attrito. L'ordine di arrivo non cambia: $t_c<t_{a,\min}<t_{p,\min}$.
+
+Le telemetrie e i grafici restano riferiti al confronto a pari lunghezza: non descrivono queste due curve.
 
 ## 5. Telemetria analitica
 
