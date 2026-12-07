@@ -210,12 +210,16 @@ class Interface(unittest.TestCase):
         self.check_view('equal again', equal=True, fastest=False)
 
     def test_drawn_curves(self):
-        # Every path joins the two points and is as long as the table says.
+        # Every path joins the two points and is as long as the table says. Its
+        # shape is checked first, as the numbers alone do not tell what is drawn:
+        # a move to the first point, then only lines.
+        pair = r'-?\d+\.\d+ -?\d+\.\d+'
         for name in ('start', 'fastest too', 'drag B', 'both, B lower', 'reset'):
             state = self.states[name]
             ends = sorted(tuple(numbers(t)[:2]) for t in state['handles'])
             for curve, data in state['paths'].items():
                 with self.subTest(state=name, curve=curve):
+                    self.assertRegex(data, rf'\AM{pair}(?:L{pair})+\Z')
                     values = numbers(data)
                     points = list(zip(values[::2], values[1::2]))
                     self.assertGreater(len(points), 100)

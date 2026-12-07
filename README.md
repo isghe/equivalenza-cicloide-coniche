@@ -307,6 +307,8 @@ Il minimo esiste e non sta agli estremi dell'intervallo. La derivata prima è
 
 $$\frac{\partial\ln f}{\partial\alpha}=\frac1\alpha-\frac{\cot\alpha}2-\frac{v^2\cot(\alpha v^2)}2-\frac{(1-v^2)\cot\left(\gamma+\alpha(1-v^2)\right)}2.$$
 
+Per $\alpha$ lontano da zero si può derivare sotto il segno di integrale: le derivate di $f$ rispetto ad $\alpha$ sono il prodotto di $f$ per quantità limitate, e $f$ è limitata, tranne per $\mu=0$, quando vicino a $v=1$ cresce come $(1-v^2)^{-1/2}$, che è comunque integrabile.
+
 In $\alpha=\pi/2$ si ha $\cot\alpha=0$, mentre $v^2\cot(\alpha v^2)$ e $(1-v^2)\cot\left(\gamma+\alpha(1-v^2)\right)$ sono entrambi minori di $1/\alpha$, perché $z\cot z<1$ per $0<z<\pi$ e la cotangente decresce. La derivata è quindi positiva: alla fine dell'intervallo $t_a$ cresce.
 
 Per $\alpha\to0^+$, se $\mu=0$ il tempo diverge. Se $\mu>0$, $t_a$ tende al tempo di discesa lungo il segmento AB e la derivata di $\ln t_a$ tende a $-1/(3\mu)$: all'inizio dell'intervallo il tempo diminuisce.
