@@ -22,42 +22,25 @@
   function bisect(f, low, high) {
     for (let i = 0; i < 100; i++) {
       const mid = (low + high) / 2;
+      if (high - low <= 1e-13 * high) break;
       if (f(mid) < 0) low = mid;
       else high = mid;
     }
     return (low + high) / 2;
   }
 
-  /** Position of the minimum of a function with a single minimum (golden section). */
-  function minimise(f, low, high) {
-    const ratio = (Math.sqrt(5) - 1) / 2;
-    let left = high - ratio * (high - low);
-    let right = low + ratio * (high - low);
-    let atLeft = f(left);
-    let atRight = f(right);
-    for (let i = 0; i < 60; i++) {
-      if (atLeft < atRight) {
-        high = right;
-        right = left;
-        atRight = atLeft;
-        left = high - ratio * (high - low);
-        atLeft = f(left);
-      } else {
-        low = left;
-        left = right;
-        atLeft = atRight;
-        right = low + ratio * (high - low);
-        atRight = f(right);
-      }
+  /** Calls visit(x, weight) at every node of Simpson's rule on [a, b]. */
+  function eachNode(a, b, n, visit) {
+    const h = (b - a) / n;
+    for (let i = 0; i <= n; i++) {
+      visit(a + i * h, ((i === 0 || i === n ? 1 : i % 2 ? 4 : 2) * h) / 3);
     }
-    return (low + high) / 2;
   }
 
   function simpson(f, a, b, n = 400) {
-    const h = (b - a) / n;
-    let sum = f(a) + f(b);
-    for (let i = 1; i < n; i++) sum += (i % 2 ? 4 : 2) * f(a + i * h);
-    return (sum * h) / 3;
+    let sum = 0;
+    eachNode(a, b, n, (x, weight) => { sum += weight * f(x); });
+    return sum;
   }
 
   // theta - sin(theta), by series where the subtraction would cancel.
@@ -151,16 +134,59 @@
     return circle(run, drop, bisect((a) => a / Math.sin(a) - ratio, 0, Math.PI / 2));
   }
 
+  // The fastest curve of each family is found as a zero of the derivative of the
+  // logarithm of its descent time, which is negative below the minimum and
+  // positive above it. Comparing times instead would lose digits of the
+  // parameter where the minimum is very flat, as for steep chords. Only the
+  // ratio mu = drop / run matters.
+
+  // Time of the parabola: kappa^-1/2 times the integral of
+  // sqrt(1 + ((kappa + mu) cos psi)^2) from 0 to 2 atan(sqrt(kappa / mu)).
+  function parabolaTimeSlope(mu, kappa) {
+    const q = kappa + mu;
+    const end = 2 * Math.atan2(Math.sqrt(kappa), Math.sqrt(mu));
+    let integral = 0;
+    let derivative = (Math.sqrt(1 + (kappa - mu) ** 2) * Math.sqrt(mu / kappa)) / q;
+    // The flatness of steep minima calls for more intervals than elsewhere.
+    eachNode(0, end, mu > 10 ? 2000 : 400, (psi, weight) => {
+      const c = q * Math.cos(psi);
+      const speed = Math.sqrt(1 + c * c);
+      integral += weight * speed;
+      derivative += (weight * c * c) / (q * speed);
+    });
+    return derivative / integral - 0.5 / kappa;
+  }
+
+  // Time of the arc: sqrt(radius) times the integral of 1 / sqrt(1 - (m sin psi)^2)
+  // from -pi/2 to the end value of psi, with the notation of circle().
+  function circleTimeSlope(mu, alpha) {
+    const gamma = Math.atan(mu);
+    const m = Math.sin((gamma + alpha) / 2);
+    const end = Math.atan2(Math.sin((alpha - gamma) / 2), Math.sqrt(Math.sin(alpha) * Math.sin(gamma)));
+    let integral = 0;
+    let inside = 0;
+    eachNode(-Math.PI / 2, end, 400, (psi, weight) => {
+      const s = Math.sin(psi);
+      const squared = 1 - m * m * s * s;
+      const root = Math.sqrt(squared);
+      integral += weight / root;
+      inside += (weight * s * s) / (squared * root);
+    });
+    const derivative = ((m * Math.cos((gamma + alpha) / 2)) / 2) * inside
+      + Math.sqrt(Math.sin(gamma) / Math.sin(alpha)) / (2 * m * Math.cos((alpha - gamma) / 2));
+    return derivative / integral - 0.5 / Math.tan(alpha);
+  }
+
   function fastestParabola(run, drop) {
-    const time = (k) => parabola(run, drop, k).time();
+    const slope = (k) => parabolaTimeSlope(drop / run, k);
     let high = 1;
-    while (time(2 * high) < time(high)) high *= 2;
-    return parabola(run, drop, minimise(time, 0, 2 * high));
+    while (slope(high) < 0) high *= 2;
+    return parabola(run, drop, bisect(slope, 0, high));
   }
 
   // Searched among the arcs up to a semicircle (alpha <= pi/2).
   function fastestCircle(run, drop) {
-    return circle(run, drop, minimise((a) => circle(run, drop, a).time(), 0, Math.PI / 2));
+    return circle(run, drop, bisect((a) => circleTimeSlope(drop / run, a), 0, Math.PI / 2));
   }
 
   /**

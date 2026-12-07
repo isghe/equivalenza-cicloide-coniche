@@ -71,6 +71,49 @@ def length_and_time(points):
             math.fsum(2 * piece / total for piece, total in pieces))
 
 
+# Independent integrals with x = start + run v^2, for chords that are not too
+# close to level: there they come near a singularity at the arrival.
+
+def parabola_time(kappa, run, drop):
+    mu = drop / run
+    integrand = lambda v: (math.hypot(1, kappa * (2 * v * v - 1) - mu)
+                           / math.sqrt(mu + kappa * (1 - v * v)))
+    return math.sqrt(2 * run / riferimento.G) * riferimento.simpson(integrand, 0, 1)
+
+
+def parabola_slope(kappa, mu):
+    """Derivative of the integral of parabola_time with respect to kappa."""
+    def integrand(v):
+        p = kappa * (2 * v * v - 1) - mu
+        depth = mu + kappa * (1 - v * v)
+        return (math.hypot(1, p) / math.sqrt(depth)
+                * (p * (2 * v * v - 1) / (1 + p * p) - (1 - v * v) / (2 * depth)))
+    return riferimento.simpson(integrand, 0, 1)
+
+
+def _arc(alpha, gamma, v):
+    """Weight of the arc time integral and the two angles it depends on."""
+    v = max(v, 1e-6)
+    first, second = alpha * v * v, gamma + alpha * (1 - v * v)
+    return v / math.sqrt(math.sin(first) * math.sin(second)), v, first, second
+
+
+def circle_time(alpha, run, drop):
+    radius = math.hypot(run, drop) / (2 * math.sin(alpha))
+    gamma = math.atan2(drop, run)
+    return (2 * alpha * math.sqrt(radius / riferimento.G)
+            * riferimento.simpson(lambda v: _arc(alpha, gamma, v)[0], 0, 1))
+
+
+def circle_slope(alpha, mu):
+    """Derivative of circle_time with respect to alpha, up to a positive factor."""
+    def integrand(v):
+        weight, v, first, second = _arc(alpha, math.atan(mu), v)
+        return weight * (1 / alpha - 0.5 / math.tan(alpha) - 0.5 * v * v / math.tan(first)
+                         - 0.5 * (1 - v * v) / math.tan(second))
+    return riferimento.simpson(integrand, 0, 1)
+
+
 @unittest.skipUnless(NODE, 'Node.js is not installed')
 class Site(unittest.TestCase):
     def test_level_endpoints_match_the_note(self):
@@ -128,6 +171,46 @@ class Site(unittest.TestCase):
                     self.assertLess(time, min(result['neighbours'][name]))
                     self.assertLessEqual(time, result['curves'][name]['time'])
                     self.assertGreater(time, result['curves']['brachistochrone']['time'])
+
+    def test_steep_fastest_parameters(self):
+        # The first case can be reached in the page: the minimum is very flat there.
+        cases = [((0, 0.6), (0.01, -2.2)), ((0, 0), (0.1, -1)), ((0, 0), (0.01, -1))]
+        for (a, b), result in zip(cases, solve(cases)):
+            mu = (a[1] - b[1]) / (b[0] - a[0])
+            for name, key, slope, tolerance in (('parabola', 'kappa', parabola_slope, 1e-6),
+                                                ('circle', 'alpha', circle_slope, 1e-8)):
+                with self.subTest(a=a, b=b, curve=name):
+                    found = result['fastest'][name][key]
+                    exact = riferimento.bisezione(lambda p: slope(p, mu), 0.9 * found, 1.1 * found)
+                    self.assertAlmostEqual(found, exact, delta=tolerance)
+
+    def test_times_from_independent_integrals(self):
+        cases = [(a, b) for a, b in GENERAL if abs(b[1] - a[1]) > 0.2 * abs(b[0] - a[0])]
+        for (a, b), result in zip(cases, solve(cases)):
+            run, drop = abs(b[0] - a[0]), abs(b[1] - a[1])
+            mu = drop / run
+            angle = riferimento.angolo_finale(mu)
+            expected = [('brachistochrone', result['curves']['brachistochrone'],
+                         angle * math.sqrt(run / (angle - math.sin(angle)) / riferimento.G))]
+            for curves in (result['curves'], result['fastest']):
+                length = curves['parabola']['length'] / run
+                kappa = riferimento.bisezione(
+                    lambda k: riferimento.lunghezza_parabola(k, mu) - length, 0, 2 + mu)
+                expected.append(('parabola', curves['parabola'], parabola_time(kappa, run, drop)))
+                chord = math.hypot(run, drop)
+                alpha = riferimento.bisezione(
+                    lambda x: x / math.sin(x) - curves['circle']['length'] / chord, 0, math.pi / 2)
+                expected.append(('circle', curves['circle'], circle_time(alpha, run, drop)))
+            for name, curve, time in expected:
+                with self.subTest(a=a, b=b, curve=name):
+                    self.assertAlmostEqual(curve['time'] / time, 1, delta=1e-8)
+
+    def test_vertical_threshold(self):
+        below, above = solve([((0, 0), (0.0009, -1)), ((0, 0), (0.0011, -1))])
+        self.assertEqual((below['kind'], above['kind']), ('vertical', 'curves'))
+        for name in NAMES:
+            self.assertAlmostEqual(above['curves'][name]['time'] / below['curves'][name]['time'],
+                                   1, delta=1e-5)
 
     def test_shapes(self):
         for (a, b), result in zip(GENERAL, solve(GENERAL)):
