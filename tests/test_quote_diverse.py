@@ -1,7 +1,8 @@
 """Estremi a quote diverse: le affermazioni della sezione 6 del README.
 
-I controlli numerici verificano i conti; test_testo_della_sezione verifica che nel
-README siano scritte le stesse formule e le stesse cifre.
+I controlli numerici verificano i conti. test_testo_della_sezione verifica che nel
+README compaiano le formule e le cifre elencate lì: non controlla il resto della
+sezione, né la sua resa, né che non vi si aggiunga altro.
 """
 import math
 import re
@@ -16,12 +17,18 @@ def sviluppo(mu):
     return r.KAPPA - c * mu + 8 * c / (3 * math.sqrt(math.pi)) * mu ** 1.5
 
 
+def normalizza(testo):
+    """Toglie spazi e a capo, salvo lo spazio che separa un comando TeX da una lettera."""
+    testo = re.sub(r'(\\[A-Za-z]+)\s+(?=[A-Za-z])', '\\1\0', testo)
+    return ''.join(testo.split()).replace('\0', ' ')
+
+
 def sezione_6():
-    """Testo visibile della sezione 6, senza spazi né a capo."""
+    """Testo visibile della sezione 6, normalizzato."""
     readme = Path(__file__).resolve().parents[1] / 'README.md'
     testo = re.sub(r'<!--.*?-->', '', readme.read_text(encoding='utf-8'), flags=re.S)
     inizio = testo.index('## 6. ')
-    return ''.join(testo[inizio:testo.index('## 7. ', inizio)].split())
+    return normalizza(testo[inizio:testo.index('## 7. ', inizio)])
 
 
 def rapporto_con_la_corda(mu):
@@ -83,28 +90,39 @@ class QuoteDiverse(unittest.TestCase):
         sbaglio = lambda mu: abs(r.kappa_quote(mu) - sviluppo(mu))
         minimo, dove = min((r.kappa_quote(i / 100), i / 100) for i in range(301))
         critico = r.bisezione(lambda t: math.tan(t / 2) - t, 2, 3)
-        attesi = [
+        formule = [
             r'\frac{1-\cos\theta_B}{\theta_B-\sin\theta_B}=\mu',
-            r'F(\kappa,\mu)=\frac12\int_{-1}^1\sqrt{1+(\kappau-\mu)^2}',
+            r'y=h-\mu(x-x_0)+\frac{\kappa}{d}(x-x_0)(x-x_0-d),',
+            r'F(\kappa,\mu)=\frac12\int_{-1}^1\sqrt{1+(\kappa u-\mu)^2}',
+            r'\frac{\alpha}{\sin\alpha}=\frac{L_c}{\overline{AB}}'
+            r'=\frac{\lambda(\mu)}{\sqrt{1+\mu^2}}',
+            r'$\mu=\varepsilon^2/(4\pi)+O(\varepsilon^4)$',
             r'\lambda(\mu)=\frac4\pi-\mu+\frac{8}{3\sqrt\pi}\mu^{3/2}+O(\mu^2)',
             r'\kappa(\mu)=\kappa_0-C\mu+\frac{8C}{3\sqrt\pi}\mu^{3/2}+O(\mu^2)',
             r'C=\frac{\kappa_0}{\sqrt{1+\kappa_0^2}-4/\pi}\approx'
             + f'{r.COEFFICIENTE_QUOTE:.6f}',
-            r'Ilterminein$\mu^{3/2}$',
-            f'circa{sbaglio(0.01):.4f}per' + r'$\mu=0.01$' + f'ecirca{sbaglio(0.1):.2f}per'
-            + r'$\mu=0.1$',
-            f'valecirca{2 * (1 - math.cos(critico)) / critico:.2f}.',
-            r'\frac{\mathrm{artanh}\thinspaceq}{q}=\frac98,\qquadq\approx'
+            r'\lim_{\mu\to\infty}\frac{\kappa(\mu)}{\mu}=q',
+            r'\frac{\mathrm{artanh}\thinspace q}{q}=\frac98,\qquad q\approx'
             + f'{r.LIMITE_VERTICALE:.6f}',
             r'\frac{L_c}{\overline{AB}}=1+\frac1{16\mu^2}+O(\mu^{-4})',
-            r'=1+\frac1{2\mu^2}\left(\frac{\mathrm{artanh}\thinspacek}{k}-1\right)+O(\mu^{-4})',
-            'vale$1/16$per$k=q$',
-            f'circa{minimo:.2f},per' + r'$\mu$' + f'vicinoa{dove:.1f},',
+            r'=1+\frac1{2\mu^2}\left(\frac{\mathrm{artanh}\thinspace k}{k}-1\right)+O(\mu^{-4})',
+            f'{2 * (1 - math.cos(critico)) / critico:.2f}',
+        ]
+        # Cifre legate al valore a cui si riferiscono, con poche parole libere in mezzo.
+        accoppiate = [
+            (f'{sbaglio(0.01):.4f}', r'$\mu=0.01$'),
+            (f'{sbaglio(0.1):.2f}', r'$\mu=0.1$'),
+            (f'{minimo:.2f}', f'{dove:.1f}'),
+            ('1/16', '$k=q$'),
         ]
         testo = sezione_6()
-        for frammento in attesi:
-            with self.subTest(frammento=frammento):
-                self.assertIn(frammento, testo)
+        for formula in formule:
+            with self.subTest(formula=formula):
+                self.assertIn(normalizza(formula), testo)
+        for primo, secondo in accoppiate:
+            with self.subTest(primo=primo, secondo=secondo):
+                self.assertRegex(testo, re.escape(normalizza(primo)) + '.{0,30}?'
+                                 + re.escape(normalizza(secondo)))
 
     def test_non_monotonia(self):
         valori = [(r.kappa_quote(i / 100), i / 100) for i in range(301)]

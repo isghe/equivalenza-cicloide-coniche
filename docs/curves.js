@@ -22,7 +22,7 @@
   function bisect(f, low, high) {
     for (let i = 0; i < 100; i++) {
       const mid = (low + high) / 2;
-      if (high - low <= 1e-13 * high) break;
+      if (mid <= low || mid >= high) break;
       if (f(mid) < 0) low = mid;
       else high = mid;
     }
