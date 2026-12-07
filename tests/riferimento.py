@@ -176,6 +176,34 @@ KAPPA_MIN = bisezione(_derivata_log_parabola, 0.5, 4)
 ALFA_MIN = bisezione(_derivata_log_cerchio, 0.3, 1.5)
 
 
+def angolo_finale(mu):
+    """Parametro della cicloide in B, con dislivello mu volte la distanza orizzontale."""
+    return bisezione(lambda t: mu - 2 * math.sin(t / 2) ** 2 / (t - math.sin(t)), 0, 2 * math.pi)
+
+
+def lunghezza_cicloide(mu):
+    """Rapporto fra la lunghezza della brachistocrona e la distanza orizzontale."""
+    t = angolo_finale(mu)
+    return 8 * math.sin(t / 4) ** 2 / (t - math.sin(t))
+
+
+def lunghezza_parabola(k, mu):
+    """Rapporto fra la lunghezza della parabola e la distanza orizzontale."""
+    primitiva = lambda p: (p * math.hypot(1, p) + math.asinh(p)) / 2
+    return (primitiva(k - mu) + primitiva(k + mu)) / (2 * k)
+
+
+def kappa_quote(mu):
+    """Coefficiente della parabola che ha la lunghezza della brachistocrona."""
+    lunghezza = lunghezza_cicloide(mu)
+    return bisezione(lambda k: lunghezza_parabola(k, mu) - lunghezza, 0, 2 + mu)
+
+
+# Coefficiente dello sviluppo vicino alla quota uguale e limite di kappa/mu.
+COEFFICIENTE_QUOTE = KAPPA / (math.sqrt(1 + KAPPA ** 2) - 4 / math.pi)
+LIMITE_VERTICALE = bisezione(lambda q: math.atanh(q) / q - 9 / 8, 0.1, 0.9)
+
+
 def campioni(curva, n=800):
     """Tempo, lunghezza percorsa e parametro geometrico in n+1 istanti.
 

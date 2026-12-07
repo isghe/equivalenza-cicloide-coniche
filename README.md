@@ -8,6 +8,8 @@ Siano $A=(x_0,h)$ e $B=(x_0+d,h)$, con $d>0$. Cerchiamo archi di coniche con gli
 
 I casi sviluppati sono la **parabola ad asse verticale, concava verso l'alto**, e l'**arco inferiore di circonferenza**. Entrambi sono simmetrici rispetto alla retta $x=x_0+d/2$ e giacciono sotto la quota degli estremi.
 
+La sezione 6 considera anche estremi a quote diverse.
+
 L'equivalenza riguarda la lunghezza geometrica. Il confronto dinamico considera la discesa in un campo gravitazionale uniforme, senza attrito e con partenza da fermo: a parità di lunghezza, le traiettorie possono avere tempi, velocità e accelerazioni diversi.
 
 Per tutti i valori numerici e i grafici si adotta $g=9.81\thinspace\mathrm{m/s^2}$.
@@ -28,7 +30,13 @@ Per tutti i valori numerici e i grafici si adotta $g=9.81\thinspace\mathrm{m/s^2
   - [4.3. Tempi di percorrenza](#43-tempi-di-percorrenza)
   - [4.4. Archi con il tempo di discesa minimo](#44-archi-con-il-tempo-di-discesa-minimo)
 - [5. Telemetria analitica](#5-telemetria-analitica)
-- [6. Stato della questione](#6-stato-della-questione)
+- [6. Estremi a quote diverse](#6-estremi-a-quote-diverse)
+  - [6.1. Brachistocrona](#61-brachistocrona)
+  - [6.2. Parabola](#62-parabola)
+  - [6.3. Arco di circonferenza](#63-arco-di-circonferenza)
+  - [6.4. Vicino alla quota uguale](#64-vicino-alla-quota-uguale)
+  - [6.5. Estremi quasi sulla stessa verticale](#65-estremi-quasi-sulla-stessa-verticale)
+- [7. Stato della questione](#7-stato-della-questione)
 - [Grafici, test e licenze](#grafici-test-e-licenze)
 
 ## 2. Brachistocrona
@@ -199,11 +207,91 @@ Le leggi di spazio percorso, velocità, accelerazione e strappo per brachistocro
 
 Lo spazio percorso $s$ è la lunghezza d'arco misurata da A.
 
-## 6. Stato della questione
+## 6. Estremi a quote diverse
 
-Le condizioni di equivalenza definiscono esattamente una parabola e un arco inferiore di circonferenza per ogni coppia di estremi alla stessa quota, nelle famiglie descritte. Il termine **coniche** nel titolo indica il quadro generale; i casi trattati in questa nota sono parabola e circonferenza, la cui eccentricità è fissata rispettivamente a $e=1$ ed $e=0$. All'interno di ciascuna di queste due famiglie tutte le curve sono simili tra loro, senza un ulteriore parametro libero di forma. Per estendere il confronto a ellissi non circolari ($0<e<1$) o iperboli ($e>1$), occorrerebbe fissare anche l'eccentricità, o un'altra condizione equivalente che ne determini la forma.
+Siano $A=(x_0,h)$ e $B=(x_0+d,h-\mu d)$, con $d>0$ e $\mu\geq0$. Ora $d$ è la distanza orizzontale tra gli estremi, $\mu$ il dislivello diviso per $d$ e $\overline{AB}=d\sqrt{1+\mu^2}$. La partenza, da fermo, è in A, l'estremo più alto; se B sta a sinistra di A, si riflettono le curve rispetto alla verticale per A. Il caso $\mu=0$ è quello delle sezioni precedenti. In questa sezione $\kappa_0$ indica la costante della sezione 3.1.
 
-Per la costante $\kappa$ non è stata individuata una forma esplicita mediante costanti note e funzioni elementari, né dimostrata la sua impossibilità. Non è stata accertata l'originalità della costante nella letteratura matematica. Il nome «costante di equivalenza parabolico-cicloidale» e la normalizzazione adottati sono provvisori.
+### 6.1. Brachistocrona
+
+È l'arco di cicloide con la cuspide in A:
+
+$$x=x_0+r(\theta-\sin\theta),\qquad y=h-r(1-\cos\theta),\quad 0\leq\theta\leq\theta_B,$$
+
+dove $\theta_B$ e $r$ sono determinati da
+
+$$\frac{1-\cos\theta_B}{\theta_B-\sin\theta_B}=\mu,\qquad r=\frac{d}{\theta_B-\sin\theta_B}.$$
+
+Il primo membro decresce strettamente su $(0,2\pi]$, da $+\infty$ a zero: la sua derivata ha numeratore $2\sin\frac\theta2\left(\theta\cos\frac\theta2-2\sin\frac\theta2\right)$, negativo su $(0,2\pi)$. Quindi $\theta_B$ esiste ed è unico. La lunghezza è $L_c=4r\left(1-\cos\frac{\theta_B}2\right)$ e il suo rapporto con la distanza orizzontale è
+
+$$\lambda(\mu)=\frac{L_c}d=\frac{4\left(1-\cos(\theta_B/2)\right)}{\theta_B-\sin\theta_B}.$$
+
+Per $\mu=0$ si ha $\theta_B=2\pi$ e $\lambda=4/\pi$.
+
+### 6.2. Parabola
+
+Con asse verticale e concavità verso l'alto,
+
+$$y=h-\mu(x-x_0)+\frac{\kappa}{d}(x-x_0)(x-x_0-d),\qquad\kappa>0.$$
+
+Con $u=2(x-x_0)/d-1$ la pendenza è $\kappa u-\mu$, e
+
+$$\frac{L_p}d=F(\kappa,\mu)=\frac12\int_{-1}^1\sqrt{1+(\kappa u-\mu)^2}\thinspace du.$$
+
+$F(\kappa,0)$ è la funzione $F(\kappa)$ della sezione 3.1, e $F(0,\mu)=\sqrt{1+\mu^2}$ corrisponde al segmento AB. La derivata rispetto a $\kappa$ è nulla in $\kappa=0$ e la derivata seconda è positiva, quindi $F$ cresce strettamente per $\kappa>0$; inoltre $F\geq\kappa/2$. Poiché l'arco di cicloide è più lungo della corda, cioè $\lambda(\mu)>\sqrt{1+\mu^2}$, l'equazione
+
+$$F(\kappa,\mu)=\lambda(\mu)$$
+
+ha un'unica soluzione positiva $\kappa(\mu)$, con $\kappa(0)=\kappa_0$. Dipende soltanto da $\mu$, non dalla posizione né dalla scala.
+
+### 6.3. Arco di circonferenza
+
+Per l'arco inferiore di corda AB e semiangolo al centro $\alpha$ la condizione di lunghezza è
+
+$$\frac{\alpha}{\sin\alpha}=\frac{L_c}{\overline{AB}}=\frac{\lambda(\mu)}{\sqrt{1+\mu^2}}.$$
+
+Il secondo membro è maggiore di 1 e minore di $\pi/2$, quindi esiste un'unica soluzione $\alpha(\mu)\in(0,\pi/2)$. Per la maggiorazione, poniamo $T=\theta_B/2$:
+
+- se $T\leq\pi/2$, lungo la cicloide la tangente ruota di un angolo $T$: proiettando sulla direzione bisettrice si ha $\overline{AB}\geq L_c\cos(T/2)$, quindi $L_c/\overline{AB}\leq\sqrt2$;
+- se $T>\pi/2$, si ha $\overline{AB}\geq d=r(2T-\sin2T)\geq2rT$, quindi $L_c/\overline{AB}\leq2(1-\cos T)/T$; il massimo di questa funzione, raggiunto dove $\tan(T/2)=T$, vale circa 1.45.
+
+### 6.4. Vicino alla quota uguale
+
+Non è stata individuata una forma esplicita di $\kappa(\mu)$ in funzione di $\kappa_0$, né dimostrata la sua impossibilità. Vale però uno sviluppo per $\mu\to0^+$. Posto $\theta_B=2\pi-\varepsilon$, si ha $\mu=\varepsilon^2/(4\pi)+O(\varepsilon^4)$ e
+
+$$\lambda(\mu)=\frac4\pi-\mu+\frac{8}{3\sqrt\pi}\mu^{3/2}+O(\mu^2).$$
+
+D'altra parte $F(\kappa,\mu)=F(\kappa)+O(\mu^2)$, uniformemente per $\kappa$ vicino a $\kappa_0$, e $F'(\kappa)=\left(\sqrt{1+\kappa^2}-F(\kappa)\right)/\kappa$. Ne segue
+
+$$\boxed{\kappa(\mu)=\kappa_0-C\mu+\frac{8C}{3\sqrt\pi}\mu^{3/2}+O(\mu^2)},\qquad
+C=\frac{\kappa_0}{\sqrt{1+\kappa_0^2}-4/\pi}\approx3.062609.$$
+
+Il termine in $\mu^{3/2}$ mostra che $\kappa(\mu)$ non è sviluppabile in serie di potenze di $\mu$ in zero. Trascurando il resto, l'errore è circa 0.0004 per $\mu=0.01$ e circa 0.03 per $\mu=0.1$.
+
+La parabola di tempo minimo della sezione 4.4 risponde a una condizione diversa, sul tempo: per il suo parametro non è stata individuata una relazione con $\kappa_0$.
+
+### 6.5. Estremi quasi sulla stessa verticale
+
+Per $\mu\to\infty$ il parametro cresce in proporzione al dislivello:
+
+$$\boxed{\lim_{\mu\to\infty}\frac{\kappa(\mu)}{\mu}=q},\qquad\frac{\mathrm{artanh}\thinspace q}{q}=\frac98,\qquad q\approx0.551189.$$
+
+Infatti $\theta_B\to0$ e
+
+$$\frac{L_c}{\overline{AB}}=1+\frac1{16\mu^2}+O(\mu^{-4}).$$
+
+Per la parabola con $\kappa=k\mu$ e $0<k<1$ la pendenza è $-\mu(1-ku)$, sempre negativa, e
+
+$$\frac{F(k\mu,\mu)}{\sqrt{1+\mu^2}}=1+\frac1{2\mu^2}\left(\frac{\mathrm{artanh}\thinspace k}{k}-1\right)+O(\mu^{-4}).$$
+
+Il coefficiente di $1/\mu^2$ cresce strettamente con $k$ e vale $1/16$ per $k=q$. Poiché $F$ cresce con $\kappa$, ne segue il limite.
+
+Fra i due estremi $\kappa(\mu)$ non è monotona: nei calcoli numerici scende fino a circa 0.93, per $\mu$ vicino a 0.7, e poi cresce.
+
+## 7. Stato della questione
+
+Le condizioni di equivalenza definiscono esattamente una parabola e un arco inferiore di circonferenza per ogni coppia di estremi alla stessa quota, nelle famiglie descritte; la sezione 6 estende il risultato a estremi a quote diverse, non sulla stessa verticale. Il termine **coniche** nel titolo indica il quadro generale; i casi trattati in questa nota sono parabola e circonferenza, la cui eccentricità è fissata rispettivamente a $e=1$ ed $e=0$. All'interno di ciascuna di queste due famiglie tutte le curve sono simili tra loro, senza un ulteriore parametro libero di forma. Per estendere il confronto a ellissi non circolari ($0<e<1$) o iperboli ($e>1$), occorrerebbe fissare anche l'eccentricità, o un'altra condizione equivalente che ne determini la forma.
+
+Per la costante $\kappa$ non è stata individuata una forma esplicita mediante costanti note e funzioni elementari, né dimostrata la sua impossibilità. Non è stata accertata l'originalità, nella letteratura matematica, della costante, di $q$ e dello sviluppo della sezione 6.4. Il nome «costante di equivalenza parabolico-cicloidale» e la normalizzazione adottati sono provvisori.
 
 ## Grafici, test e licenze
 
@@ -215,7 +303,7 @@ python scripts/genera_grafici.py              # riscrive i grafici
 python -m unittest discover tests             # esegue i test
 ```
 
-La [pagina interattiva](docs/index.html), in inglese, permette di spostare A e B, anche a quote diverse, e ridisegna le tre curve di pari lunghezza con i relativi tempi di discesa; a richiesta mostra anche la parabola e l'arco di circonferenza di tempo minimo. Si apre nel browser direttamente dalla copia locale del progetto. Per quote diverse i valori sono calcolati numericamente e vanno oltre i casi trattati in questa nota.
+La [pagina interattiva](docs/index.html), in inglese, permette di spostare A e B, anche a quote diverse, e ridisegna le tre curve di pari lunghezza con i relativi tempi di discesa; a richiesta mostra anche la parabola e l'arco di circonferenza di tempo minimo. Si apre nel browser direttamente dalla copia locale del progetto. Per quote diverse le curve di pari lunghezza sono quelle della sezione 6 e i valori sono calcolati numericamente; le curve di tempo minimo a quote diverse non sono trattate in questa nota.
 
 © 2026 Isidoro Ghezzi.
 
