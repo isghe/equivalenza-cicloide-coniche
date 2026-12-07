@@ -16,6 +16,8 @@ Per tutti i valori numerici e i grafici si adotta $g=9.81\thinspace\mathrm{m/s^2
 
 ![Geometria delle traiettorie: brachistocrona, parabola e arco di circonferenza](grafici-coerenti/geometria.svg)
 
+**[Pagina interattiva](https://isghe.github.io/equivalenza-cicloide-coniche/)** (in inglese): spostando A e B si vedono cambiare le curve e i tempi di discesa.
+
 **Indice**
 
 - [1. Problema](#1-problema)
