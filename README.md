@@ -196,7 +196,7 @@ Le due curve appartengono alle famiglie della sezione 3.3, con i rapporti $\lamb
 
 La brachistocrona resta la più veloce fra tutte le curve con gli stessi estremi, in gravità uniforme, con partenza da fermo e senza attrito. L'ordine di arrivo non cambia: $t_c<t_{a,\min}<t_{p,\min}$.
 
-Le telemetrie e gli altri grafici restano riferiti al confronto a pari lunghezza: la geometria sopra è l'unica figura che descrive queste due curve.
+Le telemetrie e gli altri grafici restano riferiti al confronto a pari lunghezza: la geometria sopra è l'unica figura di questa nota che descrive queste due curve.
 
 ## 5. Telemetria analitica
 
@@ -283,13 +283,13 @@ Per la parabola con $\kappa=k\mu$ e $0<k<1$ la pendenza è $-\mu(1-ku)$, sempre 
 
 $$\frac{F(k\mu,\mu)}{\sqrt{1+\mu^2}}=1+\frac1{2\mu^2}\left(\frac{\mathrm{artanh}\thinspace k}{k}-1\right)+O(\mu^{-4}).$$
 
-Il coefficiente di $1/\mu^2$ cresce strettamente con $k$ e vale $1/16$ per $k=q$. Poiché $F$ cresce con $\kappa$, ne segue il limite.
+Il coefficiente di $1/\mu^2$ cresce strettamente con $k$ e vale $1/16$ per $k=q$. Scelti $k_1<q<k_2$ in $(0,1)$, per $\mu$ abbastanza grande si ha quindi $F(k_1\mu,\mu)<\lambda(\mu)<F(k_2\mu,\mu)$. Poiché $F$ cresce con $\kappa$, ne segue $k_1<\kappa(\mu)/\mu<k_2$, da cui il limite.
 
 Fra i due estremi $\kappa(\mu)$ non è monotona: nei calcoli numerici scende fino a circa 0.93, per $\mu$ vicino a 0.7, e poi cresce.
 
 ## 7. Stato della questione
 
-Le condizioni di equivalenza definiscono esattamente una parabola e un arco inferiore di circonferenza per ogni coppia di estremi alla stessa quota, nelle famiglie descritte; la sezione 6 estende il risultato a estremi a quote diverse, non sulla stessa verticale. Il termine **coniche** nel titolo indica il quadro generale; i casi trattati in questa nota sono parabola e circonferenza, la cui eccentricità è fissata rispettivamente a $e=1$ ed $e=0$. All'interno di ciascuna di queste due famiglie tutte le curve sono simili tra loro, senza un ulteriore parametro libero di forma. Per estendere il confronto a ellissi non circolari ($0<e<1$) o iperboli ($e>1$), occorrerebbe fissare anche l'eccentricità, o un'altra condizione equivalente che ne determini la forma.
+Le condizioni di equivalenza definiscono esattamente una parabola e un arco inferiore di circonferenza per ogni coppia di estremi alla stessa quota, nelle famiglie descritte; la sezione 6 estende il risultato a estremi a quote diverse, non sulla stessa verticale. Il termine **coniche** nel titolo indica il quadro generale; i casi trattati in questa nota sono parabola e circonferenza, la cui eccentricità è fissata rispettivamente a $e=1$ ed $e=0$. Le parabole sono tutte simili tra loro, e così le circonferenze: nessuna delle due famiglie di coniche ha un parametro libero di forma. Gli archi con la lunghezza della brachistocrona sono simili fra loro, nella stessa famiglia, quando gli estremi sono alla stessa quota; a quote diverse la loro forma dipende da $\mu$. Per estendere il confronto a ellissi non circolari ($0<e<1$) o iperboli ($e>1$), occorrerebbe fissare anche l'eccentricità, o un'altra condizione equivalente che ne determini la forma.
 
 Per la costante $\kappa$ non è stata individuata una forma esplicita mediante costanti note e funzioni elementari, né dimostrata la sua impossibilità. Non è stata accertata l'originalità, nella letteratura matematica, della costante, di $q$ e dello sviluppo della sezione 6.4. Il nome «costante di equivalenza parabolico-cicloidale» e la normalizzazione adottati sono provvisori.
 
