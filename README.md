@@ -207,7 +207,7 @@ Per la costante $\kappa$ non è stata individuata una forma esplicita mediante c
 
 ## Grafici, test e licenze
 
-I grafici sono generati da [scripts/genera_grafici.py](scripts/genera_grafici.py). Lo script e i test in `tests/` usano la sola libreria standard di Python (provati con Python 3.14 su Windows). Dalla radice del progetto:
+I grafici sono generati da [scripts/genera_grafici.py](scripts/genera_grafici.py). Lo script e i test in `tests/` usano la sola libreria standard di Python (provati con Python 3.14 su Windows); il solo `tests/test_site.py` richiede anche Node.js (provato con la versione 24) e, se manca, viene saltato. Dalla radice del progetto:
 
 ```sh
 python scripts/genera_grafici.py --verifica   # confronta i grafici senza scrivere
@@ -215,7 +215,9 @@ python scripts/genera_grafici.py              # riscrive i grafici
 python -m unittest discover tests             # esegue i test
 ```
 
+La [pagina interattiva](docs/index.html), in inglese, permette di spostare A e B, anche a quote diverse, e ridisegna le tre curve di pari lunghezza con i relativi tempi di discesa. Si apre nel browser direttamente dalla copia locale del progetto. Per quote diverse i valori sono calcolati numericamente e vanno oltre i casi trattati in questa nota.
+
 © 2026 Isidoro Ghezzi.
 
 - Testi e grafici: [Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)](LICENSE-CC-BY-4.0).
-- Codice in `scripts/` e `tests/`: [licenza MIT](LICENSE-MIT).
+- Codice in `scripts/`, `tests/` e `docs/`: [licenza MIT](LICENSE-MIT).
