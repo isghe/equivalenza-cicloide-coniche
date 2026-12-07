@@ -13,6 +13,7 @@
   const LEVEL_SNAP = 0.025; // dragging this close to level makes A and B level
   const SAMPLES = 240;
   const NAMES = ['brachistochrone', 'parabola', 'circle'];
+  const FAMILIES = ['parabola', 'circle'];
   const DEFAULTS = { A: { x: -1, y: 0 }, B: { x: 1, y: 0 } };
 
   const svg = document.getElementById('plot');
@@ -112,19 +113,40 @@
 
   const number = (value, digits) => (Math.abs(value) < 0.5 * 10 ** -digits ? 0 : value).toFixed(digits);
   const coordinates = (p) => `(${number(p.x, 2)}, ${number(p.y, 2)})`;
+  const signedPercent = (value) => `${value <= -0.005 ? '−' : '+'}${number(Math.abs(value), 2)}%`;
 
   function render() {
-    const result = Curves.solve(points.A, points.B);
+    const showEqual = document.getElementById('show-equal').checked;
+    const showFastest = document.getElementById('show-fastest').checked;
+    const result = Curves.solve(points.A, points.B, { fastest: showFastest });
     const drawn = result.kind !== 'point';
     const full = result.kind === 'curves';
 
     for (const name of NAMES) {
-      paths[name].setAttribute('d', drawn ? pathData(result.curves[name]) : '');
+      const visible = drawn && (name === 'brachistochrone' || showEqual);
+      paths[name].setAttribute('d', visible ? pathData(result.curves[name]) : '');
       show(`time-${name}`, drawn ? `${number(result.curves[name].time, 4)} s` : '–');
       const extra = drawn
         ? (result.curves[name].time / result.curves.brachistochrone.time - 1) * 100
         : null;
-      show(`extra-${name}`, name === 'brachistochrone' || extra === null ? '' : `+${number(extra, 2)}%`);
+      show(`extra-${name}`, name === 'brachistochrone' || extra === null ? '' : signedPercent(extra));
+    }
+
+    for (const node of document.querySelectorAll('.equal')) node.hidden = !showEqual;
+    document.getElementById('fastest-table').hidden = !showFastest;
+    for (const name of FAMILIES) {
+      const curve = drawn && showFastest ? result.fastest[name] : null;
+      fastestPaths[name].setAttribute('d', curve ? pathData(curve) : '');
+      const parameter = name === 'parabola' ? curve?.kappa : curve?.alpha;
+      const ratio = (value, reference) => (value / reference - 1) * 100;
+      show(`fast-parameter-${name}`, curve && full ? number(parameter, 6) : '–');
+      show(`fast-length-${name}`, curve ? number(curve.length, 4) : '–');
+      show(`fast-time-${name}`, curve ? number(curve.time, 4) : '–');
+      show(`fast-longer-${name}`, curve ? signedPercent(ratio(curve.length, result.length)) : '–');
+      show(`fast-slower-${name}`,
+        curve ? signedPercent(ratio(curve.time, result.curves.brachistochrone.time)) : '–');
+      show(`fast-saved-${name}`,
+        curve ? `${number(-ratio(curve.time, result.curves[name].time), 2)}%` : '–');
     }
 
     for (const name of ['A', 'B']) {
@@ -143,7 +165,7 @@
     show('radius', full ? `${number(result.radius, 4)} m` : '–');
     show('message', {
       point: 'A and B coincide: there is nothing to draw.',
-      vertical: 'A and B are (almost) on the same vertical line: the three curves reduce to a segment.',
+      vertical: 'A and B are (almost) on the same vertical line: all the curves reduce to a segment.',
       curves: '',
     }[result.kind]);
   }
@@ -151,6 +173,13 @@
   drawGrid();
   const paths = {};
   for (const name of NAMES) paths[name] = element('path', { class: `curve ${name}` }, svg);
+  const fastestPaths = {};
+  for (const name of FAMILIES) {
+    fastestPaths[name] = element('path', { class: `curve fastest ${name}` }, svg);
+  }
+  for (const id of ['show-equal', 'show-fastest']) {
+    document.getElementById(id).addEventListener('change', render);
+  }
   svg.setAttribute('viewBox', `0 0 ${toX(VIEW.right)} ${toY(VIEW.bottom)}`);
   handles.A = createHandle('A');
   handles.B = createHandle('B');

@@ -17,11 +17,19 @@ NAMES = ('brachistochrone', 'parabola', 'circle')
 SAMPLES = 4000
 
 RUNNER = """
-const { solve } = require(process.argv[1]);
+const { solve, parabola, circle } = require(process.argv[1]);
 const { cases, samples } = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 const output = cases.map(([a, b]) => {
-  const result = solve({ x: a[0], y: a[1] }, { x: b[0], y: b[1] });
-  for (const curve of Object.values(result.curves || {})) {
+  const result = solve({ x: a[0], y: a[1] }, { x: b[0], y: b[1] }, { fastest: true });
+  if (result.kind === 'curves') {
+    // Descent times with the parameter of the fastest curves slightly changed.
+    const { run, drop, fastest } = result;
+    result.neighbours = {
+      parabola: [0.999, 1.001].map((f) => parabola(run, drop, f * fastest.parabola.kappa).time()),
+      circle: [0.999, 1.001].map((f) => circle(run, drop, f * fastest.circle.alpha).time()),
+    };
+  }
+  for (const curve of [...Object.values(result.curves || {}), ...Object.values(result.fastest || {})]) {
     curve.points = Array.from({ length: samples + 1 }, (_, i) => {
       const p = curve.point(i / samples);
       return [p.x, p.y];
@@ -83,19 +91,43 @@ class Site(unittest.TestCase):
             start, end = (b, a) if b[1] > a[1] else (a, b)
             self.assertEqual(result['kind'], 'curves')
             self.assertEqual(result['startName'], 'B' if b[1] > a[1] else 'A')
+            curves = [(name, result['curves'][name]) for name in NAMES]
+            curves += [('fastest ' + name, curve) for name, curve in result['fastest'].items()]
             for name in NAMES:
+                self.assertAlmostEqual(result['curves'][name]['length'] / result['length'], 1,
+                                       delta=1e-9)
+            for name, curve in curves:
                 with self.subTest(a=a, b=b, curve=name):
-                    curve = result['curves'][name]
                     points = curve['points']
                     self.assertLess(math.dist(points[0], start), 1e-9)
                     self.assertLess(math.dist(points[-1], end), 1e-9)
                     self.assertLessEqual(max(y for _, y in points), start[1] + 1e-12)
                     length, time = length_and_time(points)
-                    self.assertAlmostEqual(length / result['length'], 1, delta=1e-6)
+                    self.assertAlmostEqual(length / curve['length'], 1, delta=1e-6)
                     self.assertAlmostEqual(time / curve['time'], 1, delta=2e-4)
             # The brachistochrone is the fastest curve between the two points.
             times = [result['curves'][name]['time'] for name in NAMES]
             self.assertLess(times[0], min(times[1:]))
+
+    def test_fastest_level_curves_match_the_note(self):
+        expected = {'parabola': ('kappa', riferimento.KAPPA_MIN, riferimento.tempo_parabola),
+                    'circle': ('alpha', riferimento.ALFA_MIN, riferimento.tempo_cerchio)}
+        for (a, b), result in zip(LEVEL, solve(LEVEL)):
+            scale = math.sqrt((b[0] - a[0]) / 2)
+            for name, (key, parameter, time) in expected.items():
+                with self.subTest(a=a, b=b, curve=name):
+                    curve = result['fastest'][name]
+                    self.assertAlmostEqual(curve[key], parameter, delta=1e-6)
+                    self.assertAlmostEqual(curve['time'], time(parameter) * scale, delta=1e-9)
+
+    def test_fastest_curves_are_minima(self):
+        for (a, b), result in zip(LEVEL + GENERAL, solve(LEVEL + GENERAL)):
+            for name in ('parabola', 'circle'):
+                with self.subTest(a=a, b=b, curve=name):
+                    time = result['fastest'][name]['time']
+                    self.assertLess(time, min(result['neighbours'][name]))
+                    self.assertLessEqual(time, result['curves'][name]['time'])
+                    self.assertGreater(time, result['curves']['brachistochrone']['time'])
 
     def test_shapes(self):
         for (a, b), result in zip(GENERAL, solve(GENERAL)):
@@ -122,6 +154,8 @@ class Site(unittest.TestCase):
         for name in NAMES:
             self.assertAlmostEqual(vertical['curves'][name]['time'],
                                    math.sqrt(2 * 1.6 / riferimento.G), delta=1e-12)
+        for curve in vertical['fastest'].values():
+            self.assertEqual(curve['time'], vertical['curves']['parabola']['time'])
         self.assertEqual(coincident['kind'], 'point')
 
 

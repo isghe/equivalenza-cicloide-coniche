@@ -215,7 +215,7 @@ python scripts/genera_grafici.py              # riscrive i grafici
 python -m unittest discover tests             # esegue i test
 ```
 
-La [pagina interattiva](docs/index.html), in inglese, permette di spostare A e B, anche a quote diverse, e ridisegna le tre curve di pari lunghezza con i relativi tempi di discesa. Si apre nel browser direttamente dalla copia locale del progetto. Per quote diverse i valori sono calcolati numericamente e vanno oltre i casi trattati in questa nota.
+La [pagina interattiva](docs/index.html), in inglese, permette di spostare A e B, anche a quote diverse, e ridisegna le tre curve di pari lunghezza con i relativi tempi di discesa; a richiesta mostra anche la parabola e l'arco di circonferenza di tempo minimo. Si apre nel browser direttamente dalla copia locale del progetto. Per quote diverse i valori sono calcolati numericamente e vanno oltre i casi trattati in questa nota.
 
 © 2026 Isidoro Ghezzi.
 

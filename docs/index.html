@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brachistochrone, parabola and circle of equal length</title>
+<title>Brachistochrone, parabola and circle between two points</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -52,6 +52,7 @@
   .curve.brachistochrone { stroke: var(--brachistochrone); }
   .curve.parabola { stroke: var(--parabola); }
   .curve.circle { stroke: var(--circle); }
+  .curve.fastest { stroke-dasharray: 10 7; }
   .handle { cursor: grab; touch-action: none; outline: none; }
   .handle:active { cursor: grabbing; }
   .handle .hit { fill: transparent; }
@@ -64,28 +65,38 @@
   th, td { text-align: left; padding: .2rem 1rem .2rem 0; border-bottom: 1px solid var(--line); }
   th { font-weight: normal; }
   .swatch { display: inline-block; width: 1.2rem; height: .25rem; margin-right: .5rem; vertical-align: middle; }
+  .swatch.dashed { height: 0; width: 1.2rem; border-top: .2rem dashed; }
+  .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; margin: 0 0 .5rem; }
+  #fastest-table th, #fastest-table td { padding-right: .5rem; }
+  #fastest-table thead .swatch { width: .9rem; margin-right: .25rem; }
+  #fastest-table thead th { white-space: nowrap; }
   #message { min-height: 1.5rem; margin: .25rem 0; font-weight: bold; text-align: center; }
-  .drawing > button { display: block; margin: 0 auto; }
+  .drawing > button { display: block; margin: 0 auto 1rem; }
   /* Wide screens: the values sit beside the drawing, in sight while dragging. */
   @media (min-width: 62rem) {
     .layout { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 2rem; align-items: start; }
-    .values { flex-direction: column; flex-wrap: nowrap; }
+    .values { flex-direction: column; flex-wrap: nowrap; gap: .6rem; font-size: .9rem; line-height: 1.35; }
   }
   footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
 </style>
 </head>
 <body>
-<h1>Same endpoints, same length: brachistochrone, parabola, circle</h1>
+<h1>Same endpoints: brachistochrone, parabola, circle</h1>
 
 <p>Drag <b>A</b> and <b>B</b>, or select one and use the arrow keys (with Shift for larger steps).
 A bead starts at rest from the higher point and slides without friction under uniform gravity.
-The parabola (vertical axis, opening upwards) and the lower circular arc are chosen to have
-exactly the length of the brachistochrone, the curve of fastest descent.</p>
+The brachistochrone, the curve of fastest descent, is compared with a parabola (vertical axis,
+opening upwards) and a lower circular arc: those with exactly its length (solid lines), those with
+the shortest descent time in their own family, whatever their length (dashed lines), or both.</p>
 
 <noscript><p>This page needs JavaScript to draw the curves.</p></noscript>
 <div class="layout">
 <div class="drawing">
-<svg id="plot" aria-label="The three curves between points A and B"></svg>
+<p class="choices">
+<label><input type="checkbox" id="show-equal" autocomplete="off" checked> Same length as the brachistochrone</label>
+<label><input type="checkbox" id="show-fastest" autocomplete="off"> Fastest of each family</label>
+</p>
+<svg id="plot" aria-label="The curves between points A and B"></svg>
 <p id="message" role="status"></p>
 <button type="button" id="reset">Reset A = (&minus;1, 0), B = (1, 0)</button>
 </div>
@@ -95,18 +106,33 @@ exactly the length of the brachistochrone, the curve of fastest descent.</p>
     <caption>Descent time</caption>
     <tbody>
       <tr><th scope="row"><span class="swatch" style="background: var(--brachistochrone)"></span>Brachistochrone</th><td id="time-brachistochrone"></td><td id="extra-brachistochrone"></td></tr>
-      <tr><th scope="row"><span class="swatch" style="background: var(--parabola)"></span>Parabola</th><td id="time-parabola"></td><td id="extra-parabola"></td></tr>
-      <tr><th scope="row"><span class="swatch" style="background: var(--circle)"></span>Circular arc</th><td id="time-circle"></td><td id="extra-circle"></td></tr>
+      <tr class="equal"><th scope="row"><span class="swatch" style="background: var(--parabola)"></span>Parabola</th><td id="time-parabola"></td><td id="extra-parabola"></td></tr>
+      <tr class="equal"><th scope="row"><span class="swatch" style="background: var(--circle)"></span>Circular arc</th><td id="time-circle"></td><td id="extra-circle"></td></tr>
     </tbody>
   </table>
 
-  <table>
-    <caption>Curves</caption>
+  <table class="equal">
+    <caption>Curves of equal length</caption>
     <tbody>
       <tr><th scope="row">Common length</th><td id="length"></td></tr>
       <tr><th scope="row">Parabola coefficient &kappa;</th><td id="kappa"></td></tr>
       <tr><th scope="row">Arc half-angle &alpha;</th><td id="alpha"></td></tr>
       <tr><th scope="row">Arc radius</th><td id="radius"></td></tr>
+    </tbody>
+  </table>
+
+  <table id="fastest-table" hidden>
+    <caption>Fastest curves</caption>
+    <thead>
+      <tr><td></td><th scope="col"><span class="swatch dashed" style="color: var(--parabola)"></span>Parabola</th><th scope="col"><span class="swatch dashed" style="color: var(--circle)"></span>Arc</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">&kappa; or &alpha; (rad)</th><td id="fast-parameter-parabola"></td><td id="fast-parameter-circle"></td></tr>
+      <tr><th scope="row">Length (m)</th><td id="fast-length-parabola"></td><td id="fast-length-circle"></td></tr>
+      <tr><th scope="row">Descent time (s)</th><td id="fast-time-parabola"></td><td id="fast-time-circle"></td></tr>
+      <tr><th scope="row">Length vs. brachistochrone</th><td id="fast-longer-parabola"></td><td id="fast-longer-circle"></td></tr>
+      <tr><th scope="row">Time vs. brachistochrone</th><td id="fast-slower-parabola"></td><td id="fast-slower-circle"></td></tr>
+      <tr><th scope="row">Time saved on equal length</th><td id="fast-saved-parabola"></td><td id="fast-saved-circle"></td></tr>
     </tbody>
   </table>
 
@@ -128,8 +154,10 @@ where &ldquo;chord&rdquo; is the height of the segment AB and d the horizontal d
 
 <p>The <a href="https://github.com/isghe/equivalenza-cicloide-coniche">accompanying note</a> (in Italian)
 treats endpoints at the same height, where &kappa;&nbsp;&asymp;&nbsp;1.420240 and &alpha;&nbsp;&asymp;&nbsp;1.174617&nbsp;rad
-whatever the distance. It also states the value of g used here. For endpoints at different heights
-the values on this page are computed numerically and are not covered by the note.</p>
+whatever the distance, and where the fastest ones have &kappa;&nbsp;&asymp;&nbsp;1.532367 and
+&alpha;&nbsp;&asymp;&nbsp;1.243324&nbsp;rad. It also states the value of g used here. For endpoints at
+different heights the values on this page are computed numerically and are not covered by the note.
+The fastest curves are found by numerical minimisation: that the minimum is unique is not proven.</p>
 
 <footer>&copy; 2026 Isidoro Ghezzi. Text:
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT licence.</footer>
