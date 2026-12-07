@@ -16,6 +16,8 @@ Per tutti i valori numerici e i grafici si adotta $g=9.81\thinspace\mathrm{m/s^2
 
 ![Geometria delle traiettorie: brachistocrona, parabola e arco di circonferenza](grafici-coerenti/geometria.svg)
 
+**[Pagina interattiva](https://isghe.github.io/equivalenza-cicloide-coniche/)** (in inglese): spostando A e B si vedono cambiare le curve e i tempi di discesa.
+
 **Indice**
 
 - [1. Problema](#1-problema)
@@ -331,7 +333,7 @@ python scripts/genera_grafici.py              # riscrive i grafici
 python -m unittest discover tests             # esegue i test
 ```
 
-La [pagina interattiva](docs/index.html), in inglese, permette di spostare A e B, anche a quote diverse, e ridisegna le tre curve di pari lunghezza con i relativi tempi di discesa; a richiesta mostra anche la parabola e l'arco di circonferenza di tempo minimo. Si apre nel browser direttamente dalla copia locale del progetto. Per quote diverse le curve di pari lunghezza sono quelle della sezione 6 e i valori sono calcolati numericamente; per l'arco di tempo minimo si veda la sezione 6.6, mentre la parabola di tempo minimo a quote diverse non è trattata in questa nota.
+La [pagina interattiva](https://isghe.github.io/equivalenza-cicloide-coniche/), in inglese, permette di spostare A e B, anche a quote diverse, e ridisegna le tre curve di pari lunghezza con i relativi tempi di discesa; a richiesta mostra anche la parabola e l'arco di circonferenza di tempo minimo. Si apre nel browser anche dalla copia locale del progetto, con [docs/index.html](docs/index.html). Per quote diverse le curve di pari lunghezza sono quelle della sezione 6 e i valori sono calcolati numericamente; per l'arco di tempo minimo si veda la sezione 6.6, mentre la parabola di tempo minimo a quote diverse non è trattata in questa nota.
 
 © 2026 Isidoro Ghezzi.
 
