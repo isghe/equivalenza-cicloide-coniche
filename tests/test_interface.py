@@ -58,7 +58,7 @@ class Element {
   hasClass(name) { return (this.attributes.class || '').split(' ').includes(name); }
   getBoundingClientRect() { return { width: 800 * scale }; }
   setPointerCapture() {}
-  focus() {}
+  focus() { this.focused = (this.focused || 0) + 1; }
 }
 
 const nodes = elements.map(({ tag, attributes }) => new Element(tag, attributes));
@@ -88,16 +88,20 @@ const snapshot = () => ({
   paths: Object.fromEntries(plot.children.filter((c) => c.hasClass('curve') && c.attributes.d)
     .map((c) => [c.attributes.class.replace('curve ', ''), c.attributes.d])),
   handles: handles().map((h) => h.attributes.transform),
-  // Whether each touch event on each point is cancelled, by a listener allowed to.
-  touch: handles().map((h) => ['touchstart', 'touchmove'].map((type) => {
-    let cancelled = false;
-    h.fire(type, { preventDefault() { cancelled = true; } });
-    return cancelled && h.options[type].passive === false;
-  })),
+  cancelled,
+  focused: handles().map((h) => h.focused || 0),
   zoom: plot.properties['--zoom'],
   equalHidden: nodes.filter((n) => n.hasClass('equal')).map((n) => n.hidden),
   fastestHidden: byId['fastest-table'].hidden,
 });
+
+// The screen position of a point given in metres.
+const at = ([x, y]) => ({
+  clientX: (x + 2) * 200 * scale + offset.x,
+  clientY: (0.8 - y) * 200 * scale + offset.y,
+  pointerId: 1,
+});
+let cancelled = []; // for each touch event of the last finger drag
 
 const output = [snapshot()];
 for (const [action, ...values] of steps) {
@@ -108,15 +112,32 @@ for (const [action, ...values] of steps) {
     handles()[values[0]].fire('keydown', { key: values[1], shiftKey: values[2] });
   } else if (action === 'drag') {
     const [index, from, to] = values;
-    const at = ([x, y]) => ({
-      clientX: (x + 2) * 200 * scale + offset.x,
-      clientY: (0.8 - y) * 200 * scale + offset.y,
-      pointerId: 1,
-    });
     const handle = handles()[index];
     handle.fire('pointerdown', at(from));
     handle.fire('pointermove', at(to));
     handle.fire('pointerup', at(to));
+  } else if (action === 'finger') {
+    // Touch events along the way, with the pointer events a phone sends beside
+    // them, the loss of the capture included; one more move after lifting.
+    const [index, from, ...way] = values;
+    const handle = handles()[index];
+    cancelled = [];
+    const touch = (type, point) => {
+      let prevented = false;
+      handle.fire(type, { targetTouches: [at(point)], preventDefault() { prevented = true; } });
+      cancelled.push(prevented && handle.options[type].passive === false);
+    };
+    const pointer = (type, point) => handle.fire(type, { ...at(point), pointerType: 'touch' });
+    pointer('pointerdown', from);
+    touch('touchstart', from);
+    for (const point of way) {
+      pointer('lostpointercapture', point);
+      pointer('pointercancel', point);
+      pointer('pointermove', from);
+      touch('touchmove', point);
+    }
+    handle.fire('touchend');
+    handle.fire('touchmove', { targetTouches: [at(from)] });
   } else if (action === 'click') {
     byId[values[0]].fire('click');
   }
@@ -139,6 +160,8 @@ STEPS = {
     'near level': ['drag', 1, [1, 0], [1.2, 0.02]],
     'coincident': ['drag', 1, [1.2, 0], [-1, 0]],
     'vertical': ['drag', 1, [-1, 0], [-1, -0.8]],
+    'reset again': ['click', 'reset'],
+    'finger': ['finger', 1, [1, 0], [1.1, -0.3], [1.2, -0.5], [1.4, -0.9]],
 }
 
 
@@ -264,8 +287,12 @@ class Interface(unittest.TestCase):
         self.assertNotEqual(self.states['drag B']['text']['kappa'],
                             self.states['start']['text']['kappa'])
 
-    def test_touching_a_point_does_not_scroll(self):
-        self.assertEqual(self.states['start']['touch'], [[True, True], [True, True]])
+    def test_dragging_with_a_finger(self):
+        before, after = self.states['reset again'], self.states['finger']
+        self.assertEqual(after['text']['point-B'], '(1.40, -0.90)')
+        # The page does not scroll, and no point is marked as selected.
+        self.assertEqual(after['cancelled'], [True] * 4)
+        self.assertEqual(after['focused'], before['focused'])
 
     def test_dragging_near_level(self):
         self.assertEqual(self.states['near level']['text']['point-B'], '(1.20, 0.00)')

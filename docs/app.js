@@ -56,29 +56,46 @@
     element('text', { y: -16, 'text-anchor': 'middle' }, group).textContent = name;
 
     let grab = null; // offset between the pointer and the point, while dragging
-
-    group.addEventListener('pointerdown', (event) => {
-      const at = pointerPosition(event);
-      grab = { x: points[name].x - at.x, y: points[name].y - at.y };
-      group.setPointerCapture(event.pointerId);
-      group.focus();
-      event.preventDefault();
-    });
-    group.addEventListener('pointermove', (event) => {
+    // Here `at` is anything with clientX and clientY: a pointer event or a touch.
+    const hold = (at) => {
+      const from = pointerPosition(at);
+      grab = { x: points[name].x - from.x, y: points[name].y - from.y };
+    };
+    const follow = (at) => {
       if (!grab) return;
-      const at = pointerPosition(event);
-      move(name, at.x + grab.x, at.y + grab.y, true);
-    });
+      const to = pointerPosition(at);
+      move(name, to.x + grab.x, to.y + grab.y, true);
+    };
     const release = () => { grab = null; };
-    group.addEventListener('pointerup', release);
-    group.addEventListener('pointercancel', release);
-    group.addEventListener('lostpointercapture', release);
 
-    // Safari ignores touch-action on elements inside an SVG and scrolls the page
-    // instead of moving the point: the touch itself has to be cancelled.
-    for (const type of ['touchstart', 'touchmove']) {
-      group.addEventListener(type, (event) => event.preventDefault(), { passive: false });
+    // Mouse and pen are followed through pointer events, fingers through touch
+    // events: on iPhone, dragging through pointer events stopped after the first
+    // few steps. A touch stays with the point where it began until it ends, and
+    // cancelling it keeps the page from scrolling (Safari ignores touch-action
+    // on elements inside an SVG).
+    const unlessTouch = (action) => (event) => {
+      if (event.pointerType !== 'touch') action(event);
+    };
+    group.addEventListener('pointerdown', unlessTouch((event) => {
+      hold(event);
+      group.setPointerCapture(event.pointerId);
+      group.focus(); // so that the arrow keys can follow; not wanted for a finger
+      event.preventDefault();
+    }));
+    group.addEventListener('pointermove', unlessTouch(follow));
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      group.addEventListener(type, unlessTouch(release));
     }
+    group.addEventListener('touchstart', (event) => {
+      event.preventDefault();
+      hold(event.targetTouches[0]);
+    }, { passive: false });
+    group.addEventListener('touchmove', (event) => {
+      event.preventDefault();
+      follow(event.targetTouches[0]);
+    }, { passive: false });
+    group.addEventListener('touchend', release);
+    group.addEventListener('touchcancel', release);
 
     group.addEventListener('keydown', (event) => {
       const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
