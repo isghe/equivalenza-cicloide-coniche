@@ -45,6 +45,9 @@
     margin: 0 auto;
     border: 1px solid var(--line);
     user-select: none;
+    /* Safari: no selection or menu when a point is held down */
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
   }
   .grid line { stroke: var(--line); }
   .grid text { fill: var(--muted); font-size: calc(14px * var(--zoom, 1)); }

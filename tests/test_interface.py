@@ -34,6 +34,7 @@ class Element {
     this.attributes = { ...attributes };
     this.children = [];
     this.listeners = {};
+    this.options = {};
     this.textContent = '';
     this.hidden = 'hidden' in attributes;
     this.checked = 'checked' in attributes;
@@ -47,7 +48,10 @@ class Element {
   }
   setAttribute(name, value) { this.attributes[name] = String(value); }
   appendChild(child) { this.children.push(child); return child; }
-  addEventListener(type, listener) { (this.listeners[type] ||= []).push(listener); }
+  addEventListener(type, listener, options) {
+    (this.listeners[type] ||= []).push(listener);
+    this.options[type] = options;
+  }
   fire(type, event = {}) {
     for (const listener of this.listeners[type] || []) listener({ preventDefault() {}, ...event });
   }
@@ -84,6 +88,12 @@ const snapshot = () => ({
   paths: Object.fromEntries(plot.children.filter((c) => c.hasClass('curve') && c.attributes.d)
     .map((c) => [c.attributes.class.replace('curve ', ''), c.attributes.d])),
   handles: handles().map((h) => h.attributes.transform),
+  // Whether each touch event on each point is cancelled, by a listener allowed to.
+  touch: handles().map((h) => ['touchstart', 'touchmove'].map((type) => {
+    let cancelled = false;
+    h.fire(type, { preventDefault() { cancelled = true; } });
+    return cancelled && h.options[type].passive === false;
+  })),
   zoom: plot.properties['--zoom'],
   equalHidden: nodes.filter((n) => n.hasClass('equal')).map((n) => n.hidden),
   fastestHidden: byId['fastest-table'].hidden,
@@ -253,6 +263,9 @@ class Interface(unittest.TestCase):
                          ('(-1.00, 0.00)', '(1.00, 0.00)'))
         self.assertNotEqual(self.states['drag B']['text']['kappa'],
                             self.states['start']['text']['kappa'])
+
+    def test_touching_a_point_does_not_scroll(self):
+        self.assertEqual(self.states['start']['touch'], [[True, True], [True, True]])
 
     def test_dragging_near_level(self):
         self.assertEqual(self.states['near level']['text']['point-B'], '(1.20, 0.00)')
