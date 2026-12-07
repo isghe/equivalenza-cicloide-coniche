@@ -74,6 +74,12 @@
     group.addEventListener('pointercancel', release);
     group.addEventListener('lostpointercapture', release);
 
+    // Safari ignores touch-action on elements inside an SVG and scrolls the page
+    // instead of moving the point: the touch itself has to be cancelled.
+    for (const type of ['touchstart', 'touchmove']) {
+      group.addEventListener(type, (event) => event.preventDefault(), { passive: false });
+    }
+
     group.addEventListener('keydown', (event) => {
       const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
       const arrow = arrows[event.key];
