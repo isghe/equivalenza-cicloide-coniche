@@ -36,6 +36,7 @@ Per tutti i valori numerici e i grafici si adotta $g=9.81\thinspace\mathrm{m/s^2
   - [6.3. Arco di circonferenza](#63-arco-di-circonferenza)
   - [6.4. Vicino alla quota uguale](#64-vicino-alla-quota-uguale)
   - [6.5. Estremi quasi sulla stessa verticale](#65-estremi-quasi-sulla-stessa-verticale)
+  - [6.6. Arco di tempo minimo](#66-arco-di-tempo-minimo)
 - [7. Stato della questione](#7-stato-della-questione)
 - [Grafici, test e licenze](#grafici-test-e-licenze)
 
@@ -184,7 +185,7 @@ I tempi sono in secondi, con le stesse coordinate in metri della sezione 4.3.
 
 ![Geometria delle traiettorie di tempo minimo: brachistocrona, parabola e arco di circonferenza](grafici-coerenti/geometria-tempo-minimo.svg)
 
-Il minimo è stato cercato numericamente. L'unicità non è dimostrata: su 2001 punti equidistanti, con $\kappa$ fra 0.05 e 20 e $\alpha$ fra 0.02 e $\pi/2$, il tempo diminuisce prima del minimo e cresce dopo. Non si escludono altri estremi fra due punti della griglia o fuori da questi intervalli.
+Il minimo è stato cercato numericamente. Per l'arco di circonferenza è unico, come mostra la sezione 6.6; per la parabola l'unicità non è dimostrata. Su 2001 punti equidistanti, con $\kappa$ fra 0.05 e 20 e $\alpha$ fra 0.02 e $\pi/2$, il tempo diminuisce prima del minimo e cresce dopo. Per la parabola non si escludono altri estremi fra due punti della griglia o fuori da questo intervallo.
 
 Le due curve appartengono alle famiglie della sezione 3.3, con i rapporti $\lambda$ della tabella. Non hanno la lunghezza della brachistocrona e rispetto alle curve di pari lunghezza della sezione 4.3 guadagnano poco tempo:
 
@@ -287,6 +288,31 @@ Il coefficiente di $1/\mu^2$ cresce strettamente con $k$ e vale $1/16$ per $k=q$
 
 Fra i due estremi $\kappa(\mu)$ non è monotona: nei calcoli numerici scende fino a circa 0.93, per $\mu$ vicino a 0.7, e poi cresce.
 
+### 6.6. Arco di tempo minimo
+
+Per ogni $\mu\geq0$, fra gli archi inferiori con $0<\alpha\leq\pi/2$ ce n'è uno solo di tempo minimo, e il suo semiangolo è minore di $\pi/2$.
+
+Sia $\gamma=\arctan\mu$ l'inclinazione della corda. Percorrendo l'arco da A, la tangente forma con l'orizzontale l'angolo $2\alpha v^2-\alpha-\gamma$, con $0\leq v\leq1$, e la conservazione dell'energia dà
+
+$$t_a(\alpha)=\sqrt{\frac{2\thinspace\overline{AB}}{g}}\int_0^1f(\alpha,v)\thinspace dv,\qquad
+f(\alpha,v)=\frac{\alpha v}{\sqrt{\sin\alpha\thinspace\sin(\alpha v^2)\thinspace\sin\left(\gamma+\alpha(1-v^2)\right)}}.$$
+
+Per $0<v<1$ si ha
+
+$$\frac{\partial^2\ln f}{\partial\alpha^2}=-\frac1{\alpha^2}+\frac1{2\sin^2\alpha}+\frac{v^4}{2\sin^2(\alpha v^2)}+\frac{(1-v^2)^2}{2\sin^2\left(\gamma+\alpha(1-v^2)\right)}>0,$$
+
+perché $\sin z<z$ per $z>0$, quindi il secondo e il terzo termine superano ciascuno $1/(2\alpha^2)$. Dunque $f$ è strettamente log-convessa in $\alpha$ e, per la disuguaglianza di Hölder, lo è anche il suo integrale: $\ln t_a$ è strettamente convesso e ha al più un punto di minimo.
+
+Il minimo esiste e non sta agli estremi dell'intervallo. La derivata prima è
+
+$$\frac{\partial\ln f}{\partial\alpha}=\frac1\alpha-\frac{\cot\alpha}2-\frac{v^2\cot(\alpha v^2)}2-\frac{(1-v^2)\cot\left(\gamma+\alpha(1-v^2)\right)}2.$$
+
+In $\alpha=\pi/2$ si ha $\cot\alpha=0$, mentre $v^2\cot(\alpha v^2)$ e $(1-v^2)\cot\left(\gamma+\alpha(1-v^2)\right)$ sono entrambi minori di $1/\alpha$, perché $z\cot z<1$ per $0<z<\pi$ e la cotangente decresce. La derivata è quindi positiva: alla fine dell'intervallo $t_a$ cresce.
+
+Per $\alpha\to0^+$, se $\mu=0$ il tempo diverge. Se $\mu>0$, $t_a$ tende al tempo di discesa lungo il segmento AB e la derivata di $\ln t_a$ tende a $-1/(3\mu)$: all'inizio dell'intervallo il tempo diminuisce.
+
+Per la parabola l'unicità del minimo non è dimostrata.
+
 ## 7. Stato della questione
 
 Le condizioni di equivalenza definiscono esattamente una parabola e un arco inferiore di circonferenza per ogni coppia di estremi alla stessa quota, nelle famiglie descritte; la sezione 6 estende il risultato a estremi a quote diverse, non sulla stessa verticale. Il termine **coniche** nel titolo indica il quadro generale; i casi trattati in questa nota sono parabola e circonferenza, la cui eccentricità è fissata rispettivamente a $e=1$ ed $e=0$. Le parabole sono tutte simili tra loro, e così le circonferenze: nessuna delle due famiglie di coniche ha un parametro libero di forma. Gli archi con la lunghezza della brachistocrona sono simili fra loro, nella stessa famiglia, quando gli estremi sono alla stessa quota; a quote diverse la loro forma dipende da $\mu$. Per estendere il confronto a ellissi non circolari ($0<e<1$) o iperboli ($e>1$), occorrerebbe fissare anche l'eccentricità, o un'altra condizione equivalente che ne determini la forma.
@@ -303,7 +329,7 @@ python scripts/genera_grafici.py              # riscrive i grafici
 python -m unittest discover tests             # esegue i test
 ```
 
-La [pagina interattiva](docs/index.html), in inglese, permette di spostare A e B, anche a quote diverse, e ridisegna le tre curve di pari lunghezza con i relativi tempi di discesa; a richiesta mostra anche la parabola e l'arco di circonferenza di tempo minimo. Si apre nel browser direttamente dalla copia locale del progetto. Per quote diverse le curve di pari lunghezza sono quelle della sezione 6 e i valori sono calcolati numericamente; le curve di tempo minimo a quote diverse non sono trattate in questa nota.
+La [pagina interattiva](docs/index.html), in inglese, permette di spostare A e B, anche a quote diverse, e ridisegna le tre curve di pari lunghezza con i relativi tempi di discesa; a richiesta mostra anche la parabola e l'arco di circonferenza di tempo minimo. Si apre nel browser direttamente dalla copia locale del progetto. Per quote diverse le curve di pari lunghezza sono quelle della sezione 6 e i valori sono calcolati numericamente; per l'arco di tempo minimo si veda la sezione 6.6, mentre la parabola di tempo minimo a quote diverse non è trattata in questa nota.
 
 © 2026 Isidoro Ghezzi.
 

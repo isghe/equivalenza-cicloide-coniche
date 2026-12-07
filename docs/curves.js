@@ -184,7 +184,8 @@
     return parabola(run, drop, bisect(slope, 0, high));
   }
 
-  // Searched among the arcs up to a semicircle (alpha <= pi/2).
+  // Searched among the arcs up to a semicircle (alpha <= pi/2), where exactly one
+  // arc is the fastest: the logarithm of the time is strictly convex in alpha.
   function fastestCircle(run, drop) {
     return circle(run, drop, bisect((a) => circleTimeSlope(drop / run, a), 0, Math.PI / 2));
   }

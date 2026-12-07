@@ -35,6 +35,87 @@ def rapporto_con_la_corda(mu):
     return r.lunghezza_cicloide(mu) / math.hypot(1, mu)
 
 
+def densita(alfa, gamma, v):
+    """La funzione f della sezione 6.6."""
+    return alfa * v / math.sqrt(math.sin(alfa) * math.sin(alfa * v * v)
+                                * math.sin(gamma + alfa * (1 - v * v)))
+
+
+def tempo_arco(alfa, mu):
+    """Tempo sull'arco di semiangolo alfa, con distanza orizzontale 1 e dislivello mu."""
+    gamma = math.atan(mu)
+
+    def integrando(w):
+        # v = sin(w) toglie la singolarità all'arrivo quando gli estremi sono alla stessa
+        # quota; nei due estremi si valuta poco all'interno.
+        w = min(max(w, 1e-6), math.pi / 2 - 1e-6)
+        return densita(alfa, gamma, math.sin(w)) * math.cos(w)
+
+    corda = math.hypot(1, mu)
+    return math.sqrt(2 * corda / r.G) * r.simpson(integrando, 0, math.pi / 2)
+
+
+def derivata_logaritmo(alfa, mu, passo=1e-5):
+    return (math.log(tempo_arco(alfa + passo, mu))
+            - math.log(tempo_arco(alfa - passo, mu))) / (2 * passo)
+
+
+class ArcoDiTempoMinimo(unittest.TestCase):
+    def test_formula_del_tempo(self):
+        # Alla stessa quota coincide con la forma ellittica (distanza 1 invece di 2).
+        for alfa in (0.3, r.ALFA_MIN, math.pi / 2):
+            with self.subTest(alfa=alfa):
+                self.assertAlmostEqual(tempo_arco(alfa, 0), r.tempo_cerchio(alfa) / math.sqrt(2),
+                                       delta=1e-6)
+        # A quote diverse coincide con l'integrale ottenuto dalla sostituzione del pendolo.
+        for alfa, mu in ((0.4, 0.5), (1.2, 2.0), (0.9, 0.2)):
+            with self.subTest(alfa=alfa, mu=mu):
+                gamma = math.atan(mu)
+                raggio = math.hypot(1, mu) / (2 * math.sin(alfa))
+                m = math.sin((gamma + alfa) / 2)
+                fine = math.asin(math.sin((alfa - gamma) / 2) / m)
+                atteso = math.sqrt(raggio / r.G) * r.simpson(
+                    lambda p: 1 / math.sqrt(1 - (m * math.sin(p)) ** 2), -math.pi / 2, fine)
+                self.assertAlmostEqual(tempo_arco(alfa, mu), atteso, delta=1e-8)
+
+    def test_derivate_della_densita(self):
+        passo = 1e-4
+        for alfa, gamma, v in ((0.2, 0.0, 0.5), (1.0, 0.7, 0.1), (1.5, 1.4, 0.9), (0.6, 0.3, 0.99)):
+            with self.subTest(alfa=alfa, gamma=gamma, v=v):
+                valore = lambda a: math.log(densita(a, gamma, v))
+                resto = gamma + alfa * (1 - v * v)
+                prima = (1 / alfa - 0.5 / math.tan(alfa) - v * v / (2 * math.tan(alfa * v * v))
+                         - (1 - v * v) / (2 * math.tan(resto)))
+                seconda = (-1 / alfa ** 2 + 1 / (2 * math.sin(alfa) ** 2)
+                           + v ** 4 / (2 * math.sin(alfa * v * v) ** 2)
+                           + (1 - v * v) ** 2 / (2 * math.sin(resto) ** 2))
+                self.assertGreater(seconda, 0)
+                self.assertAlmostEqual(
+                    (valore(alfa + passo) - valore(alfa - passo)) / (2 * passo), prima, delta=1e-6)
+                self.assertAlmostEqual(
+                    (valore(alfa + passo) - 2 * valore(alfa) + valore(alfa - passo)) / passo ** 2,
+                    seconda, delta=1e-5)
+
+    def test_un_solo_minimo_interno(self):
+        for mu in (0, 0.01, 0.5, 1, 4, 30):
+            with self.subTest(mu=mu):
+                # Il logaritmo del tempo è convesso e cresce in pi/2.
+                griglia = [math.pi / 2 * i / 100 for i in range(1, 101)]
+                valori = [math.log(tempo_arco(a, mu)) for a in griglia]
+                for a, b, c in zip(valori, valori[1:], valori[2:]):
+                    self.assertGreater(a - 2 * b + c, 0)
+                self.assertGreater(derivata_logaritmo(math.pi / 2 - 2e-5, mu), 0)
+
+    def test_inizio_dell_intervallo(self):
+        for mu in (0.5, 1, 4):
+            with self.subTest(mu=mu):
+                self.assertAlmostEqual(derivata_logaritmo(1e-4, mu), -1 / (3 * mu), delta=1e-3)
+                corda = math.hypot(1, mu)
+                segmento = corda * math.sqrt(2 / (r.G * mu))
+                self.assertAlmostEqual(tempo_arco(1e-5, mu), segmento, delta=1e-4)
+        self.assertGreater(tempo_arco(1e-4, 0), 10)
+
+
 class QuoteDiverse(unittest.TestCase):
     def test_quota_uguale(self):
         self.assertAlmostEqual(r.angolo_finale(0), 2 * math.pi, delta=1e-12)
@@ -107,6 +188,15 @@ class QuoteDiverse(unittest.TestCase):
             r'\frac{L_c}{\overline{AB}}=1+\frac1{16\mu^2}+O(\mu^{-4})',
             r'=1+\frac1{2\mu^2}\left(\frac{\mathrm{artanh}\thinspace k}{k}-1\right)+O(\mu^{-4})',
             f'{2 * (1 - math.cos(critico)) / critico:.2f}',
+            r't_a(\alpha)=\sqrt{\frac{2\thinspace\overline{AB}}{g}}\int_0^1f(\alpha,v)\thinspace dv',
+            r'f(\alpha,v)=\frac{\alpha v}{\sqrt{\sin\alpha\thinspace\sin(\alpha v^2)\thinspace'
+            r'\sin\left(\gamma+\alpha(1-v^2)\right)}}',
+            r'\frac{\partial^2\ln f}{\partial\alpha^2}=-\frac1{\alpha^2}+\frac1{2\sin^2\alpha}'
+            r'+\frac{v^4}{2\sin^2(\alpha v^2)}'
+            r'+\frac{(1-v^2)^2}{2\sin^2\left(\gamma+\alpha(1-v^2)\right)}>0',
+            r'\frac{\partial\ln f}{\partial\alpha}=\frac1\alpha-\frac{\cot\alpha}2'
+            r'-\frac{v^2\cot(\alpha v^2)}2-\frac{(1-v^2)\cot\left(\gamma+\alpha(1-v^2)\right)}2',
+            r'$-1/(3\mu)$',
         ]
         # Cifre legate al valore a cui si riferiscono, con poche parole libere in mezzo.
         accoppiate = [
