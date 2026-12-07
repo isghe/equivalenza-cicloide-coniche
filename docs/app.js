@@ -2,10 +2,11 @@
 (function () {
   'use strict';
 
-  // Visible window and the region where A and B can be placed, in metres. The
-  // window leaves room for the curves, which sag below the lower point.
+  // Visible window and the region where A and B can be placed, in metres: the
+  // whole window, less a margin that keeps the points within reach. The curves
+  // sag below the lower point and may leave the window.
   const VIEW = { left: -2, right: 2, bottom: -2.4, top: 0.8 };
-  const LIMITS = { left: -1.8, right: 1.8, bottom: -1, top: 0.6 };
+  const LIMITS = { left: -1.8, right: 1.8, bottom: -2.2, top: 0.6 };
   const SCALE = 200; // drawing units per metre, the same on both axes
   const STEP = 0.01;
   const BIG_STEP = 0.1;
