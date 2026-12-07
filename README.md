@@ -295,7 +295,7 @@ Per la costante $\kappa$ non è stata individuata una forma esplicita mediante c
 
 ## Grafici, test e licenze
 
-I grafici sono generati da [scripts/genera_grafici.py](scripts/genera_grafici.py). Lo script e i test in `tests/` usano la sola libreria standard di Python (provati con Python 3.14 su Windows); il solo `tests/test_site.py` richiede anche Node.js (provato con la versione 24) e, se manca, viene saltato. Dalla radice del progetto:
+I grafici sono generati da [scripts/genera_grafici.py](scripts/genera_grafici.py). Lo script e i test in `tests/` usano la sola libreria standard di Python (provati con Python 3.14 su Windows); fanno eccezione `tests/test_site.py` e `tests/test_interface.py`, che richiedono anche Node.js (provati con la versione 24) e, se manca, vengono saltati. Dalla radice del progetto:
 
 ```sh
 python scripts/genera_grafici.py --verifica   # confronta i grafici senza scrivere
