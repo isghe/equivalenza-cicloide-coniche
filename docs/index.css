@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light dark;
+  --background: #ffffff;
+  --text: #1b1b1b;
+  --muted: #666666;
+  --line: #dddddd;
+  --brachistochrone: #1f77b4;
+  --parabola: #ff7f0e;
+  --circle: #2ca02c;
+}
+/* The drawing must not move while a point is being dragged. */
+html { scrollbar-gutter: stable; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #15171a;
+    --text: #e8e8e8;
+    --muted: #9a9a9a;
+    --line: #30343a;
+    --brachistochrone: #4ea3e0;
+    --parabola: #ff9a3c;
+    --circle: #4cc44c;
+  }
+}
+body {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 1rem;
+  background: var(--background);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+h1 { font-size: 1.5rem; line-height: 1.25; }
+a { color: var(--brachistochrone); }
+#plot {
+  display: block;
+  /* not taller than about 70% of the window */
+  width: min(100%, max(20rem, 88vh));
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  user-select: none;
+  /* Safari: no selection or menu when a point is held down */
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.grid line { stroke: var(--line); }
+.grid text { fill: var(--muted); font-size: calc(14px * var(--zoom, 1)); }
+.curve { fill: none; stroke-width: 3; }
+.curve.brachistochrone { stroke: var(--brachistochrone); }
+.curve.parabola { stroke: var(--parabola); }
+.curve.circle { stroke: var(--circle); }
+.curve.fastest { stroke-dasharray: 10 7; }
+.handle { cursor: grab; touch-action: none; outline: none; }
+.handle:active { cursor: grabbing; }
+.handle .hit { fill: transparent; }
+.handle .dot { fill: var(--text); stroke: var(--background); stroke-width: 2; }
+.handle text { fill: var(--text); font-size: 20px; font-weight: bold; }
+.handle:focus-visible .hit { stroke: var(--text); stroke-dasharray: 4 3; }
+.values { display: flex; flex-wrap: wrap; gap: 1rem 3rem; align-items: flex-start; }
+table { width: 19rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: bold; padding-bottom: .25rem; }
+th, td { text-align: left; padding: .2rem 1rem .2rem 0; border-bottom: 1px solid var(--line); }
+th { font-weight: normal; }
+.swatch { display: inline-block; width: 1.2rem; height: .25rem; margin-right: .5rem; vertical-align: middle; }
+.swatch.dashed { height: 0; width: 1.2rem; border-top: .2rem dashed; }
+.swatch.brachistochrone { color: var(--brachistochrone); }
+.swatch.parabola { color: var(--parabola); }
+.swatch.circle { color: var(--circle); }
+.swatch:not(.dashed) { background: currentColor; }
+.choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; margin: 0 0 .5rem; }
+#fastest-table th, #fastest-table td { padding-right: .5rem; }
+#fastest-table thead .swatch { width: .9rem; margin-right: .25rem; }
+#fastest-table thead th { white-space: nowrap; }
+#message { min-height: 1.5rem; margin: .25rem 0; font-weight: bold; text-align: center; }
+.drawing > button { display: block; margin: 0 auto 1rem; }
+/* Wide screens: the values sit beside the drawing, in sight while dragging. */
+@media (min-width: 62rem) {
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 2rem; align-items: start; }
+  .values { flex-direction: column; flex-wrap: nowrap; gap: .6rem; font-size: .9rem; line-height: 1.35; }
+}
+footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
