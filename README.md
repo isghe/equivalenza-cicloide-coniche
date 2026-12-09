@@ -214,6 +214,8 @@ Le leggi di spazio percorso, velocità, accelerazione e strappo per brachistocro
 
 Quelle della parabola e dell'arco di tempo minimo della sezione 4.4, nel tempo e nello spazio percorso, sono nel documento [Telemetria analitica delle curve di tempo minimo](telemetria-tempo-minimo.md).
 
+Le stesse grandezze in funzione della coordinata orizzontale $x$, per le curve di pari lunghezza (catenaria compresa) e per quelle di tempo minimo, sono nel documento [Telemetria analitica in funzione della coordinata orizzontale](telemetria-x.md).
+
 Lo spazio percorso $s$ è la lunghezza d'arco misurata da A.
 
 ## 6. Estremi a quote diverse
