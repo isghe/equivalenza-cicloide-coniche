@@ -2,7 +2,7 @@
 
 Uso, dalla radice del progetto (richiede soltanto la libreria standard):
 
-    python scripts/genera_grafici.py             riscrive i 18 SVG e stampa i valori
+    python scripts/genera_grafici.py             riscrive i 34 SVG e stampa i valori
     python scripts/genera_grafici.py --verifica  confronta senza scrivere nulla
 
 Le ultime cifre dipendono dalla libreria matematica della piattaforma.
@@ -33,55 +33,60 @@ ALPHA_MIN = 1.243324375156368
 NS = {'s': 'http://www.w3.org/2000/svg'}
 
 
-def arc_parabola(x):
-    return .5 * (x * math.sqrt(1 + K*K*x*x) + math.asinh(K*x)/K
-                 + math.sqrt(1+K*K) + math.asinh(K)/K)
+# Le leggi dipendono dai soli parametri della parabola (k) e dell'arco (alpha, con
+# raggio 1/sin(alpha)): le stesse formule valgono per le curve di pari lunghezza
+# (K, ALPHA) e per quelle di tempo minimo (K_MIN, ALPHA_MIN).
+def arc_parabola(x, k=K):
+    return .5 * (x * math.sqrt(1 + k*k*x*x) + math.asinh(k*x)/k
+                 + math.sqrt(1+k*k) + math.asinh(k)/k)
 
 
-def delta_circle(beta):
-    return max(0.0, 2 * math.sin((ALPHA+beta)/2) * math.sin((ALPHA-beta)/2))
+def delta_circle(beta, alpha=ALPHA):
+    return max(0.0, 2 * math.sin((alpha+beta)/2) * math.sin((alpha-beta)/2))
 
 
-def circle_values(beta):
-    delta = delta_circle(beta)
-    v = math.sqrt(2*G*R*delta)
-    return [R*(beta+ALPHA), v, -G*math.sin(beta), 2*G*delta,
-            -G*math.cos(beta)*v/R, -G*v/R*(3*math.cos(beta)-2*CA),
-            -3*G*math.sin(beta)*v/R, -2*G*math.sin(beta)*v/R]
+def circle_values(beta, alpha=ALPHA):
+    raggio = 1 / math.sin(alpha)
+    delta = delta_circle(beta, alpha)
+    v = math.sqrt(2*G*raggio*delta)
+    return [raggio*(beta+alpha), v, -G*math.sin(beta), 2*G*delta,
+            -G*math.cos(beta)*v/raggio, -G*v/raggio*(3*math.cos(beta)-2*math.cos(alpha)),
+            -3*G*math.sin(beta)*v/raggio, -2*G*math.sin(beta)*v/raggio]
 
 
-def values(curve, phi):
+def values(curve, phi, k=K, alpha=ALPHA):
     c, q = math.cos(phi), math.sin(phi)
     if curve == 0:
         return [4/math.pi*(1-c), 2*math.sqrt(G/math.pi)*q, G*c, G*q,
                 -G*math.sqrt(math.pi*G)/2*q, -G*math.sqrt(math.pi*G)*q,
                 G*math.sqrt(math.pi*G)*c, G*math.sqrt(math.pi*G)/2*c]
     if curve == 1:
-        d = 1+K*K*c*c
-        return [arc_parabola(-c), math.sqrt(G*K)*q, G*K*c/math.sqrt(d),
-                G*K*K*q*q/d**1.5, -(G*K)**1.5*q/d**2,
-                -(G*K)**1.5*(1+K*K)*q/d**3,
-                3*G*K*K*math.sqrt(G*K)*(1+K*K)*q*c/d**3,
-                G*K*K*math.sqrt(G*K)*q*c*(2+K*K*(3-c*c))/d**3]
-    return circle_values(-ALPHA*c)
+        d = 1+k*k*c*c
+        return [arc_parabola(-c, k), math.sqrt(G*k)*q, G*k*c/math.sqrt(d),
+                G*k*k*q*q/d**1.5, -(G*k)**1.5*q/d**2,
+                -(G*k)**1.5*(1+k*k)*q/d**3,
+                3*G*k*k*math.sqrt(G*k)*(1+k*k)*q*c/d**3,
+                G*k*k*math.sqrt(G*k)*q*c*(2+k*k*(3-c*c))/d**3]
+    return circle_values(-alpha*c, alpha)
 
 
-def dt_dphi(curve, phi):
+def dt_dphi(curve, phi, k=K, alpha=ALPHA):
     if curve == 0:
         return 2/math.sqrt(math.pi*G)
     if curve == 1:
-        return math.sqrt(1+K*K*math.cos(phi)**2)/math.sqrt(G*K)
+        return math.sqrt(1+k*k*math.cos(phi)**2)/math.sqrt(G*k)
+    raggio = 1 / math.sin(alpha)
     if phi == 0 or phi == math.pi:
-        return R*math.sqrt(ALPHA/G)
+        return raggio*math.sqrt(alpha/G)
     # La fattorizzazione evita la cancellazione in cos(beta)-cos(alpha).
-    delta = 2 * math.sin(ALPHA*math.sin(phi/2)**2) * math.sin(ALPHA*math.cos(phi/2)**2)
-    return R*ALPHA*math.sin(phi)/math.sqrt(2*G*R*delta)
+    delta = 2 * math.sin(alpha*math.sin(phi/2)**2) * math.sin(alpha*math.cos(phi/2)**2)
+    return raggio*alpha*math.sin(phi)/math.sqrt(2*G*raggio*delta)
 
 
-def simpson_time(curve, n):
+def simpson_time(curve, n, k=K, alpha=ALPHA):
     h = math.pi/n
-    return h/3*(dt_dphi(curve, 0)+dt_dphi(curve, math.pi)
-                + sum((4 if i % 2 else 2)*dt_dphi(curve, i*h) for i in range(1, n)))
+    return h/3*(dt_dphi(curve, 0, k, alpha)+dt_dphi(curve, math.pi, k, alpha)
+                + sum((4 if i % 2 else 2)*dt_dphi(curve, i*h, k, alpha) for i in range(1, n)))
 
 
 def tempo_minimo_parabola(k, n=2000):
@@ -111,45 +116,57 @@ def validate_math():
         assert tempo(centro) < tempo(centro-1e-3) and tempo(centro) < tempo(centro+1e-3)
         assert abs((tempo(centro+1e-4)-tempo(centro-1e-4))/2e-4) < 1e-7
     assert math.isclose(2*R*ALPHA, L, rel_tol=1e-14)
+    verifica_leggi(K, ALPHA, (L, L, L))
+    # Curve di tempo minimo: la brachistocrona ha ancora la lunghezza L; parabola e arco,
+    # più lunghe, hanno le lunghezze che seguono dai loro parametri.
+    lunghezza_parabola = math.sqrt(1+K_MIN**2) + math.asinh(K_MIN)/K_MIN
+    verifica_leggi(K_MIN, ALPHA_MIN, (L, lunghezza_parabola, 2*ALPHA_MIN/math.sin(ALPHA_MIN)))
+
+
+def verifica_leggi(k, alpha, lunghezze):
+    """Coerenza delle leggi della brachistocrona, di una parabola (k) e di un arco (alpha)."""
+    raggio = 1 / math.sin(alpha)
     for curve in range(3):
-        first, last = values(curve, 0), values(curve, math.pi)
-        assert abs(first[0]) < 1e-13 and abs(last[0]-L) < 1e-13
+        lunghezza = lunghezze[curve]
+        first, last = values(curve, 0, k, alpha), values(curve, math.pi, k, alpha)
+        assert abs(first[0]) < 1e-13 and abs(last[0]-lunghezza) < 1e-13
         assert abs(first[1]) < 1e-13 and abs(last[1]) < 1e-13
         for phi in [.2, .6, 1.3, 1.8, 2.4, 2.9]:
-            current = values(curve, phi)
+            current = values(curve, phi, k, alpha)
             h = 1e-6
-            plus, minus = values(curve, phi+h), values(curve, phi-h)
-            time_rate = dt_dphi(curve, phi)
+            plus, minus = values(curve, phi+h, k, alpha), values(curve, phi-h, k, alpha)
+            time_rate = dt_dphi(curve, phi, k, alpha)
             for index, expected in [(0, current[1]), (1, current[2]), (2, current[4]), (3, current[7])]:
                 derivative = (plus[index]-minus[index])/(2*h*time_rate)
                 assert math.isclose(derivative, expected, rel_tol=2e-8, abs_tol=2e-8), (curve, index, phi)
             v, at = current[1:3]
-            rho = [4/math.pi*math.sin(phi), (1+K*K*math.cos(phi)**2)**1.5/K, R][curve]
+            rho = [4/math.pi*math.sin(phi), (1+k*k*math.cos(phi)**2)**1.5/k, raggio][curve]
             assert math.isclose(current[5], current[4]-v**3/rho**2, rel_tol=1e-12)
             assert math.isclose(current[6], current[7]+v*at/rho, rel_tol=1e-12, abs_tol=1e-10)
-            reflected = values(curve, math.pi-phi)
-            assert math.isclose(reflected[0], L-current[0], abs_tol=1e-13)
+            reflected = values(curve, math.pi-phi, k, alpha)
+            assert math.isclose(reflected[0], lunghezza-current[0], abs_tol=1e-13)
             for index in range(1, 8):
                 sign = -1 if index in [2, 6, 7] else 1
                 assert math.isclose(reflected[index], sign*current[index], abs_tol=1e-10)
-        assert math.isclose(simpson_time(curve, 4000), simpson_time(curve, 8000), abs_tol=2e-12)
+        assert math.isclose(simpson_time(curve, 4000, k, alpha), simpson_time(curve, 8000, k, alpha),
+                            abs_tol=2e-12)
     # Controllo dello strappo circolare tramite derivate cartesiane.
     for beta in [-.9, -.4, .3, .8]:
         def acceleration(b):
-            row = circle_values(b)
+            row = circle_values(b, alpha)
             at, an = row[2:4]
             return (at*math.cos(b)-an*math.sin(b), at*math.sin(b)+an*math.cos(b))
         h = 1e-6
         plus, minus = acceleration(beta+h), acceleration(beta-h)
-        row = circle_values(beta)
-        jerk = [(plus[i]-minus[i])/(2*h)*row[1]/R for i in range(2)]
+        row = circle_values(beta, alpha)
+        jerk = [(plus[i]-minus[i])/(2*h)*row[1]/raggio for i in range(2)]
         tangent = jerk[0]*math.cos(beta)+jerk[1]*math.sin(beta)
         normal = -jerk[0]*math.sin(beta)+jerk[1]*math.cos(beta)
         assert math.isclose(tangent, row[5], rel_tol=1e-8)
         assert math.isclose(normal, row[6], rel_tol=1e-8)
 
 
-def data_series():
+def data_series(k=K, alpha=ALPHA):
     n = 12000
     h = math.pi/n
     series = []
@@ -159,10 +176,11 @@ def data_series():
         for i in range(n+1):
             phi = i*h
             if i:
-                elapsed += h/6*(dt_dphi(curve, phi-h)+4*dt_dphi(curve, phi-h/2)+dt_dphi(curve, phi))
+                elapsed += h/6*(dt_dphi(curve, phi-h, k, alpha) + 4*dt_dphi(curve, phi-h/2, k, alpha)
+                                + dt_dphi(curve, phi, k, alpha))
             if i % 15 == 0:
-                rows.append((elapsed, values(curve, phi)))
-        assert math.isclose(elapsed, simpson_time(curve, 8000), abs_tol=3e-12)
+                rows.append((elapsed, values(curve, phi, k, alpha)))
+        assert math.isclose(elapsed, simpson_time(curve, 8000, k, alpha), abs_tol=3e-12)
         series.append(rows)
     return series
 
@@ -175,7 +193,8 @@ def xml_line(x1, y1, x2, y2, color='#b0b0b0', width=.8, extra=''):
     return f'<line x1="{x1:.4f}" y1="{y1:.4f}" x2="{x2:.4f}" y2="{y2:.4f}" stroke="{color}" stroke-width="{width}" {extra}/>'
 
 
-def make_svg(name, title, mode, index, series):
+def make_svg(name, title, mode, index, series, minimo=False):
+    """Un grafico di telemetria; con minimo=True le curve sono quelle di tempo minimo."""
     points = []
     for rows in series:
         if mode == 'time':
@@ -184,7 +203,9 @@ def make_svg(name, title, mode, index, series):
             points.append([(row[0], t) for t, row in rows])
         else:
             points.append([(row[0], row[index]) for t, row in rows])
-    xmax = 1.22 if mode == 'time' else 1.05*L
+    # Le curve di tempo minimo sono più lunghe della brachistocrona: l'asse dello spazio si adatta.
+    lunghezza = max(rows[-1][1][0] for rows in series) if minimo else L
+    xmax = 1.22 if mode == 'time' else 1.05*lunghezza
     xticks = [i*.2 for i in range(7)] if mode == 'time' else [0, .5, 1, 1.5, 2, 2.5]
     if index == 0:
         ylabel = 'Spazio percorso (m)' if mode == 'time' else 'Tempo (s)'
@@ -194,11 +215,14 @@ def make_svg(name, title, mode, index, series):
     elif index == 2:
         ylabel, ymin, ymax, yticks = 'Accelerazione tangenziale (m/s²)', -10.5, 10.5, [-10, -5, 0, 5, 10]
     elif index == 3:
-        ylabel, ymin, ymax, yticks = 'Accelerazione normale (m/s²)', -.5, 20.5, [0, 5, 10, 15, 20]
+        ylabel = 'Accelerazione normale (m/s²)'
+        ymin, ymax, yticks = (-.5, 25.5, [0, 5, 10, 15, 20, 25]) if minimo else (-.5, 20.5, [0, 5, 10, 15, 20])
     elif index == 4:
         ylabel, ymin, ymax, yticks = 'Strappo scalare (m/s³)', -61.5, 1.5, [-60, -45, -30, -15, 0]
     elif index == 5:
-        ylabel, ymin, ymax, yticks = 'Strappo tangenziale (m/s³)', -184.5, 4.5, [-180, -135, -90, -45, 0]
+        ylabel = 'Strappo tangenziale (m/s³)'
+        ymin, ymax, yticks = ((-205, 5, [-200, -150, -100, -50, 0]) if minimo
+                              else (-184.5, 4.5, [-180, -135, -90, -45, 0]))
     else:
         ylabel = 'Strappo normale (m/s³)' if index == 6 else "Derivata accelerazione normale (m/s³)"
         bound = 20*math.ceil(max(abs(y) for rows in points for x, y in rows)/20)
@@ -207,9 +231,16 @@ def make_svg(name, title, mode, index, series):
     X = lambda x: 92.16+426.24*x/xmax
     Y = lambda y: 270-226.8*(y-ymin)/(ymax-ymin)
     nota = '' if mode == 'time' and index else " Lo spazio è la lunghezza d'arco percorsa, non la coordinata orizzontale."
+    if minimo:
+        confronto = ("Confronto tra la brachistocrona (lunghezza 8/pi m) e la parabola e l'arco inferiore "
+                     'di circonferenza di tempo di discesa minimo, ciascuno con la propria lunghezza, '
+                     'da A=(-1,0) m a B=(1,0) m; g=9.81 m/s^2')
+    else:
+        confronto = ('Confronto tra brachistocrona, parabola e arco inferiore di circonferenza '
+                     'da A=(-1,0) m a B=(1,0) m; lunghezza comune 8/pi m, g=9.81 m/s^2')
     parts = ['<?xml version="1.0" encoding="utf-8"?>', '<svg xmlns="http://www.w3.org/2000/svg" width="576pt" height="360pt" viewBox="0 0 576 360">',
              f'<title>{title}</title>',
-             f'<desc>{title}. Confronto tra brachistocrona, parabola e arco inferiore di circonferenza da A=(-1,0) m a B=(1,0) m; lunghezza comune 8/pi m, g=9.81 m/s^2; partenza da fermo, senza attrito. Ogni curva termina al primo arrivo in B.{nota}</desc>',
+             f'<desc>{title}. {confronto}; partenza da fermo, senza attrito. Ogni curva termina al primo arrivo in B.{nota}</desc>',
              '<rect width="576" height="360" fill="white"/>', '<g font-family="DejaVu Sans, Arial, sans-serif" fill="black">', xml_text(305.28, 25.2, title, size=13.2)]
     for x in xticks:
         label = f'{x:.1f}' if mode == 'time' else f'{x:g}'
@@ -225,7 +256,8 @@ def make_svg(name, title, mode, index, series):
     parts += [xml_text(305.28, 300, xlabel), xml_text(33, 156.6, ylabel, extra='transform="rotate(-90 33 156.6)"')]
     for x, label, color in [(94, 'Brachistocrona', '#1f77b4'), (247, 'Parabola', '#ff7f0e'), (361, 'Circonferenza', '#2ca02c')]:
         parts += [xml_line(x, 323, x+25, 323, color=color, width=2), xml_text(x+33, 327, label, anchor='start')]
-    parts += [xml_text(288, 351, 'Lunghezza comune: 8/π m', size=10), '</g></svg>']
+    piede = 'Parabola e circonferenza di tempo minimo' if minimo else 'Lunghezza comune: 8/π m'
+    parts += [xml_text(288, 351, piede, size=10), '</g></svg>']
     svg = '\n'.join(parts)+'\n'
     root = ET.fromstring(svg)
     assert len(root.findall('.//s:path', NS)) == 3
@@ -245,15 +277,19 @@ COMUNI = ['Strappo vettoriale: componente tangenziale', 'Strappo vettoriale: com
           "Derivata dell'accelerazione normale"]
 
 
-def grafici_telemetria(series):
+# Prefisso dei file di telemetria delle curve di tempo minimo.
+PREFISSO_MINIMO = 'tempo-minimo-'
+
+
+def grafici_telemetria(series, minimo=False):
     for mode, suffisso, contesto in [('time', 'tempo', 'nel tempo'),
                                      ('space', 'spazio', 'nello spazio percorso')]:
         titoli = TITOLI[mode] + [titolo + ' ' + contesto for titolo in COMUNI]
         for index, (nome, titolo) in enumerate(zip(NOMI, titoli)):
             if mode == 'space' and index == 0:
                 nome = 'tempo'
-            file = f'{nome}-{suffisso}.svg'
-            yield file, make_svg(file, titolo, mode, index, series)
+            file = f'{PREFISSO_MINIMO if minimo else ""}{nome}-{suffisso}.svg'
+            yield file, make_svg(file, titolo, mode, index, series, minimo)
 
 
 def geometria():
@@ -345,10 +381,11 @@ def disegna_geometria(titolo, descrizione, k, alfa, piede):
     return chr(10).join(parti)
 
 
-def grafici(series):
+def grafici(series, series_minimo):
     yield 'geometria.svg', geometria()
     yield 'geometria-tempo-minimo.svg', geometria_tempo_minimo()
     yield from grafici_telemetria(series)
+    yield from grafici_telemetria(series_minimo, minimo=True)
 
 
 def kappa_decimale(cifre=60):
@@ -380,13 +417,15 @@ def _radice_kappa(cifre):
     return str(basso)[:cifre + 1]
 
 
-def stampa_valori(series, kappa):
+def stampa_valori(series, series_minimo, kappa):
     print('kappa  =', kappa)
     print(f'alpha  = {ALPHA:.15f} rad')
     print(f'R      = {R:.15f}')
     print(f'L      = {L:.15f}')
     for nome, rows in zip(['cicloide', 'parabola', 'circonferenza'], series):
         print(f't {nome:<13} = {rows[-1][0]:.9f} s')
+    for nome, rows in zip(['parabola', 'circonferenza'], series_minimo[1:]):
+        print(f't {nome} di tempo minimo = {rows[-1][0]:.9f} s, lunghezza {rows[-1][1][0]:.9f} m')
 
 
 def main(argomenti):
@@ -396,9 +435,10 @@ def main(argomenti):
     assert float(kappa) == K
     validate_math()
     series = data_series()
+    series_minimo = data_series(K_MIN, ALPHA_MIN)
     diversi = 0
     totale = 0
-    for file, testo in grafici(series):
+    for file, testo in grafici(series, series_minimo):
         totale += 1
         percorso = CARTELLA / file
         dati = testo.encode('utf-8')
@@ -407,7 +447,7 @@ def main(argomenti):
         elif not percorso.is_file() or percorso.read_bytes().replace(bytes([13, 10]), bytes([10])) != dati:
             print('diverso:', file)
             diversi += 1
-    stampa_valori(series, kappa)
+    stampa_valori(series, series_minimo, kappa)
     print(f'grafici: {totale}, diversi: {diversi}' if argomenti else f'grafici scritti: {totale}')
     return 1 if diversi else 0
 

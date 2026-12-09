@@ -13,7 +13,7 @@ import riferimento
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'docs' / 'curves.js'
 NODE = shutil.which('node')
-NAMES = ('brachistochrone', 'parabola', 'circle')
+NAMES = ('brachistochrone', 'parabola', 'circle', 'catenary')
 SAMPLES = 4000
 
 RUNNER = """
@@ -125,7 +125,7 @@ class Site(unittest.TestCase):
                 self.assertAlmostEqual(result['length'], 4 * d / math.pi, delta=1e-12 * d)
                 self.assertAlmostEqual(result['kappa'], riferimento.KAPPA, delta=1e-9)
                 self.assertAlmostEqual(result['alpha'], riferimento.ALFA, delta=1e-9)
-                for name in NAMES:
+                for name in keys:
                     self.assertAlmostEqual(result['curves'][name]['time'],
                                            expected[keys[name]] * math.sqrt(d / 2), delta=1e-9)
 

@@ -12,7 +12,7 @@
   const BIG_STEP = 0.1;
   const LEVEL_SNAP = 0.025; // dragging this close to level makes A and B level
   const SAMPLES = 240;
-  const NAMES = ['brachistochrone', 'parabola', 'circle'];
+  const NAMES = ['brachistochrone', 'parabola', 'circle', 'catenary'];
   const FAMILIES = ['parabola', 'circle'];
   const DEFAULTS = { A: { x: -1, y: 0 }, B: { x: 1, y: 0 } };
 
@@ -186,6 +186,7 @@
     show('kappa', full ? number(result.kappa, 6) : '–');
     show('alpha', full ? `${number(result.alpha, 6)} rad` : '–');
     show('radius', full ? `${number(result.radius, 4)} m` : '–');
+    show('scale', full ? `${number(result.catenaryScale, 4)} m` : '–');
     show('message', {
       point: 'A and B coincide: there is nothing to draw.',
       vertical: 'A and B are (almost) on the same vertical line: all the curves reduce to a segment.',

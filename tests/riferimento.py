@@ -35,15 +35,25 @@ def cicloide(p):
             (c / math.pi, s / math.pi))
 
 
-def parabola(x):
-    return ((x, KAPPA * (x * x - 1) / 2), (1.0, KAPPA * x), (0.0, KAPPA), (0.0, 0.0))
+def parabola_di(k):
+    """Parabola con coefficiente k: punto e prime tre derivate rispetto a x."""
+    return lambda x: ((x, k * (x * x - 1) / 2), (1.0, k * x), (0.0, k), (0.0, 0.0))
 
 
-def cerchio(b):
-    s, c = math.sin(b), math.cos(b)
-    quota = -2 * RAGGIO * math.sin((ALFA + b) / 2) * math.sin((ALFA - b) / 2)
-    return ((RAGGIO * s, quota), (RAGGIO * c, RAGGIO * s),
-            (-RAGGIO * s, RAGGIO * c), (-RAGGIO * c, -RAGGIO * s))
+def cerchio_di(alfa):
+    """Arco di semiangolo alfa e raggio 1 / sin(alfa): punto e derivate rispetto all'angolo."""
+    raggio = 1 / math.sin(alfa)
+
+    def cerchio(b):
+        s, c = math.sin(b), math.cos(b)
+        quota = -2 * raggio * math.sin((alfa + b) / 2) * math.sin((alfa - b) / 2)
+        return ((raggio * s, quota), (raggio * c, raggio * s),
+                (-raggio * s, raggio * c), (-raggio * c, -raggio * s))
+    return cerchio
+
+
+parabola = parabola_di(KAPPA)
+cerchio = cerchio_di(ALFA)
 
 
 # Per ogni curva: punto e prime tre derivate rispetto al parametro, e dominio.
@@ -204,16 +214,24 @@ COEFFICIENTE_QUOTE = KAPPA / (math.sqrt(1 + KAPPA ** 2) - 4 / math.pi)
 LIMITE_VERTICALE = bisezione(lambda q: math.atanh(q) / q - 9 / 8, 0.1, 0.9)
 
 
+# Le due curve di tempo minimo, con gli stessi estremi: stesso schema di CURVE.
+CURVE['parabola-minima'] = (parabola_di(KAPPA_MIN), -1.0, 1.0)
+CURVE['cerchio-minimo'] = (cerchio_di(ALFA_MIN), -ALFA_MIN, ALFA_MIN)
+
+
 def campioni(curva, n=800):
     """Tempo, lunghezza percorsa e parametro geometrico in n+1 istanti.
 
     I punti sono equispaziati in phi: theta = 2 phi sulla cicloide,
-    x = -cos(phi) sulla parabola, beta = -alfa cos(phi) sulla circonferenza.
+    x = -cos(phi) sulla parabola, beta = -alfa cos(phi) sulla circonferenza
+    (anche per le curve di tempo minimo, con i loro parametri).
     """
     parametro, velocita_parametro = {
         'cicloide': (lambda f: 2 * f, lambda f: 2.0),
         'parabola': (lambda f: -math.cos(f), math.sin),
         'cerchio': (lambda f: -ALFA * math.cos(f), lambda f: ALFA * math.sin(f)),
+        'parabola-minima': (lambda f: -math.cos(f), math.sin),
+        'cerchio-minimo': (lambda f: -ALFA_MIN * math.cos(f), lambda f: ALFA_MIN * math.sin(f)),
     }[curva]
 
     def ds(f):

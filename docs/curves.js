@@ -1,6 +1,7 @@
-/* Brachistochrone, parabola and lower circular arc between two points: the
- * parabola and the arc with the length of the brachistochrone and, on request,
- * those with the shortest descent time in their own family.
+/* Brachistochrone, parabola, lower circular arc and catenary between two points:
+ * the parabola, the arc and the catenary with the length of the brachistochrone
+ * and, on request, the parabola and the arc with the shortest descent time in
+ * their own family.
  *
  * Coordinates are in metres, y pointing up. The bead starts at rest from the
  * higher point and slides without friction.
@@ -13,7 +14,7 @@
   'use strict';
 
   const G = 9.81;
-  // Below this horizontal/drop ratio the three curves cannot be told apart from
+  // Below this horizontal/drop ratio the curves cannot be told apart from
   // the vertical segment, and solving for them loses precision.
   const VERTICAL_RATIO = 1e-3;
   const MIN_CHORD = 1e-9;
@@ -122,6 +123,44 @@
     };
   }
 
+  // sinh(z) / z for z >= 0.
+  function sinhc(z) {
+    return z < 1e-4 ? 1 + (z * z) / 6 : Math.sinh(z) / z;
+  }
+
+  // Catenary through the origin and (run, -drop), with scale a (the radius of
+  // curvature at its lowest point):
+  // y = -2a sinh(x / 2a) sinh((2 x0 - x) / 2a),
+  // where x0 > 0 is the abscissa of the lowest point. It lies under the chord.
+  function catenary(run, drop, a) {
+    const half = run / (2 * a);
+    const x0 = run / 2 + a * Math.asinh(drop / (2 * a * Math.sinh(half)));
+    const psiEnd = 2 * Math.asin(Math.min(1, Math.sqrt(run / (2 * x0))));
+    const q = x0 / a;
+
+    // x = 2 x0 sin^2(psi / 2) removes the singularities of the time integral, at
+    // the start and, for level endpoints, at the arrival.
+    const integrand = (psi) => {
+      const lower = q * Math.sin(psi / 2) ** 2;
+      const upper = q * Math.cos(psi / 2) ** 2;
+      return Math.cosh(q * Math.cos(psi)) / Math.sqrt(sinhc(lower) * sinhc(upper));
+    };
+    return {
+      scale: a,
+      length: () => Math.hypot(drop, 2 * a * Math.sinh(half)),
+      time: () => Math.sqrt(a / G) * simpson(integrand, 0, psiEnd),
+      point: (w) => {
+        const psi = w * psiEnd;
+        const lower = q * Math.sin(psi / 2) ** 2;
+        const upper = q * Math.cos(psi / 2) ** 2;
+        return {
+          x: 2 * x0 * Math.sin(psi / 2) ** 2,
+          y: -2 * a * Math.sinh(lower) * Math.sinh(upper),
+        };
+      },
+    };
+  }
+
   function parabolaOfLength(run, drop, length) {
     const excess = (k) => parabola(run, drop, k).length() - length;
     let high = 1;
@@ -132,6 +171,19 @@
   function circleOfLength(run, drop, length) {
     const ratio = length / Math.hypot(run, drop);
     return circle(run, drop, bisect((a) => a / Math.sin(a) - ratio, 0, Math.PI / 2));
+  }
+
+  // Length of the catenary: sqrt(drop^2 + (2a sinh(run / 2a))^2). With
+  // s = run / 2a, sinh(s) / s grows strictly from 1 to infinity, so for any length
+  // above the chord there is exactly one s. The excess over the chord is
+  // computed as a product, to keep its digits when the chord is nearly vertical.
+  function catenaryOfLength(run, drop, length) {
+    const chord = Math.hypot(run, drop);
+    const ratio = Math.sqrt(1 + ((length - chord) * (length + chord)) / (run * run));
+    let high = 1;
+    while (sinhc(high) < ratio) high *= 2;
+    const half = bisect((s) => sinhc(s) - ratio, 0, high);
+    return catenary(run, drop, run / (2 * half));
   }
 
   // The fastest curve of each family is found as a zero of the derivative of the
@@ -229,7 +281,7 @@
         ...base,
         kind: 'vertical',
         length: chord,
-        curves: { brachistochrone: segment, parabola: segment, circle: segment },
+        curves: { brachistochrone: segment, parabola: segment, circle: segment, catenary: segment },
         ...(options.fastest && { fastest: { parabola: segment, circle: segment } }),
       };
     }
@@ -237,6 +289,7 @@
     const cycloid = brachistochrone(run, drop);
     const par = parabolaOfLength(run, drop, cycloid.length);
     const arc = circleOfLength(run, drop, cycloid.length);
+    const chain = catenaryOfLength(run, drop, cycloid.length);
     const result = {
       ...base,
       kind: 'curves',
@@ -244,10 +297,12 @@
       kappa: par.kappa,
       alpha: arc.alpha,
       radius: arc.radius,
+      catenaryScale: chain.scale,
       curves: {
         brachistochrone: toWorld(cycloid, cycloid.time, cycloid.length),
         parabola: measured(par),
         circle: measured(arc),
+        catenary: measured(chain),
       },
     };
     if (options.fastest) {
@@ -261,7 +316,7 @@
     return result;
   }
 
-  const api = { G, solve, parabola, circle };
+  const api = { G, solve, parabola, circle, catenary };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Curves = api;
 })(this);

@@ -9,6 +9,9 @@ import riferimento as r
 
 CARTELLA = Path(__file__).resolve().parents[1] / 'grafici-coerenti'
 CURVE = ('cicloide', 'parabola', 'cerchio')
+CURVE_MINIMO = ('cicloide', 'parabola-minima', 'cerchio-minimo')
+# Prefisso dei file di telemetria delle curve di tempo minimo.
+MINIMO = 'tempo-minimo-'
 NOMI = {'velocita': 'v', 'accelerazione': 'at', 'accelerazione-normale': 'an',
         'strappo-tangenziale': 'js', 'strappo-vettoriale-tangenziale': 'jt',
         'strappo-normale': 'jn', 'derivata-accelerazione-normale': 'qn'}
@@ -122,17 +125,33 @@ class Geometria(unittest.TestCase):
 
 class Telemetria(unittest.TestCase):
     def test_punti_dei_grafici(self):
-        campioni = {c: r.campioni(c) for c in CURVE}
-        file = sorted(p.name for p in CARTELLA.glob('*.svg') if p.name not in GEOMETRIE)
+        file = sorted(p.name for p in CARTELLA.glob('*.svg')
+                      if p.name not in GEOMETRIE and not p.name.startswith(MINIMO))
+        self.verifica(file, CURVE, '')
+
+    def test_punti_dei_grafici_di_tempo_minimo(self):
+        file = sorted(p.name for p in CARTELLA.glob(MINIMO + '*.svg'))
+        self.verifica(file, CURVE_MINIMO, MINIMO)
+        # Stessi colori e stessa legenda dei grafici a pari lunghezza, con il piede che dice di che curve si tratta.
+        for nome in file:
+            svg = leggi(nome)
+            with self.subTest(grafico=nome):
+                self.assertEqual(colori_dei_tracciati(svg), [COLORI[c] for c in CURVE])
+                self.assertEqual(voci_di_legenda(svg), [(COLORI[c], LEGENDA[c]) for c in CURVE])
+                self.assertIn('>Parabola e circonferenza di tempo minimo<', svg)
+                self.assertNotIn('Lunghezza comune', svg)
+
+    def verifica(self, file, curve_attese, prefisso):
+        campioni = {c: r.campioni(c) for c in curve_attese}
         self.assertEqual(len(file), 16)
         for nome in file:
             svg = leggi(nome)
-            grandezza, variabile = nome[:-4].rsplit('-', 1)
+            grandezza, variabile = nome[len(prefisso):-4].rsplit('-', 1)
             asse_x = asse([(x, v) for x, y, v in etichette(svg, 'middle') if y > 270])
             asse_y = asse([(y - 4.18, v) for _, y, v in etichette(svg, 'end')])
             curve = tracciati(svg)
             self.assertEqual(len(curve), 3)
-            for curva, pixel in zip(CURVE, curve):
+            for curva, pixel in zip(curve_attese, curve):
                 righe = campioni[curva]
                 self.assertEqual(len(pixel), len(righe))
                 for passo, ((px, py), (tempo, percorso, p)) in enumerate(zip(pixel, righe)):

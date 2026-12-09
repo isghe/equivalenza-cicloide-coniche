@@ -8,7 +8,7 @@ Siano $A=(x_0,h)$ e $B=(x_0+d,h)$, con $d>0$. Cerchiamo archi di coniche con gli
 
 I casi sviluppati sono la **parabola ad asse verticale, concava verso l'alto**, e l'**arco inferiore di circonferenza**. Entrambi sono simmetrici rispetto alla retta $x=x_0+d/2$ e giacciono sotto la quota degli estremi.
 
-La sezione 6 considera anche estremi a quote diverse.
+La sezione 6 considera anche estremi a quote diverse. La sezione 7 aggiunge, come confronto fuori dalle coniche, la catenaria.
 
 L'equivalenza riguarda la lunghezza geometrica. Il confronto dinamico considera la discesa in un campo gravitazionale uniforme, senza attrito e con partenza da fermo: a parità di lunghezza, le traiettorie possono avere tempi, velocità e accelerazioni diversi.
 
@@ -39,7 +39,11 @@ Per tutti i valori numerici e i grafici si adotta $g=9.81\thinspace\mathrm{m/s^2
   - [6.4. Vicino alla quota uguale](#64-vicino-alla-quota-uguale)
   - [6.5. Estremi quasi sulla stessa verticale](#65-estremi-quasi-sulla-stessa-verticale)
   - [6.6. Arco di tempo minimo](#66-arco-di-tempo-minimo)
-- [7. Stato della questione](#7-stato-della-questione)
+- [7. Catenaria](#7-catenaria)
+  - [7.1. Estremi alla stessa quota](#71-estremi-alla-stessa-quota)
+  - [7.2. Estremi a quote diverse](#72-estremi-a-quote-diverse)
+  - [7.3. Tempo di discesa](#73-tempo-di-discesa)
+- [8. Stato della questione](#8-stato-della-questione)
 - [Grafici, test e licenze](#grafici-test-e-licenze)
 
 ## 2. Brachistocrona
@@ -199,14 +203,16 @@ Le due curve appartengono alle famiglie della sezione 3.3, con i rapporti $\lamb
 
 La brachistocrona resta la più veloce fra tutte le curve con gli stessi estremi, in gravità uniforme, con partenza da fermo e senza attrito. L'ordine di arrivo non cambia: $t_c<t_{a,\min}<t_{p,\min}$.
 
-Le telemetrie e gli altri grafici restano riferiti al confronto a pari lunghezza: la geometria sopra è l'unica figura di questa nota che descrive queste due curve.
+La telemetria di queste due curve, con i relativi grafici, è sviluppata in [Telemetria analitica delle curve di tempo minimo](telemetria-tempo-minimo.md); le altre telemetrie e gli altri grafici restano riferiti al confronto a pari lunghezza.
 
 ## 5. Telemetria analitica
 
-Le leggi di spazio percorso, velocità, accelerazione e strappo per brachistocrona, parabola e arco di circonferenza sono sviluppate nei documenti:
+Le leggi di spazio percorso, velocità, accelerazione e strappo per brachistocrona, parabola e arco di circonferenza di pari lunghezza sono sviluppate nei documenti:
 
 - [Telemetria analitica nel tempo](telemetria-tempo.md).
 - [Telemetria analitica nello spazio percorso](telemetria-spazio.md).
+
+Quelle della parabola e dell'arco di tempo minimo della sezione 4.4, nel tempo e nello spazio percorso, sono nel documento [Telemetria analitica delle curve di tempo minimo](telemetria-tempo-minimo.md).
 
 Lo spazio percorso $s$ è la lunghezza d'arco misurata da A.
 
@@ -317,9 +323,77 @@ Per $\alpha\to0^+$, se $\mu=0$ il tempo diverge. Se $\mu>0$, $t_a$ tende al temp
 
 Per la parabola l'unicità del minimo non è dimostrata.
 
-## 7. Stato della questione
+## 7. Catenaria
 
-Le condizioni di equivalenza definiscono esattamente una parabola e un arco inferiore di circonferenza per ogni coppia di estremi alla stessa quota, nelle famiglie descritte; la sezione 6 estende il risultato a estremi a quote diverse, non sulla stessa verticale. Il termine **coniche** nel titolo indica il quadro generale; i casi trattati in questa nota sono parabola e circonferenza, la cui eccentricità è fissata rispettivamente a $e=1$ ed $e=0$. Le parabole sono tutte simili tra loro, e così le circonferenze: nessuna delle due famiglie di coniche ha un parametro libero di forma. Gli archi con la lunghezza della brachistocrona sono simili fra loro, nella stessa famiglia, quando gli estremi sono alla stessa quota; a quote diverse la loro forma dipende da $\mu$. Per estendere il confronto a ellissi non circolari ($0<e<1$) o iperboli ($e>1$), occorrerebbe fissare anche l'eccentricità, o un'altra condizione equivalente che ne determini la forma.
+La catenaria è la forma di equilibrio di una catena omogenea e flessibile appesa per gli estremi in un campo gravitazionale uniforme. **Non è una conica**, e il titolo di questa nota non la comprende: la si considera qui come quarta curva di confronto, perché ha la stessa struttura della parabola e della circonferenza. È un arco che sta sotto gli estremi, simmetrico quando questi sono alla stessa quota, e la sua lunghezza si uguaglia a quella della brachistocrona con una sola condizione.
+
+Somiglia a una parabola ma ne differisce: da $a\cosh(z/a)=a+z^2/(2a)+z^4/(24a^3)+\cdots$ si vede che la parabola che la approssima nel vertice se ne scosta dal quarto ordine in $z$.
+
+La famiglia considerata è
+
+$y=c+a\cosh\frac{x-x_c}a,\qquad a>0,$
+
+con il vertice, cioè il punto più basso, in $(x_c,c+a)$. La scala $a$ è il raggio di curvatura nel vertice. A differenza di $\kappa$ e di $\alpha$, che sono numeri puri, $a$ ha le dimensioni di una lunghezza: per estremi alla stessa quota è invariante il rapporto $a/d$.
+
+### 7.1. Estremi alla stessa quota
+
+Per simmetria $x_c=x_0+d/2$, e il passaggio per A e per B dà
+
+$y=h+a\cosh\frac{x-x_0-d/2}a-a\cosh\frac d{2a}.$
+
+La lunghezza dell'arco è $L_k=\int\cosh\frac{x-x_c}a\thinspace dx=2a\sinh\frac d{2a}$. Con $s=d/(2a)$ risulta $L_k=d\thinspace\dfrac{\sinh s}s$, e imponendo $L_k=L_c=4d/\pi$ si ottiene
+
+$\boxed{\frac{\sinh s}s=\frac4\pi}.$
+
+La funzione $\sinh s/s$ è strettamente crescente per $s>0$, perché la sua derivata ha numeratore $s\cosh s-\sinh s>0$ (infatti $\tanh s<s$). Vale 1 in zero e diverge all'infinito. Poiché $4/\pi>1$, esiste un'unica soluzione, $s\approx1.2328$, cioè
+
+$\frac ad=\frac1{2s}\approx0.4056.$
+
+Come la parabola, e a differenza della circonferenza, la catenaria ammette ogni rapporto di lunghezza $\lambda=L/d>1$: per ciascuno c'è un solo arco. Anche $s$ è indipendente da $x_0$, da $h$ e da $d$. La freccia, cioè la distanza del vertice dalla corda AB, vale $a(\cosh s-1)\approx0.3493\thinspace d$.
+
+Con la lunghezza della brachistocrona la catenaria è molto vicina alla parabola della sezione 3.1, che ha freccia $\kappa/4\approx0.3551\thinspace d$. Un calcolo numerico mostra che la distanza verticale fra le due curve, con gli stessi estremi, è al massimo $0.0079\thinspace d$: la si raggiunge a circa $0.12\thinspace d$ dagli estremi, mentre al centro è minore.
+
+### 7.2. Estremi a quote diverse
+
+Siano $A=(x_0,h)$ e $B=(x_0+d,h-\mu d)$ come nella sezione 6, e siano $u=x-x_0$, $w=y-h$. Indichiamo con $\xi$ l'ascissa $u$ del vertice. La catenaria per A è $w=a\cosh\frac{u-\xi}a-a\cosh\frac\xi a$, che per la formula di prostaferesi si scrive
+
+$w=-2a\sinh\frac u{2a}\thinspace\sinh\frac{2\xi-u}{2a}.$
+
+Il passaggio per B dà
+
+$\sinh\frac{2\xi-d}{2a}=\frac{\mu d}{2a\sinh\frac d{2a}}.$
+
+La lunghezza dell'arco da A a B è
+
+$L_k=a\left[\sinh\frac{d-\xi}a+\sinh\frac\xi a\right]=2a\sinh\frac d{2a}\thinspace\cosh\frac{d-2\xi}{2a},$
+
+e, sostituendo la condizione appena ricavata in $\cosh^2=1+\sinh^2$,
+
+$L_k^2=(\mu d)^2+\left(2a\sinh\frac d{2a}\right)^2.$
+
+Con $s=d/(2a)$ e $L_k=L_c=\lambda(\mu)d$, dove $\lambda(\mu)$ è il rapporto della sezione 6.1, l'equivalenza diventa
+
+$\boxed{\frac{\sinh s}s=\sqrt{\lambda(\mu)^2-\mu^2}}.$
+
+La brachistocrona non è il segmento AB, quindi è più lunga della corda: $\lambda^2>1+\mu^2$ e il secondo membro supera 1. Poiché $\sinh s/s$ cresce strettamente da 1 all'infinito, esiste un'unica $s>0$, dunque un'unica catenaria della famiglia con gli estremi e la lunghezza richiesti. Il vertice sta in
+
+$\xi=\frac d2+a\thinspace\mathrm{arsinh}\frac{\mu s}{\sinh s}\geq\frac d2.$
+
+Per $\mu=0$ si ritrova il caso della sezione 7.1. Se $\xi>d$ il vertice non appartiene all'arco: la discesa non risale mai e arriva in B con velocità non nulla.
+
+### 7.3. Tempo di discesa
+
+Con partenza da fermo in A e senza attrito la velocità è $\sqrt{2g(-w)}$, con $-w=2a\sinh\frac u{2a}\sinh\frac{2\xi-u}{2a}$, e l'elemento d'arco è $\cosh\frac{u-\xi}a\thinspace du$. Il tempo ha una singolarità integrabile in A e, per $\mu=0$, anche in B. La sostituzione $u=2\xi\sin^2(\psi/2)$, con $0\leq\psi\leq\psi_B$ e $\sin^2(\psi_B/2)=d/(2\xi)$, la elimina e dà
+
+$t_k=\sqrt{\frac ag}\int_0^{\psi_B}\frac{\cosh\left(\frac\xi a\cos\psi\right)\thinspace d\psi}{\sqrt{\mathrm S\left(\frac\xi a\sin^2\frac\psi2\right)\mathrm S\left(\frac\xi a\cos^2\frac\psi2\right)}},\qquad\mathrm S(z)=\frac{\sinh z}z.$
+
+Per $\mu=0$ si ha $\xi=d/2$ e $\psi_B=\pi$. Con le coordinate in metri della sezione 4.3 ($d=2$, $a\approx0.8112\thinspace\mathrm{m}$) il tempo è $t_k\approx1.1635\thinspace\mathrm{s}$: il 2.80% in più della brachistocrona, l'1.86% in più dell'arco di circonferenza e lo 0.79% in meno della parabola. Per estremi alla stessa quota l'ordine di arrivo è quindi $t_c<t_a<t_k<t_p$.
+
+Per quote diverse la [pagina interattiva](https://isghe.github.io/equivalenza-cicloide-coniche/) calcola numericamente questo integrale. La catenaria non è stata inserita nelle telemetrie né nei grafici, e non se ne è cercata la versione di tempo minimo.
+
+## 8. Stato della questione
+
+Le condizioni di equivalenza definiscono esattamente una parabola e un arco inferiore di circonferenza per ogni coppia di estremi alla stessa quota, nelle famiglie descritte; la sezione 6 estende il risultato a estremi a quote diverse, non sulla stessa verticale. La catenaria della sezione 7, che non è una conica, rispetta lo stesso schema: un solo arco per ogni coppia di estremi non sulla stessa verticale. Il termine **coniche** nel titolo indica il quadro generale; i casi trattati in questa nota sono parabola e circonferenza, la cui eccentricità è fissata rispettivamente a $e=1$ ed $e=0$. Le parabole sono tutte simili tra loro, e così le circonferenze: nessuna delle due famiglie di coniche ha un parametro libero di forma. Gli archi con la lunghezza della brachistocrona sono simili fra loro, nella stessa famiglia, quando gli estremi sono alla stessa quota; a quote diverse la loro forma dipende da $\mu$. Per estendere il confronto a ellissi non circolari ($0<e<1$) o iperboli ($e>1$), occorrerebbe fissare anche l'eccentricità, o un'altra condizione equivalente che ne determini la forma.
 
 Per la costante $\kappa$ non è stata individuata una forma esplicita mediante costanti note e funzioni elementari, né dimostrata la sua impossibilità. Non è stata accertata l'originalità, nella letteratura matematica, della costante, di $q$ e dello sviluppo della sezione 6.4. Il nome «costante di equivalenza parabolico-cicloidale» e la normalizzazione adottati sono provvisori.
 
@@ -333,7 +407,7 @@ python scripts/genera_grafici.py              # riscrive i grafici
 python -m unittest discover tests             # esegue i test
 ```
 
-La [pagina interattiva](https://isghe.github.io/equivalenza-cicloide-coniche/), in inglese, permette di spostare A e B, anche a quote diverse, e ridisegna le tre curve di pari lunghezza con i relativi tempi di discesa; a richiesta mostra anche la parabola e l'arco di circonferenza di tempo minimo. Si apre nel browser anche dalla copia locale del progetto, con [docs/index.html](docs/index.html). Per quote diverse le curve di pari lunghezza sono quelle della sezione 6 e i valori sono calcolati numericamente; per l'arco di tempo minimo si veda la sezione 6.6, mentre la parabola di tempo minimo a quote diverse non è trattata in questa nota.
+La [pagina interattiva](https://isghe.github.io/equivalenza-cicloide-coniche/), in inglese, permette di spostare A e B, anche a quote diverse, e ridisegna le quattro curve di pari lunghezza (brachistocrona, parabola, arco di circonferenza e catenaria) con i relativi tempi di discesa; a richiesta mostra anche la parabola e l'arco di circonferenza di tempo minimo. Si apre nel browser anche dalla copia locale del progetto, con [docs/index.html](docs/index.html). Per quote diverse le curve di pari lunghezza sono quelle della sezione 6 (per la catenaria, della sezione 7.2) e i valori sono calcolati numericamente; per l'arco di tempo minimo si veda la sezione 6.6, mentre la parabola di tempo minimo a quote diverse non è trattata in questa nota.
 
 © 2026 Isidoro Ghezzi.
 

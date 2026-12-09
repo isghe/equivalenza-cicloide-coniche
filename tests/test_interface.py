@@ -221,7 +221,7 @@ class Interface(unittest.TestCase):
     def check_view(self, name, equal, fastest):
         state = self.states[name]
         expected = ['brachistochrone']
-        expected += ['parabola', 'circle'] if equal else []
+        expected += ['parabola', 'circle', 'catenary'] if equal else []
         expected += ['fastest parabola', 'fastest circle'] if fastest else []
         with self.subTest(state=name):
             self.assertEqual(list(state['paths']), expected)
@@ -233,8 +233,11 @@ class Interface(unittest.TestCase):
         text = self.states['start']['text']
         self.assertEqual((text['point-A'], text['point-B']), ('(-1.00, 0.00)', '(1.00, 0.00)'))
         self.assertEqual((text['kappa'], text['alpha']), ('1.420240', '1.174617 rad'))
-        self.assertEqual([text['time-' + n] for n in ('brachistochrone', 'parabola', 'circle')],
-                         ['1.1318 s', '1.1728 s', '1.1422 s'])
+        self.assertEqual(text['scale'], '0.8112 m')
+        names = ('brachistochrone', 'parabola', 'circle', 'catenary')
+        self.assertEqual([text['time-' + n] for n in names],
+                         ['1.1318 s', '1.1728 s', '1.1422 s', '1.1635 s'])
+        self.assertEqual(text['extra-catenary'], '+2.80%')
 
     def test_check_boxes(self):
         self.check_view('fastest too', equal=True, fastest=True)
@@ -284,8 +287,9 @@ class Interface(unittest.TestCase):
         self.assertEqual(point('drag A outside', 'A'), '(-1.80, -2.20)')
         self.assertEqual((point('reset', 'A'), point('reset', 'B')),
                          ('(-1.00, 0.00)', '(1.00, 0.00)'))
-        self.assertNotEqual(self.states['drag B']['text']['kappa'],
-                            self.states['start']['text']['kappa'])
+        for id in ('kappa', 'scale'):
+            self.assertNotEqual(self.states['drag B']['text'][id],
+                                self.states['start']['text'][id])
 
     def test_dragging_with_a_finger(self):
         before, after = self.states['reset again'], self.states['finger']
