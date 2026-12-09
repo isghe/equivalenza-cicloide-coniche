@@ -14,6 +14,9 @@
   const SAMPLES = 240;
   const NAMES = ['brachistochrone', 'parabola', 'circle', 'catenary'];
   const FAMILIES = ['parabola', 'circle'];
+  // One check box per curve: show-<name>, or show-fastest-<family>.
+  const OPTIONS = [...NAMES, ...FAMILIES.map((name) => `fastest-${name}`)];
+  const FASTEST_ROWS = ['parameter', 'length', 'time', 'longer', 'slower', 'saved'];
   const DEFAULTS = { A: { x: -1, y: 0 }, B: { x: 1, y: 0 } };
 
   const svg = document.getElementById('plot');
@@ -139,15 +142,19 @@
   const signedPercent = (value) => `${value <= -0.005 ? '−' : '+'}${number(Math.abs(value), 2)}%`;
 
   function render() {
-    const showEqual = document.getElementById('show-equal').checked;
-    const showFastest = document.getElementById('show-fastest').checked;
+    const shown = Object.fromEntries(
+      OPTIONS.map((option) => [option, document.getElementById(`show-${option}`).checked]));
+    const showFastest = FAMILIES.some((name) => shown[`fastest-${name}`]);
     const result = Curves.solve(points.A, points.B, { fastest: showFastest });
     const drawn = result.kind !== 'point';
     const full = result.kind === 'curves';
+    const hide = (id, hidden) => { document.getElementById(id).hidden = hidden; };
 
     for (const name of NAMES) {
-      const visible = drawn && (name === 'brachistochrone' || showEqual);
+      const visible = drawn && shown[name];
       paths[name].setAttribute('d', visible ? pathData(result.curves[name]) : '');
+      // The brachistochrone is the reference of the percentages: its row stays.
+      if (name !== 'brachistochrone') hide(`row-time-${name}`, !shown[name]);
       show(`time-${name}`, drawn ? `${number(result.curves[name].time, 4)} s` : '–');
       const extra = drawn
         ? (result.curves[name].time / result.curves.brachistochrone.time - 1) * 100
@@ -155,10 +162,17 @@
       show(`extra-${name}`, name === 'brachistochrone' || extra === null ? '' : signedPercent(extra));
     }
 
-    for (const node of document.querySelectorAll('.equal')) node.hidden = !showEqual;
-    document.getElementById('fastest-table').hidden = !showFastest;
+    hide('equal-table', !(shown.parabola || shown.circle || shown.catenary));
+    hide('row-kappa', !shown.parabola);
+    hide('row-alpha', !shown.circle);
+    hide('row-radius', !shown.circle);
+    hide('row-scale', !shown.catenary);
+    hide('fastest-table', !showFastest);
     for (const name of FAMILIES) {
-      const curve = drawn && showFastest ? result.fastest[name] : null;
+      const on = shown[`fastest-${name}`];
+      hide(`fast-head-${name}`, !on);
+      for (const row of FASTEST_ROWS) hide(`fast-${row}-${name}`, !on);
+      const curve = drawn && on ? result.fastest[name] : null;
       fastestPaths[name].setAttribute('d', curve ? pathData(curve) : '');
       const parameter = name === 'parabola' ? curve?.kappa : curve?.alpha;
       const ratio = (value, reference) => (value / reference - 1) * 100;
@@ -201,8 +215,8 @@
   for (const name of FAMILIES) {
     fastestPaths[name] = element('path', { class: `curve fastest ${name}` }, svg);
   }
-  for (const id of ['show-equal', 'show-fastest']) {
-    document.getElementById(id).addEventListener('change', render);
+  for (const option of OPTIONS) {
+    document.getElementById(`show-${option}`).addEventListener('change', render);
   }
   svg.setAttribute('viewBox', `0 0 ${toX(VIEW.right)} ${toY(VIEW.bottom)}`);
   handles.A = createHandle('A');
