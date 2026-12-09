@@ -2,7 +2,7 @@
 
 Uso, dalla radice del progetto (richiede soltanto la libreria standard):
 
-    python scripts/genera_grafici.py             riscrive i 34 SVG e stampa i valori
+    python scripts/genera_grafici.py             riscrive gli SVG e stampa i valori
     python scripts/genera_grafici.py --verifica  confronta senza scrivere nulla
 
 Le ultime cifre dipendono dalla libreria matematica della piattaforma.
@@ -292,6 +292,272 @@ def grafici_telemetria(series, minimo=False):
             yield file, make_svg(file, titolo, mode, index, series, minimo)
 
 
+# --- Telemetria in funzione della coordinata orizzontale x ---------------------------------
+# Grafici x-*.svg e x-tempo-minimo-*.svg. La variabile indipendente è x, non lo spazio
+# percorso; i punti sono presi in x = -cos(phi), con phi equispaziato, così sono più fitti
+# agli estremi, dove le funzioni variano in fretta (la cicloide ha tangente verticale).
+PREFISSO_X = 'x-'
+COLORE_CATENARIA = '#9467bd'
+
+
+def scala_catenaria():
+    """Scala a della catenaria con A=(-1,0), B=(1,0) e lunghezza 8/pi: a sinh(1/a) = 4/pi."""
+    basso, alto = 0.3, 3.0
+    for _ in range(100):
+        medio = (basso + alto) / 2
+        if medio * math.sinh(1 / medio) > 4 / math.pi:  # la funzione decresce con a
+            basso = medio
+        else:
+            alto = medio
+    return (basso + alto) / 2
+
+
+A_CAT = scala_catenaria()
+
+
+def theta_meno_seno(t):
+    # Serie dove la sottrazione perderebbe cifre.
+    if t < .1:
+        return t ** 3 / 6 * (1 - t * t / 20 * (1 - t * t / 42))
+    return t - math.sin(t)
+
+
+def theta_da_x(x):
+    """Parametro theta della cicloide nel punto di ascissa x: theta - sin(theta) = pi (x + 1).
+
+    Nella seconda metà, dove l'equazione è mal condizionata (cuspide in B), si usa la simmetria
+    theta(x) = 2 pi - theta(-x).
+    """
+    if x > 0:
+        return 2 * math.pi - theta_da_x(-x)
+    obiettivo = math.pi * (x + 1)
+    basso, alto = 0.0, 2 * math.pi
+    for _ in range(100):
+        medio = (basso + alto) / 2
+        if theta_meno_seno(medio) < obiettivo:
+            basso = medio
+        else:
+            alto = medio
+    return (basso + alto) / 2
+
+
+def seno_cardinale(z):
+    return math.sinh(z) / z if z > 1e-6 else 1 + z * z / 6
+
+
+def leggi_x(curva, x, p=None):
+    """Spazio percorso, velocità, accelerazioni e strappi in funzione di x, con x tra -1 e 1.
+
+    curva 0: cicloide; 1: parabola di coefficiente p; 2: arco di semiangolo p;
+    3: catenaria di scala p. Ritorna (s, v, at, an, js, jt, jn, qn).
+    """
+    if curva == 0:
+        theta = theta_da_x(x)
+        q, c = math.sin(theta / 2), math.cos(theta / 2)
+        w = G * math.sqrt(math.pi * G)
+        return (8 / math.pi * math.sin(theta / 4) ** 2, 2 * math.sqrt(G / math.pi) * q,
+                G * c, G * q, -w / 2 * q, -w * q, w * c, w / 2 * c)
+    if curva == 1:
+        k = p
+        d = 1 + k * k * x * x
+        u = math.sqrt((1 - x) * (1 + x))
+        return (arc_parabola(x, k), math.sqrt(G * k) * u, -G * k * x / math.sqrt(d),
+                G * k * k * u * u / d ** 1.5, -(G * k) ** 1.5 * u / d ** 2,
+                -(G * k) ** 1.5 * (1 + k * k) * u / d ** 3,
+                -3 * G * k * k * math.sqrt(G * k) * (1 + k * k) * x * u / d ** 3,
+                -G * k * k * math.sqrt(G * k) * x * u * (2 + k * k * (3 - x * x)) / d ** 3)
+    if curva == 2:
+        sa, ca = math.sin(p), math.cos(p)
+        c = math.sqrt(1 - (x * sa) ** 2)
+        # cos(beta) - cos(alpha) senza la cancellazione agli estremi.
+        delta = sa * sa * (1 - x) * (1 + x) / (c + ca)
+        v = math.sqrt(2 * G * delta / sa)
+        return ((math.asin(x * sa) + p) / sa, v, -G * x * sa, 2 * G * delta, -G * sa * v * c,
+                -G * sa * v * (3 * c - 2 * ca), -3 * G * sa * sa * v * x, -2 * G * sa * sa * v * x)
+    a = p
+    ch, sh = math.cosh(x / a), math.sinh(x / a)
+    # cosh(1/a) - cosh(x/a) senza la cancellazione agli estremi.
+    gamma = 2 * math.sinh((1 - x) / (2 * a)) * math.sinh((1 + x) / (2 * a))
+    v = math.sqrt(2 * G * a * gamma)
+    return (a * (sh + math.sinh(1 / a)), v, -G * sh / ch, 2 * G * gamma / ch ** 2,
+            -G * v / (a * ch ** 3), -G * v * (ch + 2 * gamma) / (a * ch ** 4),
+            -G * v * sh * (3 * ch + 4 * gamma) / (a * ch ** 4),
+            -2 * G * v * sh * (ch + 2 * gamma) / (a * ch ** 4))
+
+
+def dt_dphi_x(curva, phi, p=None):
+    """dt/dphi lungo la curva con x = -cos(phi); finito agli estremi (curve 1, 2 e 3)."""
+    if curva == 1:
+        return math.sqrt((1 + p * p * math.cos(phi) ** 2) / (G * p))
+    if curva == 2:
+        sa, ca = math.sin(p), math.cos(p)
+        c = math.sqrt(1 - (math.cos(phi) * sa) ** 2)
+        return math.sqrt(c + ca) / (c * math.sqrt(2 * G * sa))
+    ch = math.cosh(math.cos(phi) / p)
+    return (math.sqrt(p / G) * ch
+            / math.sqrt(seno_cardinale(math.sin(phi / 2) ** 2 / p)
+                        * seno_cardinale(math.cos(phi / 2) ** 2 / p)))
+
+
+def serie_x(curva, p=None, n=6000, ogni=15):
+    """Righe (x, tempo trascorso, leggi_x) con x = -cos(phi), phi = pi i / n, ogni `ogni` passi."""
+    h = math.pi / n
+    trascorso = 0.0
+    righe = []
+    for i in range(n + 1):
+        phi = i * h
+        if i and curva:
+            trascorso += h / 6 * (dt_dphi_x(curva, phi - h, p) + 4 * dt_dphi_x(curva, phi - h / 2, p)
+                                  + dt_dphi_x(curva, phi, p))
+        if i % ogni == 0:
+            x = -math.cos(phi)
+            tempo = theta_da_x(x) / math.sqrt(math.pi * G) if curva == 0 else trascorso
+            righe.append((x, tempo, leggi_x(curva, x, p)))
+    return righe
+
+
+def verifica_leggi_x():
+    """Coerenza delle leggi in x: derivate numeriche, simmetrie, lunghezze e tempi di arrivo."""
+    casi = [(0, None, 8 / math.pi), (1, K, None), (2, ALPHA, 8 / math.pi), (3, A_CAT, 8 / math.pi),
+            (1, K_MIN, None), (2, ALPHA_MIN, None)]
+    for curva, p, lunghezza in casi:
+        if curva == 1:
+            lunghezza = math.sqrt(1 + p * p) + math.asinh(p) / p
+        if curva == 2 and p == ALPHA_MIN:
+            lunghezza = 2 * p / math.sin(p)
+        assert abs(leggi_x(curva, -1, p)[0]) < 1e-12
+        assert abs(leggi_x(curva, 1, p)[0] - lunghezza) < 1e-12, (curva, p)
+        for x in (-.9, -.55, -.2, .15, .4, .85):
+            s, v, at, an, js, jt, jn, qn = leggi_x(curva, x, p)
+            assert math.isclose(leggi_x(curva, -x, p)[0], lunghezza - s, abs_tol=1e-12)
+            riflessa = leggi_x(curva, -x, p)
+            for indice in range(1, 8):
+                segno = -1 if indice in (2, 6, 7) else 1
+                assert math.isclose(riflessa[indice], segno * leggi_x(curva, x, p)[indice],
+                                    rel_tol=1e-7, abs_tol=1e-7), (curva, x, indice)
+            h = 1e-6
+            piu, meno = leggi_x(curva, x + h, p), leggi_x(curva, x - h, p)
+            ds_dx = (piu[0] - meno[0]) / (2 * h)
+            derivata = lambda i: (piu[i] - meno[i]) / (2 * h)
+            # a_tau = v dv/ds; j_s = v da_tau/ds; q_n = v da_n/ds; ds/dt = v.
+            assert math.isclose(v * derivata(1) / ds_dx, at, rel_tol=2e-6, abs_tol=2e-6), (curva, x)
+            assert math.isclose(v * derivata(2) / ds_dx, js, rel_tol=2e-6, abs_tol=2e-6), (curva, x)
+            assert math.isclose(v * derivata(3) / ds_dx, qn, rel_tol=2e-6, abs_tol=2e-6), (curva, x)
+            # Con la curvatura kappa = a_n / v^2: j_tau = j_s - v^3 kappa^2, j_n = q_n + a_tau v kappa.
+            assert math.isclose(jt, js - an * an / v, rel_tol=1e-9)
+            assert math.isclose(jn, qn + at * an / v, rel_tol=1e-9, abs_tol=1e-9)
+        if curva:
+            # Il tempo di arrivo, da dt = ds / v, con la derivata numerica di s.
+            def integrando(phi):
+                x = -math.cos(phi)
+                h = 1e-6
+                ds_dx = (leggi_x(curva, min(x + h, 1), p)[0] - leggi_x(curva, max(x - h, -1), p)[0]) \
+                    / (min(x + h, 1) - max(x - h, -1))
+                return ds_dx * math.sin(phi) / leggi_x(curva, x, p)[1]
+            n = 2000
+            hphi = math.pi / n
+            fine = 1e-4  # agli estremi l'integrando ha un limite finito: si valuta poco all'interno
+            valori = [integrando(min(max(i * hphi, fine), math.pi - fine)) for i in range(n + 1)]
+            tempo = hphi / 3 * (valori[0] + valori[-1]
+                                + sum((4 if i % 2 else 2) * valori[i] for i in range(1, n)))
+            esatto = serie_x(curva, p)[-1][1]
+            assert math.isclose(tempo, esatto, rel_tol=1e-6), (curva, p, tempo, esatto)
+
+
+def limiti_x(indice, minimo, punti):
+    """Estremi, tacche e nome dell'asse verticale del grafico `indice` (0 = spazio, 1 = tempo, ...)."""
+    if indice == 0:
+        return 'Spazio percorso s (m)', -.06, 2.7, [0, .5, 1, 1.5, 2, 2.5]
+    if indice == 1:
+        return 'Tempo (s)', -.03, 1.3, [0, .25, .5, .75, 1, 1.25]
+    if indice == 2:
+        return 'Velocità (m/s)', -.1, 4.1, [0, 1, 2, 3, 4]
+    if indice == 3:
+        return 'Accelerazione tangenziale (m/s²)', -10.5, 10.5, [-10, -5, 0, 5, 10]
+    if indice == 4:
+        return (('Accelerazione normale (m/s²)', -.5, 25.5, [0, 5, 10, 15, 20, 25]) if minimo
+                else ('Accelerazione normale (m/s²)', -.5, 20.5, [0, 5, 10, 15, 20]))
+    if indice == 5:
+        return 'Strappo scalare (m/s³)', -61.5, 1.5, [-60, -45, -30, -15, 0]
+    if indice == 6:
+        return (('Strappo tangenziale (m/s³)', -205, 5, [-200, -150, -100, -50, 0]) if minimo
+                else ('Strappo tangenziale (m/s³)', -184.5, 4.5, [-180, -135, -90, -45, 0]))
+    legenda = 'Strappo normale (m/s³)' if indice == 7 else 'Derivata accelerazione normale (m/s³)'
+    limite = 20 * math.ceil(max(abs(y) for linea in punti for _, y in linea) / 20)
+    return legenda, -1.05 * limite, 1.05 * limite, [-limite, -limite / 2, 0, limite / 2, limite]
+
+
+def grafico_x(titolo, indice, serie, minimo):
+    """Un grafico in funzione di x; `serie` ha le righe di serie_x di ogni curva."""
+    # Per ogni riga: spazio, tempo, poi le altre sette grandezze.
+    punti = [[(x, ([valori[0], tempo] + list(valori[1:]))[indice]) for x, tempo, valori in righe]
+             for righe in serie]
+    ylabel, ymin, ymax, yticks = limiti_x(indice, minimo, punti)
+    xmin, xmax = -1.05, 1.05
+    X = lambda x: 92.16 + 426.24 * (x - xmin) / (xmax - xmin)
+    Y = lambda y: 270 - 226.8 * (y - ymin) / (ymax - ymin)
+    colori = ['#1f77b4', '#ff7f0e', '#2ca02c', COLORE_CATENARIA][:len(serie)]
+    if minimo:
+        confronto = ("Confronto tra la brachistocrona (lunghezza 8/pi m) e la parabola e l'arco inferiore "
+                     'di circonferenza di tempo di discesa minimo, ciascuno con la propria lunghezza, '
+                     'da A=(-1,0) m a B=(1,0) m; g=9.81 m/s^2')
+        legenda = [(94, 'Brachistocrona'), (247, 'Parabola'), (361, 'Circonferenza')]
+        piede = 'Parabola e circonferenza di tempo minimo'
+    else:
+        confronto = ('Confronto tra brachistocrona, parabola, arco inferiore di circonferenza e catenaria '
+                     'da A=(-1,0) m a B=(1,0) m; lunghezza comune 8/pi m, g=9.81 m/s^2')
+        legenda = [(60, 'Brachistocrona'), (200, 'Parabola'), (300, 'Circonferenza'), (430, 'Catenaria')]
+        piede = 'Lunghezza comune: 8/π m'
+    parti = ['<?xml version="1.0" encoding="utf-8"?>',
+             '<svg xmlns="http://www.w3.org/2000/svg" width="576pt" height="360pt" viewBox="0 0 576 360">',
+             f'<title>{titolo}</title>',
+             f'<desc>{titolo}. {confronto}; partenza da fermo, senza attrito. Ogni curva termina in B. '
+             "La variabile è la coordinata orizzontale x, non lo spazio percorso.</desc>",
+             '<rect width="576" height="360" fill="white"/>',
+             '<g font-family="DejaVu Sans, Arial, sans-serif" fill="black">',
+             xml_text(305.28, 25.2, titolo, size=13.2)]
+    for x in (-1, -.5, 0, .5, 1):
+        etichetta = f'{x:g}'.replace('-', '−')
+        parti += [xml_line(X(x), 43.2, X(x), 270, extra='opacity=".22"'),
+                  xml_line(X(x), 270, X(x), 273.5, color='black'), xml_text(X(x), 285.36, etichetta)]
+    for y in yticks:
+        parti += [xml_line(92.16, Y(y), 518.4, Y(y), extra='opacity=".22"'),
+                  xml_line(88.66, Y(y), 92.16, Y(y), color='black'),
+                  xml_text(85.16, Y(y) + 4.18, f'{y:g}'.replace('-', '−'), anchor='end')]
+    parti += [xml_line(92.16, Y(0), 518.4, Y(0), color='#777777'),
+              '<rect x="92.16" y="43.2" width="426.24" height="226.8" fill="none" stroke="black" stroke-width=".8"/>']
+    for linea, colore in zip(punti, colori):
+        assert all(43.2 - 1e-9 <= Y(y) <= 270 + 1e-9 and 92.16 - 1e-9 <= X(x) <= 518.4 for x, y in linea), titolo
+        d = 'M ' + ' L '.join(f'{X(x):.4f} {Y(y):.4f}' for x, y in linea)
+        parti.append(f'<path d="{d}" fill="none" stroke="{colore}" stroke-width="2" stroke-linejoin="round"/>')
+    parti += [xml_text(305.28, 300, 'Coordinata orizzontale x (m)'),
+              xml_text(33, 156.6, ylabel, extra='transform="rotate(-90 33 156.6)"')]
+    for (x, nome), colore in zip(legenda, colori):
+        parti += [xml_line(x, 323, x + 25, 323, color=colore, width=2), xml_text(x + 33, 327, nome, anchor='start')]
+    parti += [xml_text(288, 351, piede, size=10), '</g></svg>']
+    svg = '\n'.join(parti) + '\n'
+    assert len(ET.fromstring(svg).findall('.//s:path', NS)) == len(serie)
+    return svg
+
+
+TITOLI_X = ['Spazio percorso in funzione di x', 'Tempo trascorso in funzione di x',
+            'Velocità in funzione di x', 'Accelerazione tangenziale in funzione di x',
+            'Accelerazione normale in funzione di x', 'Strappo scalare in funzione di x',
+            'Strappo vettoriale: componente tangenziale, in funzione di x',
+            'Strappo vettoriale: componente normale, in funzione di x',
+            "Derivata dell'accelerazione normale in funzione di x"]
+NOMI_X = ['spazio', 'tempo'] + NOMI[1:]
+
+
+def grafici_x():
+    verifica_leggi_x()
+    uguali = [serie_x(0), serie_x(1, K), serie_x(2, ALPHA), serie_x(3, A_CAT)]
+    minimo = [serie_x(0), serie_x(1, K_MIN), serie_x(2, ALPHA_MIN)]
+    for prefisso, serie, e_minimo in ((PREFISSO_X, uguali, False), (PREFISSO_X + PREFISSO_MINIMO, minimo, True)):
+        for indice, (nome, titolo) in enumerate(zip(NOMI_X, TITOLI_X)):
+            yield f'{prefisso}{nome}.svg', grafico_x(titolo, indice, serie, e_minimo)
+
+
 def geometria():
     """Le tre traiettorie di pari lunghezza, con la stessa scala sui due assi."""
     return disegna_geometria(
@@ -386,6 +652,7 @@ def grafici(series, series_minimo):
     yield 'geometria-tempo-minimo.svg', geometria_tempo_minimo()
     yield from grafici_telemetria(series)
     yield from grafici_telemetria(series_minimo, minimo=True)
+    yield from grafici_x()
 
 
 def kappa_decimale(cifre=60):

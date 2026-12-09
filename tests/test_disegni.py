@@ -17,6 +17,8 @@ NOMI = {'velocita': 'v', 'accelerazione': 'at', 'accelerazione-normale': 'an',
         'strappo-normale': 'jn', 'derivata-accelerazione-normale': 'qn'}
 
 
+# I grafici in funzione di x hanno questo prefisso e sono controllati da test_telemetria_x.py.
+PREFISSO_X = 'x-'
 # Le due figure di geometria, controllate da `Geometria`: ogni altro file è di telemetria.
 GEOMETRIE = {'geometria.svg', 'geometria-tempo-minimo.svg'}
 COLORI = {'cicloide': '#1f77b4', 'parabola': '#ff7f0e', 'cerchio': '#2ca02c'}
@@ -126,7 +128,7 @@ class Geometria(unittest.TestCase):
 class Telemetria(unittest.TestCase):
     def test_punti_dei_grafici(self):
         file = sorted(p.name for p in CARTELLA.glob('*.svg')
-                      if p.name not in GEOMETRIE and not p.name.startswith(MINIMO))
+                      if p.name not in GEOMETRIE and not p.name.startswith((MINIMO, PREFISSO_X)))
         self.verifica(file, CURVE, '')
 
     def test_punti_dei_grafici_di_tempo_minimo(self):
