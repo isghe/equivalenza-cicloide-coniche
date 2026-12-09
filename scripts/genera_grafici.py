@@ -647,11 +647,12 @@ def disegna_geometria(titolo, descrizione, k, alfa, piede):
     return chr(10).join(parti)
 
 
-def grafici(series, series_minimo):
+def grafici(series, series_minimo, series_catenaria=None):
     yield 'geometria.svg', geometria()
     yield 'geometria-tempo-minimo.svg', geometria_tempo_minimo()
     yield from grafici_telemetria(series)
     yield from grafici_telemetria(series_minimo, minimo=True)
+    yield from grafici_catenaria(series_catenaria or data_series_catenaria())
     yield from grafici_x()
 
 
@@ -695,17 +696,311 @@ def stampa_valori(series, series_minimo, kappa):
         print(f't {nome} di tempo minimo = {rows[-1][0]:.9f} s, lunghezza {rows[-1][1][0]:.9f} m')
 
 
+# --- Catenaria ------------------------------------------------------------------------
+# Catenaria y = a (cosh(x/a) - cosh(1/a)) fra A=(-1,0) e B=(1,0). Con b = 1/a la lunghezza
+# è 2 sinh(b)/b e, ponendo x = -cos(phi), il tempo di discesa è
+#   t = sqrt(a/g) * integrale da 0 a pi di cosh(b cos u) / sqrt(S(b sin^2(u/2)) S(b cos^2(u/2))) du,
+# con S(z) = sinh(z)/z. Due catenarie: quella con la lunghezza della brachistocrona
+# (sinh(b)/b = 4/pi) e quella di tempo minimo.
+PREFISSO_CATENARIA = 'catenaria-'
+COLORI_CATENARIA = ['#1f77b4', '#9467bd', '#d62728']
+# Parametro b di tempo minimo (tests/riferimento_catenaria.py lo ricava).
+B_MIN = 1.3126848197575582
+
+
+def seno_cardinale(z):
+    return 1 + z * z / 6 if abs(z) < 1e-4 else math.sinh(z) / z
+
+
+def _radice_b_catenaria():
+    basso, alto = 0.5, 3.0
+    for _ in range(100):
+        medio = (basso + alto) / 2
+        if math.sinh(medio) / medio < 4 / math.pi:
+            basso = medio
+        else:
+            alto = medio
+    return (basso + alto) / 2
+
+
+B_CAT = _radice_b_catenaria()
+
+
+def catenaria_valori(phi, b):
+    """Spazio, velocità, accelerazioni e strappi della catenaria di parametro b, con x = -cos(phi)."""
+    a = 1 / b
+    c = math.cos(phi)
+    corto, lungo = math.sin(phi / 2) ** 2, math.cos(phi / 2) ** 2
+    cosh, sinh, tanh = math.cosh(b * c), math.sinh(b * c), math.tanh(b * c)
+    # cosh(b) - cosh(b cos(phi)) in forma fattorizzata: niente cancellazione agli estremi.
+    v = math.sqrt(4 * G * a * math.sinh(b * corto) * math.sinh(b * lungo))
+    raggio = a * cosh * cosh
+    at = G * tanh
+    js = -G * v / (a * cosh ** 3)
+    qn = 2 * v * at / raggio + 2 * v ** 3 * sinh / raggio ** 2
+    return [a * (math.sinh(b) - sinh), v, at, v * v / raggio, js, js - v ** 3 / raggio ** 2,
+            qn + v * at / raggio, qn]
+
+
+def catenaria_dt_dphi(phi, b):
+    corto, lungo = math.sin(phi / 2) ** 2, math.cos(phi / 2) ** 2
+    return math.sqrt(1 / (b * G)) * math.cosh(b * math.cos(phi)) / math.sqrt(
+        seno_cardinale(b * corto) * seno_cardinale(b * lungo))
+
+
+def catenaria_tempo(b, n=2000):
+    h = math.pi / n
+    return h / 3 * (catenaria_dt_dphi(0, b) + catenaria_dt_dphi(math.pi, b)
+                    + sum((4 if i % 2 else 2) * catenaria_dt_dphi(i * h, b) for i in range(1, n)))
+
+
+def _z_cotangente_iperbolica(z):
+    return 1 + z * z / 3 - z ** 4 / 45 if z < 1e-3 else z / math.tanh(z)
+
+
+def catenaria_derivata_log_tempo(b, n=2000):
+    """Derivata di ln t rispetto a b: negativa sotto il minimo e positiva sopra."""
+    h = math.pi / n
+    totale = derivata = 0.0
+    for i in range(n + 1):
+        phi = i * h
+        c = math.cos(phi)
+        corto, lungo = math.sin(phi / 2) ** 2, math.cos(phi / 2) ** 2
+        f = math.cosh(b * c) / math.sqrt(seno_cardinale(b * corto) * seno_cardinale(b * lungo))
+        d = c * math.tanh(b * c) - ((_z_cotangente_iperbolica(b * corto)
+                                     + _z_cotangente_iperbolica(b * lungo)) / b - 2 / b) / 2
+        peso = 1 if i in (0, n) else (4 if i % 2 else 2)
+        totale += peso * f
+        derivata += peso * f * d
+    return -1 / (2 * b) + derivata / totale
+
+
+def validate_catenaria():
+    assert math.isclose(math.sinh(B_CAT) / B_CAT, 4 / math.pi, rel_tol=1e-14)
+    # Il parametro di tempo minimo annulla la derivata, che è confermata da una differenza centrata.
+    assert abs(catenaria_derivata_log_tempo(B_MIN)) < 1e-12
+    assert catenaria_tempo(B_MIN) < catenaria_tempo(B_MIN - 1e-3)
+    assert catenaria_tempo(B_MIN) < catenaria_tempo(B_MIN + 1e-3)
+    for b in (B_CAT, 2.0):
+        numerica = (math.log(catenaria_tempo(b + 1e-4)) - math.log(catenaria_tempo(b - 1e-4))) / 2e-4
+        assert abs(numerica - catenaria_derivata_log_tempo(b)) < 1e-7, b
+    for b in (B_CAT, B_MIN):
+        a = 1 / b
+        lunghezza = 2 * a * math.sinh(b)
+        first, last = catenaria_valori(0, b), catenaria_valori(math.pi, b)
+        assert abs(first[0]) < 1e-13 and abs(last[0] - lunghezza) < 1e-13
+        assert abs(first[1]) < 1e-13 and abs(last[1]) < 1e-13
+        for phi in [.2, .6, 1.3, 1.8, 2.4, 2.9]:
+            current = catenaria_valori(phi, b)
+            h = 1e-6
+            plus, minus = catenaria_valori(phi + h, b), catenaria_valori(phi - h, b)
+            time_rate = catenaria_dt_dphi(phi, b)
+            for index, expected in [(0, current[1]), (1, current[2]), (2, current[4]), (3, current[7])]:
+                derivative = (plus[index] - minus[index]) / (2 * h * time_rate)
+                assert math.isclose(derivative, expected, rel_tol=2e-8, abs_tol=2e-8), (b, index, phi)
+            reflected = catenaria_valori(math.pi - phi, b)
+            assert math.isclose(reflected[0], lunghezza - current[0], abs_tol=1e-13)
+            for index in range(1, 8):
+                sign = -1 if index in [2, 6, 7] else 1
+                assert math.isclose(reflected[index], sign * current[index], abs_tol=1e-10)
+            # Strappo tramite le derivate cartesiane dell'accelerazione, con i versori della curva.
+            def accelerazione(f):
+                riga = catenaria_valori(f, b)
+                angolo = math.atan(math.sinh(-math.cos(f) * b))
+                return (riga[2] * math.cos(angolo) - riga[3] * math.sin(angolo),
+                        riga[2] * math.sin(angolo) + riga[3] * math.cos(angolo))
+            piu, meno = accelerazione(phi + h), accelerazione(phi - h)
+            strappo = [(piu[i] - meno[i]) / (2 * h * time_rate) for i in range(2)]
+            angolo = math.atan(math.sinh(-math.cos(phi) * b))
+            tangente = strappo[0] * math.cos(angolo) + strappo[1] * math.sin(angolo)
+            normale = -strappo[0] * math.sin(angolo) + strappo[1] * math.cos(angolo)
+            assert math.isclose(tangente, current[5], rel_tol=1e-7, abs_tol=1e-6), (b, phi)
+            assert math.isclose(normale, current[6], rel_tol=1e-7, abs_tol=1e-6), (b, phi)
+        assert math.isclose(catenaria_tempo(b, 2000), catenaria_tempo(b, 4000), abs_tol=2e-12)
+
+
+def _serie_generale(valori, dt_dphi, n=12000):
+    h = math.pi / n
+    elapsed = 0.0
+    rows = []
+    for i in range(n + 1):
+        phi = i * h
+        if i:
+            elapsed += h / 6 * (dt_dphi(phi - h) + 4 * dt_dphi(phi - h / 2) + dt_dphi(phi))
+        if i % 15 == 0:
+            rows.append((elapsed, valori(phi)))
+    return rows
+
+
+def data_series_catenaria():
+    """Brachistocrona, catenaria di pari lunghezza e catenaria di tempo minimo."""
+    series = [_serie_generale(lambda phi: values(0, phi), lambda phi: dt_dphi(0, phi))]
+    for b in (B_CAT, B_MIN):
+        rows = _serie_generale(lambda phi, b=b: catenaria_valori(phi, b),
+                               lambda phi, b=b: catenaria_dt_dphi(phi, b))
+        assert math.isclose(rows[-1][0], catenaria_tempo(b, 8000), abs_tol=3e-12)
+        series.append(rows)
+    return series
+
+
+def assi_adatti(minimo, massimo):
+    """Estremi dell'asse e tacche con un passo 1, 2, 2.5 o 5 per una potenza di dieci."""
+    grezzo = (massimo - minimo) / 5
+    potenza = 10 ** math.floor(math.log10(grezzo))
+    passo = min(m * potenza for m in (1, 2, 2.5, 5, 10) if m * potenza >= grezzo - 1e-12)
+    prima, ultima = math.floor(minimo / passo + 1e-9), math.ceil(massimo / passo - 1e-9)
+    primo, ultimo = prima * passo, ultima * passo
+    margine = .02 * (ultimo - primo)
+    # Multipli interi del passo: lo zero è esatto e le etichette non portano errori di arrotondamento.
+    tacche = [(prima + i) * passo for i in range(ultima - prima + 1)]
+    return primo - margine, ultimo + margine, tacche
+
+
+def make_svg_catenaria(title, mode, index, series):
+    """Un grafico di telemetria di brachistocrona, catenaria e catenaria di tempo minimo."""
+    points = []
+    for rows in series:
+        if mode == 'time':
+            points.append([(t, row[index]) for t, row in rows])
+        elif index == 0:
+            points.append([(row[0], t) for t, row in rows])
+        else:
+            points.append([(row[0], row[index]) for t, row in rows])
+    lunghezza = max(rows[-1][1][0] for rows in series)
+    xmax = 1.22 if mode == 'time' else 1.05 * lunghezza
+    xticks = [i * .2 for i in range(7)] if mode == 'time' else [0, .5, 1, 1.5, 2, 2.5]
+    etichette_y = ['Spazio percorso (m)' if mode == 'time' else 'Tempo (s)', 'Velocità (m/s)',
+                   'Accelerazione tangenziale (m/s²)', 'Accelerazione normale (m/s²)',
+                   'Strappo scalare (m/s³)', 'Strappo tangenziale (m/s³)', 'Strappo normale (m/s³)',
+                   'Derivata accelerazione normale (m/s³)']
+    ylabel = etichette_y[index]
+    valori_y = [y for rows in points for x, y in rows]
+    ymin, ymax, yticks = assi_adatti(min(valori_y + [0]), max(valori_y))
+    X = lambda x: 92.16 + 426.24 * x / xmax
+    Y = lambda y: 270 - 226.8 * (y - ymin) / (ymax - ymin)
+    nota = '' if mode == 'time' and index else " Lo spazio è la lunghezza d'arco percorsa, non la coordinata orizzontale."
+    confronto = ('Confronto tra la brachistocrona, la catenaria con la sua stessa lunghezza (8/pi m) '
+                 'e la catenaria di tempo di discesa minimo, con la propria lunghezza, '
+                 'da A=(-1,0) m a B=(1,0) m; g=9.81 m/s^2')
+    parts = ['<?xml version="1.0" encoding="utf-8"?>', '<svg xmlns="http://www.w3.org/2000/svg" width="576pt" height="360pt" viewBox="0 0 576 360">',
+             f'<title>{title}</title>',
+             f'<desc>{title}. {confronto}; partenza da fermo, senza attrito. Ogni curva termina al primo arrivo in B.{nota}</desc>',
+             '<rect width="576" height="360" fill="white"/>', '<g font-family="DejaVu Sans, Arial, sans-serif" fill="black">', xml_text(305.28, 25.2, title, size=13.2)]
+    for x in xticks:
+        label = f'{x:.1f}' if mode == 'time' else f'{x:g}'
+        parts += [xml_line(X(x), 43.2, X(x), 270, extra='opacity=".22"'), xml_line(X(x), 270, X(x), 273.5, color='black'), xml_text(X(x), 285.36, label)]
+    for y in yticks:
+        parts += [xml_line(92.16, Y(y), 518.4, Y(y), extra='opacity=".22"'), xml_line(88.66, Y(y), 92.16, Y(y), color='black'), xml_text(85.16, Y(y) + 4.18, f'{y:g}'.replace('-', '−'), anchor='end')]
+    parts += [xml_line(92.16, Y(0), 518.4, Y(0), color='#777777'), '<rect x="92.16" y="43.2" width="426.24" height="226.8" fill="none" stroke="black" stroke-width=".8"/>']
+    for rows, color in zip(points, COLORI_CATENARIA):
+        assert all(43.2 - 1e-9 <= Y(y) <= 270 + 1e-9 and 92.16 - 1e-9 <= X(x) <= 518.4 for x, y in rows), title
+        d = 'M ' + ' L '.join(f'{X(x):.4f} {Y(y):.4f}' for x, y in rows)
+        parts.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2" stroke-linejoin="round"/>')
+    xlabel = 'Tempo (s)' if mode == 'time' else 'Spazio percorso s (m)'
+    parts += [xml_text(305.28, 300, xlabel), xml_text(33, 156.6, ylabel, extra='transform="rotate(-90 33 156.6)"')]
+    for x, label, color in [(94, 'Brachistocrona', COLORI_CATENARIA[0]), (247, 'Catenaria', COLORI_CATENARIA[1]),
+                            (361, 'Catenaria di tempo minimo', COLORI_CATENARIA[2])]:
+        parts += [xml_line(x, 323, x + 25, 323, color=color, width=2), xml_text(x + 33, 327, label, anchor='start')]
+    parts += [xml_text(288, 351, 'Brachistocrona e catenaria: lunghezza comune 8/π m', size=10), '</g></svg>']
+    svg = '\n'.join(parts) + '\n'
+    assert len(ET.fromstring(svg).findall('.//s:path', NS)) == 3
+    return svg
+
+
+def geometria_catenaria():
+    """Le tre traiettorie, con la stessa scala sui due assi."""
+    scala = 426 / 2.6
+    y0 = 67 + .17 * scala
+    X = lambda x: 288 + scala * x
+    Y = lambda y: y0 - scala * y
+    alto, basso = Y(.17), Y(-.95)
+    griglia = 'stroke="#b0b0b0" opacity=".22" />'
+
+    def testo(x, y, valore, ancora='middle', corpo=11):
+        return f'<text x="{x:.4f}" y="{y:.4f}" text-anchor="{ancora}" font-size="{corpo}">{valore}</text>'
+
+    def segmento(x1, y1, x2, y2, stile):
+        return f'<line x1="{x1:.4f}" y1="{y1:.4f}" x2="{x2:.4f}" y2="{y2:.4f}" {stile}'
+
+    titolo = 'Geometria delle traiettorie con la catenaria'
+    descrizione = ('Traiettorie da A=(-1, 0) a B=(1, 0): brachistocrona (blu), catenaria con la lunghezza '
+                   'della brachistocrona (viola), catenaria di tempo minimo (rosso). '
+                   'Parametro b=1/a, con a la scala della catenaria. Assi con la stessa scala.')
+    parti = [
+        "<?xml version='1.0' encoding='utf-8'?>",
+        '<svg xmlns="http://www.w3.org/2000/svg" width="576pt" height="360pt" viewBox="0 0 576 360">',
+        f'<title>{titolo}</title><desc>{descrizione}</desc>',
+        '<rect width="576" height="360" fill="white" />',
+        '<g font-family="DejaVu Sans, Arial, sans-serif" fill="#000">',
+        testo(288, 31, titolo, corpo=13.2),
+    ]
+    for x, etichetta, scarto, ancora in [(-1, '−1', -12, 'end'), (-.5, '−0.5', 0, 'middle'),
+                                         (0, '0', 0, 'middle'), (.5, '0.5', 0, 'middle'),
+                                         (1, '1', 12, 'start')]:
+        parti.append(segmento(X(x), basso, X(x), alto, griglia))
+        parti.append(testo(X(x) + scarto, y0 + 17, etichetta, ancora))
+    for y, etichetta in [(-.8, '−0.8'), (-.6, '−0.6'), (-.4, '−0.4'), (-.2, '−0.2'), (0, None)]:
+        parti.append(segmento(75, Y(y), 501, Y(y), griglia))
+        if etichetta:
+            parti.append(testo(70, Y(y) + 4, etichetta, 'end'))
+    parti.append(segmento(75, y0, 501, y0, 'stroke="black" />'))
+    parti.append(segmento(288, basso, 288, alto, 'stroke="black" />'))
+
+    cicloide = [(-1 + (a - math.sin(a)) / math.pi, -(1 - math.cos(a)) / math.pi)
+                for a in (2 * math.pi * i / 800 for i in range(801))]
+
+    def catenaria(b):
+        return [(x, (math.cosh(x * b) - math.cosh(b)) / b) for x in (-1 + 2 * i / 800 for i in range(801))]
+
+    for punti, colore in zip([cicloide, catenaria(B_CAT), catenaria(B_MIN)], COLORI_CATENARIA):
+        parti.append('<path d="M ' + ' L '.join(f'{X(x):.4f} {Y(y):.4f}' for x, y in punti)
+                     + f'" fill="none" stroke="{colore}" stroke-width="2" />')
+    parti += [
+        f'<circle cx="{X(-1):.4f}" cy="{y0:.4f}" r="3" />',
+        testo(X(-1), y0 - 12, 'A (−1, 0)'),
+        f'<circle cx="{X(1):.4f}" cy="{y0:.4f}" r="3" />',
+        testo(X(1), y0 - 12, 'B (1, 0)'),
+        testo(513, y0 + 4, 'X'),
+        testo(298, 71, 'Y', 'start'),
+    ]
+    for x, etichetta, colore in [(94, 'Brachistocrona', COLORI_CATENARIA[0]), (247, 'Catenaria', COLORI_CATENARIA[1]),
+                                 (361, 'Catenaria di tempo minimo', COLORI_CATENARIA[2])]:
+        parti.append(f'<line x1="{x}" y1="315" x2="{x + 25}" y2="315" stroke="{colore}" stroke-width="2" />')
+        parti.append(testo(x + 33, 319, etichetta, 'start'))
+    parti += [testo(288, 351, 'Brachistocrona e catenaria: lunghezza comune 8/π m', corpo=10), '</g></svg>']
+    return chr(10).join(parti)
+
+
+def grafici_catenaria(series):
+    yield PREFISSO_CATENARIA + 'geometria.svg', geometria_catenaria()
+    for mode, suffisso, contesto in [('time', 'tempo', 'nel tempo'),
+                                     ('space', 'spazio', 'nello spazio percorso')]:
+        titoli = TITOLI[mode] + [titolo + ' ' + contesto for titolo in COMUNI]
+        for index, (nome, titolo) in enumerate(zip(NOMI, titoli)):
+            if mode == 'space' and index == 0:
+                nome = 'tempo'
+            yield f'{PREFISSO_CATENARIA}{nome}-{suffisso}.svg', make_svg_catenaria(titolo, mode, index, series)
+
+
+def stampa_valori_catenaria(series):
+    for nome, b, rows in zip(['catenaria', 'catenaria di tempo minimo'], (B_CAT, B_MIN), series[1:]):
+        print(f'{nome}: b = {b:.15f}, a = {1 / b:.15f}, lunghezza {rows[-1][1][0]:.9f} m, '
+              f't = {rows[-1][0]:.9f} s')
+
+
 def main(argomenti):
     if argomenti not in ([], ['--verifica']):
         raise SystemExit('Uso: python scripts/genera_grafici.py [--verifica]')
     kappa = kappa_decimale()
     assert float(kappa) == K
     validate_math()
+    validate_catenaria()
     series = data_series()
     series_minimo = data_series(K_MIN, ALPHA_MIN)
+    series_catenaria = data_series_catenaria()
     diversi = 0
     totale = 0
-    for file, testo in grafici(series, series_minimo):
+    for file, testo in grafici(series, series_minimo, series_catenaria):
         totale += 1
         percorso = CARTELLA / file
         dati = testo.encode('utf-8')
@@ -715,6 +1010,7 @@ def main(argomenti):
             print('diverso:', file)
             diversi += 1
     stampa_valori(series, series_minimo, kappa)
+    stampa_valori_catenaria(series_catenaria)
     print(f'grafici: {totale}, diversi: {diversi}' if argomenti else f'grafici scritti: {totale}')
     return 1 if diversi else 0
 
