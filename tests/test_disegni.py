@@ -12,6 +12,8 @@ CURVE = ('cicloide', 'parabola', 'cerchio')
 CURVE_MINIMO = ('cicloide', 'parabola-minima', 'cerchio-minimo')
 # Prefisso dei file di telemetria delle curve di tempo minimo.
 MINIMO = 'tempo-minimo-'
+# Prefisso dei file della catenaria: li controlla test_telemetria_catenaria.py.
+CATENARIA = 'catenaria-'
 NOMI = {'velocita': 'v', 'accelerazione': 'at', 'accelerazione-normale': 'an',
         'strappo-tangenziale': 'js', 'strappo-vettoriale-tangenziale': 'jt',
         'strappo-normale': 'jn', 'derivata-accelerazione-normale': 'qn'}
@@ -126,7 +128,7 @@ class Geometria(unittest.TestCase):
 class Telemetria(unittest.TestCase):
     def test_punti_dei_grafici(self):
         file = sorted(p.name for p in CARTELLA.glob('*.svg')
-                      if p.name not in GEOMETRIE and not p.name.startswith(MINIMO))
+                      if p.name not in GEOMETRIE and not p.name.startswith((MINIMO, CATENARIA)))
         self.verifica(file, CURVE, '')
 
     def test_punti_dei_grafici_di_tempo_minimo(self):
