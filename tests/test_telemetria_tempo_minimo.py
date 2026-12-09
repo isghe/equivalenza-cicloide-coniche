@@ -211,7 +211,7 @@ class LeggiNelDocumento(unittest.TestCase):
     """Le formule scritte nelle tabelle, valutate, coincidono con i riferimenti."""
 
     def test_leggi_nel_tempo(self):
-        formule = formule_delle_tabelle('9.2.')
+        formule = formule_delle_tabelle('11.2.')
         for phi in (0.6, 1.4, 2.0, 2.7):
             x = -math.cos(phi)
             parabola = r.grandezze('parabola-minima', x)
@@ -230,7 +230,7 @@ class LeggiNelDocumento(unittest.TestCase):
                                            delta=1e-9 * max(1, abs(arco[nome])))
 
     def test_leggi_nello_spazio(self):
-        formule = formule_delle_tabelle('9.3.')
+        formule = formule_delle_tabelle('11.3.')
         for x in (-0.8, -0.3, 0.2, 0.7):
             parabola = r.grandezze('parabola-minima', x)
             ambiente = {'kappa': K, 'X': x, 'g': r.G, 'U': math.sqrt(1 - x * x), 'D': 1 + K * K * x * x}
@@ -253,7 +253,7 @@ class LeggiNelDocumento(unittest.TestCase):
         for nome in ('telemetria-tempo.md', 'telemetria-spazio.md'):
             corpo = (RADICE / nome).read_text(encoding='utf-8')
             titoli[nome] = set(re.findall(r'^#{3,6} (\d+(?:\.\d+)+)\.', corpo, re.M))
-        for titolo, nome in (('9.2.', 'telemetria-tempo.md'), ('9.3.', 'telemetria-spazio.md')):
+        for titolo, nome in (('11.2.', 'telemetria-tempo.md'), ('11.3.', 'telemetria-spazio.md')):
             for _, _, citata in formule_delle_tabelle(titolo):
                 with self.subTest(sezione=citata):
                     self.assertIn(citata, titoli[nome])
@@ -273,7 +273,7 @@ def estremi(curva):
 
 class Valori(unittest.TestCase):
     def test_forme_chiuse_nel_punto_piu_basso(self):
-        # Espressioni delle sezioni 7.3.4, 7.4.1.4, 7.4.2.4, 7.5.1.4 e 7.5.2.4 con i parametri minimi.
+        # Espressioni delle sezioni 9.3.4, 9.4.1.4, 9.4.2.4, 9.5.1.4 e 9.5.2.4 con i parametri minimi.
         g_ = r.G
         parabola = estremi('parabola-minima')
         arco = estremi('cerchio-minimo')
@@ -332,7 +332,7 @@ class NumeriDelDocumento(unittest.TestCase):
             K, 2 * r.lunghezza_relativa_parabola(K), r.tempo_parabola(K),
             A, RAGGIO, 2 * A / math.sin(A), r.tempo_cerchio(A),
         ]
-        confronta(self, numeri(sezione('9.1.')), attesi)
+        confronta(self, numeri(sezione('11.1.')), attesi)
 
     def test_tabella_dei_valori(self):
         brachistocrona = r.grandezze('cicloide', math.pi)
@@ -346,10 +346,10 @@ class NumeriDelDocumento(unittest.TestCase):
             if b[i] is not None:
                 attesi.append(b[i])
             attesi += [pari_p[i], minimo_p[i], pari_a[i], minimo_a[i]]
-        confronta(self, numeri(sezione('9.4.')), attesi)
+        confronta(self, numeri(sezione('11.4.')), attesi)
 
     def test_righe_della_tabella_nell_ordine(self):
-        etichette = [riga[0] for riga in righe_di_tabella(sezione('9.4.'))]
+        etichette = [riga[0] for riga in righe_di_tabella(sezione('11.4.'))]
         self.assertEqual(etichette, [
             'Velocità massima (m/s)', 'Accelerazione tangenziale massima (m/s²)',
             'Accelerazione normale massima (m/s²)', 'Strappo scalare minimo (m/s³)',
@@ -359,7 +359,7 @@ class NumeriDelDocumento(unittest.TestCase):
     def test_nessun_altro_numero_nel_documento(self):
         # Tutti i numeri con almeno cinque decimali stanno nelle due tabelle verificate sopra.
         complessivi = numeri(testo())
-        parziali = numeri(sezione('9.1.')) + numeri(sezione('9.4.'))
+        parziali = numeri(sezione('11.1.')) + numeri(sezione('11.4.'))
         self.assertEqual(complessivi, parziali)
 
     def test_g_non_e_ripetuto(self):
