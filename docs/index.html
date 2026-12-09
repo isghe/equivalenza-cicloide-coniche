@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brachistochrone, parabola and circle between two points</title>
+<title>Brachistochrone, parabola, circle and catenary between two points</title>
 <link rel="stylesheet" href="index.css">
 </head>
 <body>
-<h1>Same endpoints: brachistochrone, parabola, circle</h1>
+<h1>Same endpoints: brachistochrone, parabola, circle, catenary</h1>
 
 <p>Drag <b>A</b> and <b>B</b>, or select one and use the arrow keys (with Shift for larger steps).
 A bead starts at rest from the higher point and slides without friction under uniform gravity.
 The brachistochrone, the curve of fastest descent, is compared with a parabola (vertical axis,
-opening upwards) and a lower circular arc: those with exactly its length (solid lines), those with
-the shortest descent time in their own family, whatever their length (dashed lines), or both.</p>
+opening upwards), a lower circular arc and a catenary (the shape of a hanging chain): those with
+exactly its length (solid lines). The parabola and the arc with the shortest descent time in their own
+family, whatever their length, can be shown as well (dashed lines).</p>
 
 <noscript><p>This page needs JavaScript to draw the curves.</p></noscript>
 <div class="layout">
@@ -34,6 +35,7 @@ the shortest descent time in their own family, whatever their length (dashed lin
       <tr><th scope="row"><span class="swatch brachistochrone"></span>Brachistochrone</th><td id="time-brachistochrone"></td><td id="extra-brachistochrone"></td></tr>
       <tr class="equal"><th scope="row"><span class="swatch parabola"></span>Parabola</th><td id="time-parabola"></td><td id="extra-parabola"></td></tr>
       <tr class="equal"><th scope="row"><span class="swatch circle"></span>Circular arc</th><td id="time-circle"></td><td id="extra-circle"></td></tr>
+      <tr class="equal"><th scope="row"><span class="swatch catenary"></span>Catenary</th><td id="time-catenary"></td><td id="extra-catenary"></td></tr>
     </tbody>
   </table>
 
@@ -44,6 +46,7 @@ the shortest descent time in their own family, whatever their length (dashed lin
       <tr><th scope="row">Parabola coefficient &kappa;</th><td id="kappa"></td></tr>
       <tr><th scope="row">Arc half-angle &alpha;</th><td id="alpha"></td></tr>
       <tr><th scope="row">Arc radius</th><td id="radius"></td></tr>
+      <tr><th scope="row">Catenary scale a</th><td id="scale"></td></tr>
     </tbody>
   </table>
 
@@ -76,13 +79,15 @@ the shortest descent time in their own family, whatever their length (dashed lin
 </div>
 
 <p>&kappa; is defined by y&nbsp;=&nbsp;chord&nbsp;+&nbsp;(&kappa;/d)(x&nbsp;&minus;&nbsp;x<sub>A</sub>)(x&nbsp;&minus;&nbsp;x<sub>B</sub>),
-where &ldquo;chord&rdquo; is the height of the segment AB and d the horizontal distance.</p>
+where &ldquo;chord&rdquo; is the height of the segment AB and d the horizontal distance.
+The catenary is y&nbsp;=&nbsp;c&nbsp;+&nbsp;a&nbsp;cosh((x&nbsp;&minus;&nbsp;x<sub>0</sub>)/a): its scale a is the radius of
+curvature at its lowest point. It is not a conic.</p>
 
 <p>The <a href="https://github.com/isghe/equivalenza-cicloide-coniche">accompanying note</a> (in Italian)
-treats endpoints at the same height, where &kappa;&nbsp;&asymp;&nbsp;1.420240 and &alpha;&nbsp;&asymp;&nbsp;1.174617&nbsp;rad
-whatever the distance, and where the fastest ones have &kappa;&nbsp;&asymp;&nbsp;1.532367 and
+treats endpoints at the same height, where &kappa;&nbsp;&asymp;&nbsp;1.420240, &alpha;&nbsp;&asymp;&nbsp;1.174617&nbsp;rad
+and a/d&nbsp;&asymp;&nbsp;0.4056 whatever the distance, and where the fastest parabola and arc have &kappa;&nbsp;&asymp;&nbsp;1.532367 and
 &alpha;&nbsp;&asymp;&nbsp;1.243324&nbsp;rad. It also states the value of g used here. For endpoints at
-different heights it shows that the parabola and the arc of equal length exist and are unique; the
+different heights it shows that the parabola, the arc and the catenary of equal length exist and are unique; the
 values on this page are computed numerically. It also shows that, at any heights, exactly one arc up to
 a semicircle is the fastest. The fastest parabola is found numerically: that its minimum is unique is
 not proven.</p>
