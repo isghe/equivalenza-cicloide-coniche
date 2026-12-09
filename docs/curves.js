@@ -14,7 +14,7 @@
   'use strict';
 
   const G = 9.81;
-  // Below this horizontal/drop ratio the three curves cannot be told apart from
+  // Below this horizontal/drop ratio the curves cannot be told apart from
   // the vertical segment, and solving for them loses precision.
   const VERTICAL_RATIO = 1e-3;
   const MIN_CHORD = 1e-9;
