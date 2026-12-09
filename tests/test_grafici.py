@@ -9,7 +9,7 @@ import genera_grafici as g
 
 class Grafici(unittest.TestCase):
     def test_file_aggiornati(self):
-        prodotti = dict(g.grafici(g.data_series()))
+        prodotti = dict(g.grafici(g.data_series(), g.data_series(g.K_MIN, g.ALPHA_MIN)))
         self.assertEqual(sorted(prodotti), sorted(p.name for p in g.CARTELLA.glob('*.svg')))
         for nome, testo in prodotti.items():
             salvato = (g.CARTELLA / nome).read_bytes().replace(b'\r\n', b'\n')

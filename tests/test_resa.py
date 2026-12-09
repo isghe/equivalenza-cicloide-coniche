@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parents[1]
-DOCUMENTI = ('README.md', 'telemetria-tempo.md', 'telemetria-spazio.md')
+DOCUMENTI = ('README.md', 'telemetria-tempo.md', 'telemetria-spazio.md',
+             'telemetria-tempo-minimo.md')
 
 
 class Resa(unittest.TestCase):
