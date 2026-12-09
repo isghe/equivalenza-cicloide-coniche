@@ -151,9 +151,31 @@ class Catenaria(unittest.TestCase):
                        r'\frac{\sinh s}s=\sqrt{\lambda(\mu)^2-\mu^2}',
                        r'L_k^2=(\mu d)^2+\left(2a\sinh\frac d{2a}\right)^2',
                        r'\xi=\frac d2+a\thinspace\mathrm{arsinh}\frac{\mu s}{\sinh s}',
-                       '0.4056', '1.2328', '0.3493', '1.1635', '2.80%', '1.86%', '0.79%'):
+                       '0.4056', '1.2328', '0.3493', '1.1635', '2.80%', '1.86%', '0.79%',
+                       r'\kappa/4\approx0.3551\thinspace d', r'0.0079\thinspace d',
+                       r'0.12\thinspace d'):
             with self.subTest(atteso=atteso):
                 self.assertIn(''.join(atteso.split()), sezione)
+
+
+class CatenariaEParabola(unittest.TestCase):
+    """Estremi alla stessa quota, in unità di d: la distanza fra catenaria e parabola."""
+
+    def test_distanza_massima(self):
+        s = r.bisezione(lambda t: math.sinh(t) / t - 4 / math.pi, 0.1, 3)
+        a = 1 / (2 * s)
+        parabola = lambda u: r.KAPPA * u * (u - 1)
+        catenaria = lambda u: a * math.cosh((u - 0.5) / a) - a * math.cosh(0.5 / a)
+        passi = 100000
+        distanze = [abs(parabola(i / passi) - catenaria(i / passi)) for i in range(passi // 2 + 1)]
+        massima = max(distanze)
+        posizione = distanze.index(massima) / passi
+        self.assertAlmostEqual(-parabola(0.5), 0.3551, delta=5e-5)
+        self.assertAlmostEqual(-catenaria(0.5), 0.3493, delta=5e-5)
+        self.assertAlmostEqual(massima, 0.0079, delta=5e-5)
+        self.assertAlmostEqual(posizione, 0.12, delta=5e-3)
+        # Al centro la distanza è minore del massimo.
+        self.assertLess(distanze[-1], massima)
 
 
 if __name__ == '__main__':

@@ -351,6 +351,8 @@ $\frac ad=\frac1{2s}\approx0.4056.$
 
 Come la parabola, e a differenza della circonferenza, la catenaria ammette ogni rapporto di lunghezza $\lambda=L/d>1$: per ciascuno c'è un solo arco. Anche $s$ è indipendente da $x_0$, da $h$ e da $d$. La freccia, cioè la distanza del vertice dalla corda AB, vale $a(\cosh s-1)\approx0.3493\thinspace d$.
 
+Con la lunghezza della brachistocrona la catenaria è molto vicina alla parabola della sezione 3.1, che ha freccia $\kappa/4\approx0.3551\thinspace d$. Un calcolo numerico mostra che la distanza verticale fra le due curve, con gli stessi estremi, è al massimo $0.0079\thinspace d$: la si raggiunge a circa $0.12\thinspace d$ dagli estremi, mentre al centro è minore.
+
 ### 7.2. Estremi a quote diverse
 
 Siano $A=(x_0,h)$ e $B=(x_0+d,h-\mu d)$ come nella sezione 6, e siano $u=x-x_0$, $w=y-h$. Indichiamo con $\xi$ l'ascissa $u$ del vertice. La catenaria per A è $w=a\cosh\frac{u-\xi}a-a\cosh\frac\xi a$, che per la formula di prostaferesi si scrive
