@@ -203,14 +203,16 @@ Le due curve appartengono alle famiglie della sezione 3.3, con i rapporti $\lamb
 
 La brachistocrona resta la più veloce fra tutte le curve con gli stessi estremi, in gravità uniforme, con partenza da fermo e senza attrito. L'ordine di arrivo non cambia: $t_c<t_{a,\min}<t_{p,\min}$.
 
-Le telemetrie e gli altri grafici restano riferiti al confronto a pari lunghezza: la geometria sopra è l'unica figura di questa nota che descrive queste due curve.
+La telemetria di queste due curve, con i relativi grafici, è sviluppata in [Telemetria analitica delle curve di tempo minimo](telemetria-tempo-minimo.md); le altre telemetrie e gli altri grafici restano riferiti al confronto a pari lunghezza.
 
 ## 5. Telemetria analitica
 
-Le leggi di spazio percorso, velocità, accelerazione e strappo per brachistocrona, parabola e arco di circonferenza sono sviluppate nei documenti:
+Le leggi di spazio percorso, velocità, accelerazione e strappo per brachistocrona, parabola e arco di circonferenza di pari lunghezza sono sviluppate nei documenti:
 
 - [Telemetria analitica nel tempo](telemetria-tempo.md).
 - [Telemetria analitica nello spazio percorso](telemetria-spazio.md).
+
+Quelle della parabola e dell'arco di tempo minimo della sezione 4.4, nel tempo e nello spazio percorso, sono nel documento [Telemetria analitica delle curve di tempo minimo](telemetria-tempo-minimo.md).
 
 Lo spazio percorso $s$ è la lunghezza d'arco misurata da A.
 
