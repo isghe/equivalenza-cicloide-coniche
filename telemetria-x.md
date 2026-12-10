@@ -106,7 +106,7 @@ Con $\theta=\theta(x)$ definito nella sezione 13.1, $\sin(\theta/2)=Q$ e $\cos(\
 
 Sono le leggi nello spazio percorso con $C(s)=\cos(\theta/2)$ e $Q(s)=\sin(\theta/2)$, cioè esprimono la stessa dipendenza tramite $\theta(x)$ invece di $s$.
 
-Vicino alla cuspide in A, con $\varepsilon=x+1$, da $\theta-\sin\theta\approx\theta^3/6$ si ha $\theta\approx(6\pi\varepsilon)^{1/3}$. Di conseguenza $s_c$ cresce come $\varepsilon^{2/3}$; $t_c$, $v$, $a_n$, $j_s$ e $j_\tau$ partono da zero e crescono come $\varepsilon^{1/3}$; $a_\tau$, $j_n$ e $q_n$ tendono invece ai limiti finiti $g$, $g\sqrt{\pi g}$ e $g\sqrt{\pi g}/2$. In B, per simmetria, valgono gli stessi andamenti in $1-x$, con $a_\tau\to-g$, $j_n\to-g\sqrt{\pi g}$ e $q_n\to-g\sqrt{\pi g}/2$. Tutte le funzioni sono continue in $x$, ma quelle che partono da zero hanno tangente verticale agli estremi, e i valori in $x=\pm1$ vanno intesi come limiti dall'interno.
+Vicino alla cuspide in A, con $\varepsilon=x+1$, da $\theta-\sin\theta\approx\theta^3/6$ si ha $\theta\approx(6\pi\varepsilon)^{1/3}$. Di conseguenza $s_c$ cresce come $\varepsilon^{2/3}$; $t_c$, $v$, $a_n$, $j_s$ e $j_\tau$ partono da zero e crescono in modulo come $\varepsilon^{1/3}$ (i due strappi sono negativi); $a_\tau$, $j_n$ e $q_n$ tendono invece ai limiti finiti $g$, $g\sqrt{\pi g}$ e $g\sqrt{\pi g}/2$. In B, per simmetria, valgono gli stessi andamenti in $1-x$, con $a_\tau\to-g$, $j_n\to-g\sqrt{\pi g}$ e $q_n\to-g\sqrt{\pi g}/2$. Tutte le funzioni sono continue in $x$, ma quelle che partono da zero hanno tangente verticale agli estremi, e i valori in $x=\pm1$ vanno intesi come limiti dall'interno.
 
 ### 13.6. Valori caratteristici
 
