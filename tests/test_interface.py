@@ -147,18 +147,21 @@ process.stdout.write(JSON.stringify(output));
 
 # The check boxes, show-<option>, in the order in which the curves are drawn.
 OPTIONS = ['brachistochrone', 'parabola', 'circle', 'catenary', 'fastest-parabola',
-           'fastest-circle']
+           'fastest-circle', 'fastest-catenary']
 EQUAL = OPTIONS[:4]  # ticked when the page opens
+FASTEST = OPTIONS[4:]
 
 STEPS = {
     'fastest parabola': ['check', 'show-fastest-parabola', True],
     'fastest too': ['check', 'show-fastest-circle', True],
+    'all': ['check', 'show-fastest-catenary', True],
     'no parabola': ['check', 'show-parabola', False],
     'no circle': ['check', 'show-circle', False],
     'no catenary': ['check', 'show-catenary', False],
     'fastest only': ['check', 'show-brachistochrone', False],
     'no fastest circle': ['check', 'show-fastest-circle', False],
-    'neither': ['check', 'show-fastest-parabola', False],
+    'fastest catenary only': ['check', 'show-fastest-parabola', False],
+    'neither': ['check', 'show-fastest-catenary', False],
     'brachistochrone again': ['check', 'show-brachistochrone', True],
     'parabola again': ['check', 'show-parabola', True],
     'circle again': ['check', 'show-circle', True],
@@ -167,7 +170,8 @@ STEPS = {
     'shift arrow': ['key', 1, 'ArrowDown', True],
     'drag B': ['drag', 1, [1, -0.11], [1.3, -0.7]],
     'fastest parabola, B lower': ['check', 'show-fastest-parabola', True],
-    'both, B lower': ['check', 'show-fastest-circle', True],
+    'two, B lower': ['check', 'show-fastest-circle', True],
+    'all, B lower': ['check', 'show-fastest-catenary', True],
     'drag A outside': ['drag', 0, [-1, 0], [-5, -5]],
     'reset': ['click', 'reset'],
     'near level': ['drag', 1, [1, 0], [1.2, 0.02]],
@@ -248,9 +252,8 @@ class Interface(unittest.TestCase):
             self.assertEqual(hidden['row-alpha'], 'circle' not in shown)
             self.assertEqual(hidden['row-radius'], 'circle' not in shown)
             self.assertEqual(hidden['row-scale'], 'catenary' not in shown)
-            self.assertEqual(hidden['fastest-table'],
-                             not {'fastest-parabola', 'fastest-circle'} & set(shown))
-            for family in ('parabola', 'circle'):
+            self.assertEqual(hidden['fastest-table'], not set(FASTEST) & set(shown))
+            for family in ('parabola', 'circle', 'catenary'):
                 off = 'fastest-' + family not in shown
                 self.assertEqual(hidden['fast-head-' + family], off)
                 for row in ('parameter', 'length', 'time', 'longer', 'slower', 'saved'):
@@ -271,26 +274,26 @@ class Interface(unittest.TestCase):
         # Each box shows or hides its own curve, and the rows of the tables that follow it.
         self.check_view('fastest parabola', *EQUAL, 'fastest-parabola')
         self.check_view('fastest too', *EQUAL, 'fastest-parabola', 'fastest-circle')
-        self.check_view('no parabola', 'brachistochrone', 'circle', 'catenary',
-                        'fastest-parabola', 'fastest-circle')
-        self.check_view('no circle', 'brachistochrone', 'catenary',
-                        'fastest-parabola', 'fastest-circle')
-        self.check_view('no catenary', 'brachistochrone', 'fastest-parabola', 'fastest-circle')
-        self.check_view('fastest only', 'fastest-parabola', 'fastest-circle')
-        self.check_view('no fastest circle', 'fastest-parabola')
+        self.check_view('all', *EQUAL, *FASTEST)
+        self.check_view('no parabola', 'brachistochrone', 'circle', 'catenary', *FASTEST)
+        self.check_view('no circle', 'brachistochrone', 'catenary', *FASTEST)
+        self.check_view('no catenary', 'brachistochrone', *FASTEST)
+        self.check_view('fastest only', *FASTEST)
+        self.check_view('no fastest circle', 'fastest-parabola', 'fastest-catenary')
+        self.check_view('fastest catenary only', 'fastest-catenary')
         self.check_view('neither')
         self.check_view('brachistochrone again', 'brachistochrone')
         self.check_view('parabola again', 'brachistochrone', 'parabola')
         self.check_view('circle again', 'brachistochrone', 'parabola', 'circle')
         self.check_view('equal again', *EQUAL)
-        self.check_view('both, B lower', *EQUAL, 'fastest-parabola', 'fastest-circle')
+        self.check_view('all, B lower', *EQUAL, *FASTEST)
 
     def test_drawn_curves(self):
         # Every path joins the two points and is as long as the table says. Its
         # shape is checked first, as the numbers alone do not tell what is drawn:
         # a move to the first point, then only lines.
         pair = r'-?\d+\.\d+ -?\d+\.\d+'
-        for name in ('start', 'fastest too', 'drag B', 'both, B lower', 'reset'):
+        for name in ('start', 'all', 'drag B', 'all, B lower', 'reset'):
             state = self.states[name]
             ends = sorted(tuple(numbers(t)[:2]) for t in state['handles'])
             for curve, data in state['paths'].items():
@@ -309,15 +312,17 @@ class Interface(unittest.TestCase):
                     self.assertAlmostEqual(drawn, length * 200, delta=0.5)
 
     def test_table_of_fastest_curves(self):
-        # The values of section 4.4 of the note.
-        text = self.states['fastest too']['text']
-        rows = {'parameter': ('1.532367', '1.243324'), 'longer': ('+2.93%', '+3.13%'),
-                'slower': ('+3.48%', '+0.74%'), 'saved': ('0.13%', '0.17%'),
-                'time': ('1.1712', '1.1402'), 'length': ('2.6211', '2.6262')}
+        # The values of sections 4.4 and 7.4 of the note.
+        text = self.states['all']['text']
+        rows = {'parameter': ('1.532367', '1.243324', '0.7618'),
+                'longer': ('+2.93%', '+3.13%', '+3.12%'),
+                'slower': ('+3.48%', '+0.74%', '+2.64%'), 'saved': ('0.13%', '0.17%', '0.15%'),
+                'time': ('1.1712', '1.1402', '1.1617'), 'length': ('2.6211', '2.6262', '2.6259')}
         for row, expected in rows.items():
             with self.subTest(row=row):
-                self.assertEqual((text[f'fast-{row}-parabola'], text[f'fast-{row}-circle']),
-                                 expected)
+                self.assertEqual(
+                    tuple(text[f'fast-{row}-{n}'] for n in ('parabola', 'circle', 'catenary')),
+                    expected)
 
     def test_moving_the_points(self):
         point = lambda state, name: self.states[state]['text']['point-' + name]

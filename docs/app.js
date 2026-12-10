@@ -13,7 +13,9 @@
   const LEVEL_SNAP = 0.025; // dragging this close to level makes A and B level
   const SAMPLES = 240;
   const NAMES = ['brachistochrone', 'parabola', 'circle', 'catenary'];
-  const FAMILIES = ['parabola', 'circle'];
+  const FAMILIES = ['parabola', 'circle', 'catenary'];
+  // The parameter of each family: its name in the results and the decimals shown.
+  const PARAMETERS = { parabola: ['kappa', 6], circle: ['alpha', 6], catenary: ['scale', 4] };
   // One check box per curve: show-<name>, or show-fastest-<family>.
   const OPTIONS = [...NAMES, ...FAMILIES.map((name) => `fastest-${name}`)];
   const FASTEST_ROWS = ['parameter', 'length', 'time', 'longer', 'slower', 'saved'];
@@ -174,9 +176,9 @@
       for (const row of FASTEST_ROWS) hide(`fast-${row}-${name}`, !on);
       const curve = drawn && on ? result.fastest[name] : null;
       fastestPaths[name].setAttribute('d', curve ? pathData(curve) : '');
-      const parameter = name === 'parabola' ? curve?.kappa : curve?.alpha;
+      const [key, digits] = PARAMETERS[name];
       const ratio = (value, reference) => (value / reference - 1) * 100;
-      show(`fast-parameter-${name}`, curve && full ? number(parameter, 6) : '–');
+      show(`fast-parameter-${name}`, curve && full ? number(curve[key], digits) : '–');
       show(`fast-length-${name}`, curve ? number(curve.length, 4) : '–');
       show(`fast-time-${name}`, curve ? number(curve.time, 4) : '–');
       show(`fast-longer-${name}`, curve ? signedPercent(ratio(curve.length, result.length)) : '–');
