@@ -5,7 +5,8 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parents[1]
 DOCUMENTI = ('README.md', 'telemetria-tempo.md', 'telemetria-spazio.md',
-             'telemetria-tempo-minimo.md')
+             'telemetria-tempo-minimo.md', 'telemetria-catenaria.md',
+             'telemetria-x.md')
 
 
 def ancora(titolo):

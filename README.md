@@ -43,6 +43,7 @@ Per tutti i valori numerici e i grafici si adotta $g=9.81\thinspace\mathrm{m/s^2
   - [7.1. Estremi alla stessa quota](#71-estremi-alla-stessa-quota)
   - [7.2. Estremi a quote diverse](#72-estremi-a-quote-diverse)
   - [7.3. Tempo di discesa](#73-tempo-di-discesa)
+  - [7.4. Catenaria di tempo minimo](#74-catenaria-di-tempo-minimo)
 - [8. Stato della questione](#8-stato-della-questione)
 - [Grafici, test e licenze](#grafici-test-e-licenze)
 
@@ -213,6 +214,10 @@ Le leggi di spazio percorso, velocità, accelerazione e strappo per brachistocro
 - [Telemetria analitica nello spazio percorso](telemetria-spazio.md).
 
 Quelle della parabola e dell'arco di tempo minimo della sezione 4.4, nel tempo e nello spazio percorso, sono nel documento [Telemetria analitica delle curve di tempo minimo](telemetria-tempo-minimo.md).
+
+Quelle della catenaria con la lunghezza della brachistocrona (sezione 7) e della catenaria di tempo minimo (sezione 7.4) sono nel documento [Telemetria analitica della catenaria](telemetria-catenaria.md).
+
+Le stesse grandezze in funzione della coordinata orizzontale $x$, per le curve di pari lunghezza (catenaria compresa) e per la parabola e l'arco di tempo minimo, sono nel documento [Telemetria analitica in funzione della coordinata orizzontale](telemetria-x.md).
 
 Lo spazio percorso $s$ è la lunghezza d'arco misurata da A.
 
@@ -389,7 +394,24 @@ $t_k=\sqrt{\frac ag}\int_0^{\psi_B}\frac{\cosh\left(\frac\xi a\cos\psi\right)\th
 
 Per $\mu=0$ si ha $\xi=d/2$ e $\psi_B=\pi$. Con le coordinate in metri della sezione 4.3 ($d=2$, $a\approx0.8112\thinspace\mathrm{m}$) il tempo è $t_k\approx1.1635\thinspace\mathrm{s}$: il 2.80% in più della brachistocrona, l'1.86% in più dell'arco di circonferenza e lo 0.79% in meno della parabola. Per estremi alla stessa quota l'ordine di arrivo è quindi $t_c<t_a<t_k<t_p$.
 
-Per quote diverse la [pagina interattiva](https://isghe.github.io/equivalenza-cicloide-coniche/) calcola numericamente questo integrale. La catenaria non è stata inserita nelle telemetrie né nei grafici, e non se ne è cercata la versione di tempo minimo.
+Per quote diverse la [pagina interattiva](https://isghe.github.io/equivalenza-cicloide-coniche/) calcola numericamente questo integrale; non mostra la catenaria di tempo minimo. La telemetria della catenaria è sviluppata nel documento [Telemetria analitica della catenaria](telemetria-catenaria.md).
+
+### 7.4. Catenaria di tempo minimo
+
+Come nella sezione 4.4, si cerca nella famiglia della sezione 7.1, con estremi alla stessa quota, la catenaria più veloce, senza imporre la lunghezza della brachistocrona. Con $d=2$ e $s=d/(2a)=1/a$ il tempo di discesa della sezione 7.3 diventa
+
+$t_k(s)=\frac1{\sqrt{gs}}\int_0^\pi\frac{\cosh(s\cos\psi)\thinspace d\psi}{\sqrt{\mathrm S\left(s\sin^2\frac\psi2\right)\mathrm S\left(s\cos^2\frac\psi2\right)}}.$
+
+Annullando la derivata di $\ln t_k$ rispetto a $s$ si ottiene:
+
+| Curva | Parametro | $\lambda=L/d$ | Tempo (s) |
+|---|---|---|---|
+| Catenaria di pari lunghezza | $s\approx1.2328$ | 1.2732 | 1.1635 |
+| Catenaria di tempo minimo | $s_{\min}\approx1.3127$ | 1.3130 | 1.1617 |
+
+I tempi sono in secondi, con le stesse coordinate in metri della sezione 4.3. La catenaria di tempo minimo ha $a_{\min}\approx0.7618\thinspace\mathrm{m}$ ed è più lunga del 3.12% della brachistocrona; rispetto alla catenaria di pari lunghezza guadagna lo 0.15% di tempo, mentre resta più lenta della brachistocrona del 2.64%. Fra le tre famiglie l'ordine di arrivo è $t_c<t_{a,\min}<t_{k,\min}<t_{p,\min}$, con $t_{a,\min}$ e $t_{p,\min}$ della sezione 4.4.
+
+Il minimo è stato cercato numericamente e la sua unicità non è dimostrata. Su 2001 punti con $s$ in progressione geometrica fra 0.05 e 40, la derivata di $\ln t_k$ cambia segno una sola volta, da negativa a positiva: il tempo diminuisce prima del minimo e cresce dopo. Non si escludono altri estremi fra due punti della griglia o fuori da questo intervallo.
 
 ## 8. Stato della questione
 
@@ -407,7 +429,7 @@ python scripts/genera_grafici.py              # riscrive i grafici
 python -m unittest discover tests             # esegue i test
 ```
 
-La [pagina interattiva](https://isghe.github.io/equivalenza-cicloide-coniche/), in inglese, permette di spostare A e B, anche a quote diverse, e ridisegna le quattro curve di pari lunghezza (brachistocrona, parabola, arco di circonferenza e catenaria) con i relativi tempi di discesa; a richiesta mostra anche la parabola e l'arco di circonferenza di tempo minimo. Si apre nel browser anche dalla copia locale del progetto, con [docs/index.html](docs/index.html). Per quote diverse le curve di pari lunghezza sono quelle della sezione 6 (per la catenaria, della sezione 7.2) e i valori sono calcolati numericamente; per l'arco di tempo minimo si veda la sezione 6.6, mentre la parabola di tempo minimo a quote diverse non è trattata in questa nota.
+La [pagina interattiva](https://isghe.github.io/equivalenza-cicloide-coniche/), in inglese, permette di spostare A e B, anche a quote diverse, e ridisegna le quattro curve di pari lunghezza (brachistocrona, parabola, arco di circonferenza e catenaria) con i relativi tempi di discesa; a richiesta mostra anche la parabola e l'arco di circonferenza di tempo minimo. Una casella per ciascuna delle sei curve permette di mostrarla o nasconderla, insieme alle sue righe nelle tabelle; fa eccezione la riga del tempo della brachistocrona, che resta sempre come riferimento delle percentuali. Si apre nel browser anche dalla copia locale del progetto, con [docs/index.html](docs/index.html). Per quote diverse le curve di pari lunghezza sono quelle della sezione 6 (per la catenaria, della sezione 7.2) e i valori sono calcolati numericamente; per l'arco di tempo minimo si veda la sezione 6.6, mentre la parabola di tempo minimo a quote diverse non è trattata in questa nota.
 
 © 2026 Isidoro Ghezzi.
 

@@ -14,14 +14,20 @@ A bead starts at rest from the higher point and slides without friction under un
 The brachistochrone, the curve of fastest descent, is compared with a parabola (vertical axis,
 opening upwards), a lower circular arc and a catenary (the shape of a hanging chain): those with
 exactly its length (solid lines). The parabola and the arc with the shortest descent time in their own
-family, whatever their length, can be shown as well (dashed lines).</p>
+family, whatever their length, can be shown as well (dashed lines). Tick the boxes to choose the curves
+that are drawn; their rows in the tables follow, except the descent time of the brachistochrone, which
+stays as the reference of the percentages.</p>
 
 <noscript><p>This page needs JavaScript to draw the curves.</p></noscript>
 <div class="layout">
 <div class="drawing">
 <p class="choices">
-<label><input type="checkbox" id="show-equal" autocomplete="off" checked> Same length as the brachistochrone</label>
-<label><input type="checkbox" id="show-fastest" autocomplete="off"> Fastest of each family</label>
+<label><input type="checkbox" id="show-brachistochrone" autocomplete="off" checked><span class="swatch brachistochrone"></span>Brachistochrone</label>
+<label><input type="checkbox" id="show-parabola" autocomplete="off" checked><span class="swatch parabola"></span>Parabola</label>
+<label><input type="checkbox" id="show-circle" autocomplete="off" checked><span class="swatch circle"></span>Circular arc</label>
+<label><input type="checkbox" id="show-catenary" autocomplete="off" checked><span class="swatch catenary"></span>Catenary</label>
+<label><input type="checkbox" id="show-fastest-parabola" autocomplete="off"><span class="swatch dashed parabola"></span>Fastest parabola</label>
+<label><input type="checkbox" id="show-fastest-circle" autocomplete="off"><span class="swatch dashed circle"></span>Fastest arc</label>
 </p>
 <svg id="plot" aria-label="The curves between points A and B"></svg>
 <p id="message" role="status"></p>
@@ -32,28 +38,28 @@ family, whatever their length, can be shown as well (dashed lines).</p>
   <table>
     <caption>Descent time</caption>
     <tbody>
-      <tr><th scope="row"><span class="swatch brachistochrone"></span>Brachistochrone</th><td id="time-brachistochrone"></td><td id="extra-brachistochrone"></td></tr>
-      <tr class="equal"><th scope="row"><span class="swatch parabola"></span>Parabola</th><td id="time-parabola"></td><td id="extra-parabola"></td></tr>
-      <tr class="equal"><th scope="row"><span class="swatch circle"></span>Circular arc</th><td id="time-circle"></td><td id="extra-circle"></td></tr>
-      <tr class="equal"><th scope="row"><span class="swatch catenary"></span>Catenary</th><td id="time-catenary"></td><td id="extra-catenary"></td></tr>
+      <tr id="row-time-brachistochrone"><th scope="row"><span class="swatch brachistochrone"></span>Brachistochrone</th><td id="time-brachistochrone"></td><td id="extra-brachistochrone"></td></tr>
+      <tr id="row-time-parabola"><th scope="row"><span class="swatch parabola"></span>Parabola</th><td id="time-parabola"></td><td id="extra-parabola"></td></tr>
+      <tr id="row-time-circle"><th scope="row"><span class="swatch circle"></span>Circular arc</th><td id="time-circle"></td><td id="extra-circle"></td></tr>
+      <tr id="row-time-catenary"><th scope="row"><span class="swatch catenary"></span>Catenary</th><td id="time-catenary"></td><td id="extra-catenary"></td></tr>
     </tbody>
   </table>
 
-  <table class="equal">
+  <table id="equal-table">
     <caption>Curves of equal length</caption>
     <tbody>
       <tr><th scope="row">Common length</th><td id="length"></td></tr>
-      <tr><th scope="row">Parabola coefficient &kappa;</th><td id="kappa"></td></tr>
-      <tr><th scope="row">Arc half-angle &alpha;</th><td id="alpha"></td></tr>
-      <tr><th scope="row">Arc radius</th><td id="radius"></td></tr>
-      <tr><th scope="row">Catenary scale a</th><td id="scale"></td></tr>
+      <tr id="row-kappa"><th scope="row">Parabola coefficient &kappa;</th><td id="kappa"></td></tr>
+      <tr id="row-alpha"><th scope="row">Arc half-angle &alpha;</th><td id="alpha"></td></tr>
+      <tr id="row-radius"><th scope="row">Arc radius</th><td id="radius"></td></tr>
+      <tr id="row-scale"><th scope="row">Catenary scale a</th><td id="scale"></td></tr>
     </tbody>
   </table>
 
   <table id="fastest-table" hidden>
     <caption>Fastest curves</caption>
     <thead>
-      <tr><td></td><th scope="col"><span class="swatch dashed parabola"></span>Parabola</th><th scope="col"><span class="swatch dashed circle"></span>Arc</th></tr>
+      <tr><td></td><th scope="col" id="fast-head-parabola"><span class="swatch dashed parabola"></span>Parabola</th><th scope="col" id="fast-head-circle"><span class="swatch dashed circle"></span>Arc</th></tr>
     </thead>
     <tbody>
       <tr><th scope="row">&kappa; or &alpha; (rad)</th><td id="fast-parameter-parabola"></td><td id="fast-parameter-circle"></td></tr>
