@@ -394,7 +394,7 @@ $t_k=\sqrt{\frac ag}\int_0^{\psi_B}\frac{\cosh\left(\frac\xi a\cos\psi\right)\th
 
 Per $\mu=0$ si ha $\xi=d/2$ e $\psi_B=\pi$. Con le coordinate in metri della sezione 4.3 ($d=2$, $a\approx0.8112\thinspace\mathrm{m}$) il tempo è $t_k\approx1.1635\thinspace\mathrm{s}$: il 2.80% in più della brachistocrona, l'1.86% in più dell'arco di circonferenza e lo 0.79% in meno della parabola. Per estremi alla stessa quota l'ordine di arrivo è quindi $t_c<t_a<t_k<t_p$.
 
-Per quote diverse la [pagina interattiva](https://isghe.github.io/equivalenza-cicloide-coniche/) calcola numericamente questo integrale; non mostra la catenaria di tempo minimo. La telemetria della catenaria è sviluppata nel documento [Telemetria analitica della catenaria](telemetria-catenaria.md).
+Per quote diverse la [pagina interattiva](https://isghe.github.io/equivalenza-cicloide-coniche/) calcola numericamente questo integrale; a richiesta mostra anche la catenaria di tempo minimo (sezione 7.4). La telemetria della catenaria è sviluppata nel documento [Telemetria analitica della catenaria](telemetria-catenaria.md).
 
 ### 7.4. Catenaria di tempo minimo
 
@@ -429,7 +429,7 @@ python scripts/genera_grafici.py              # riscrive i grafici
 python -m unittest discover tests             # esegue i test
 ```
 
-La [pagina interattiva](https://isghe.github.io/equivalenza-cicloide-coniche/), in inglese, permette di spostare A e B, anche a quote diverse, e ridisegna le quattro curve di pari lunghezza (brachistocrona, parabola, arco di circonferenza e catenaria) con i relativi tempi di discesa; a richiesta mostra anche la parabola e l'arco di circonferenza di tempo minimo. Una casella per ciascuna delle sei curve permette di mostrarla o nasconderla, insieme alle sue righe nelle tabelle; fa eccezione la riga del tempo della brachistocrona, che resta sempre come riferimento delle percentuali. Si apre nel browser anche dalla copia locale del progetto, con [docs/index.html](docs/index.html). Per quote diverse le curve di pari lunghezza sono quelle della sezione 6 (per la catenaria, della sezione 7.2) e i valori sono calcolati numericamente; per l'arco di tempo minimo si veda la sezione 6.6, mentre la parabola di tempo minimo a quote diverse non è trattata in questa nota.
+La [pagina interattiva](https://isghe.github.io/equivalenza-cicloide-coniche/), in inglese, permette di spostare A e B, anche a quote diverse, e ridisegna le quattro curve di pari lunghezza (brachistocrona, parabola, arco di circonferenza e catenaria) con i relativi tempi di discesa; a richiesta mostra anche la parabola, l'arco di circonferenza e la catenaria di tempo minimo. Una casella per ciascuna delle sette curve permette di mostrarla o nasconderla, insieme alle sue righe nelle tabelle; fa eccezione la riga del tempo della brachistocrona, che resta sempre come riferimento delle percentuali. Si apre nel browser anche dalla copia locale del progetto, con [docs/index.html](docs/index.html). Per quote diverse le curve di pari lunghezza sono quelle della sezione 6 (per la catenaria, della sezione 7.2) e i valori sono calcolati numericamente; per l'arco di tempo minimo si veda la sezione 6.6, mentre la parabola e la catenaria di tempo minimo a quote diverse non sono trattate in questa nota.
 
 © 2026 Isidoro Ghezzi.
 

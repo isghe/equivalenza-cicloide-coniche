@@ -13,8 +13,8 @@
 A bead starts at rest from the higher point and slides without friction under uniform gravity.
 The brachistochrone, the curve of fastest descent, is compared with a parabola (vertical axis,
 opening upwards), a lower circular arc and a catenary (the shape of a hanging chain): those with
-exactly its length (solid lines). The parabola and the arc with the shortest descent time in their own
-family, whatever their length, can be shown as well (dashed lines). Tick the boxes to choose the curves
+exactly its length (solid lines). The parabola, the arc and the catenary with the shortest descent time
+in their own family, whatever their length, can be shown as well (dashed lines). Tick the boxes to choose the curves
 that are drawn; their rows in the tables follow, except the descent time of the brachistochrone, which
 stays as the reference of the percentages.</p>
 
@@ -28,6 +28,7 @@ stays as the reference of the percentages.</p>
 <label><input type="checkbox" id="show-catenary" autocomplete="off" checked><span class="swatch catenary"></span>Catenary</label>
 <label><input type="checkbox" id="show-fastest-parabola" autocomplete="off"><span class="swatch dashed parabola"></span>Fastest parabola</label>
 <label><input type="checkbox" id="show-fastest-circle" autocomplete="off"><span class="swatch dashed circle"></span>Fastest arc</label>
+<label><input type="checkbox" id="show-fastest-catenary" autocomplete="off"><span class="swatch dashed catenary"></span>Fastest catenary</label>
 </p>
 <svg id="plot" aria-label="The curves between points A and B"></svg>
 <p id="message" role="status"></p>
@@ -59,15 +60,15 @@ stays as the reference of the percentages.</p>
   <table id="fastest-table" hidden>
     <caption>Fastest curves</caption>
     <thead>
-      <tr><td></td><th scope="col" id="fast-head-parabola"><span class="swatch dashed parabola"></span>Parabola</th><th scope="col" id="fast-head-circle"><span class="swatch dashed circle"></span>Arc</th></tr>
+      <tr><td></td><th scope="col" id="fast-head-parabola"><span class="swatch dashed parabola"></span>Parabola</th><th scope="col" id="fast-head-circle"><span class="swatch dashed circle"></span>Arc</th><th scope="col" id="fast-head-catenary"><span class="swatch dashed catenary"></span>Catenary</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row">&kappa; or &alpha; (rad)</th><td id="fast-parameter-parabola"></td><td id="fast-parameter-circle"></td></tr>
-      <tr><th scope="row">Length (m)</th><td id="fast-length-parabola"></td><td id="fast-length-circle"></td></tr>
-      <tr><th scope="row">Descent time (s)</th><td id="fast-time-parabola"></td><td id="fast-time-circle"></td></tr>
-      <tr><th scope="row">Length vs. brachistochrone</th><td id="fast-longer-parabola"></td><td id="fast-longer-circle"></td></tr>
-      <tr><th scope="row">Time vs. brachistochrone</th><td id="fast-slower-parabola"></td><td id="fast-slower-circle"></td></tr>
-      <tr><th scope="row">Time saved on equal length</th><td id="fast-saved-parabola"></td><td id="fast-saved-circle"></td></tr>
+      <tr><th scope="row">&kappa;, &alpha; (rad) or a (m)</th><td id="fast-parameter-parabola"></td><td id="fast-parameter-circle"></td><td id="fast-parameter-catenary"></td></tr>
+      <tr><th scope="row">Length (m)</th><td id="fast-length-parabola"></td><td id="fast-length-circle"></td><td id="fast-length-catenary"></td></tr>
+      <tr><th scope="row">Descent time (s)</th><td id="fast-time-parabola"></td><td id="fast-time-circle"></td><td id="fast-time-catenary"></td></tr>
+      <tr><th scope="row">Length vs. brachistochrone</th><td id="fast-longer-parabola"></td><td id="fast-longer-circle"></td><td id="fast-longer-catenary"></td></tr>
+      <tr><th scope="row">Time vs. brachistochrone</th><td id="fast-slower-parabola"></td><td id="fast-slower-circle"></td><td id="fast-slower-catenary"></td></tr>
+      <tr><th scope="row">Time saved on equal length</th><td id="fast-saved-parabola"></td><td id="fast-saved-circle"></td><td id="fast-saved-catenary"></td></tr>
     </tbody>
   </table>
 
@@ -91,12 +92,12 @@ curvature at its lowest point. It is not a conic.</p>
 
 <p>The <a href="https://github.com/isghe/equivalenza-cicloide-coniche">accompanying note</a> (in Italian)
 treats endpoints at the same height, where &kappa;&nbsp;&asymp;&nbsp;1.420240, &alpha;&nbsp;&asymp;&nbsp;1.174617&nbsp;rad
-and a/d&nbsp;&asymp;&nbsp;0.4056 whatever the distance, and where the fastest parabola and arc have &kappa;&nbsp;&asymp;&nbsp;1.532367 and
-&alpha;&nbsp;&asymp;&nbsp;1.243324&nbsp;rad. It also states the value of g used here. For endpoints at
+and a/d&nbsp;&asymp;&nbsp;0.4056 whatever the distance, and where the fastest curves have &kappa;&nbsp;&asymp;&nbsp;1.532367,
+&alpha;&nbsp;&asymp;&nbsp;1.243324&nbsp;rad and a/d&nbsp;&asymp;&nbsp;0.3809. It also states the value of g used here. For endpoints at
 different heights it shows that the parabola, the arc and the catenary of equal length exist and are unique; the
 values on this page are computed numerically. It also shows that, at any heights, exactly one arc up to
-a semicircle is the fastest. The fastest parabola is found numerically: that its minimum is unique is
-not proven.</p>
+a semicircle is the fastest. The fastest parabola and catenary are found numerically: that their minima
+are unique is not proven.</p>
 
 <footer>&copy; 2026 Isidoro Ghezzi. Text:
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT licence.</footer>

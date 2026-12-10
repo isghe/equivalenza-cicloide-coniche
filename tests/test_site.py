@@ -10,6 +10,7 @@ import unittest
 from pathlib import Path
 
 import riferimento
+import riferimento_catenaria
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'docs' / 'curves.js'
 NODE = shutil.which('node')
@@ -17,7 +18,7 @@ NAMES = ('brachistochrone', 'parabola', 'circle', 'catenary')
 SAMPLES = 4000
 
 RUNNER = """
-const { solve, parabola, circle } = require(process.argv[1]);
+const { solve, parabola, circle, catenary } = require(process.argv[1]);
 const { cases, samples } = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 const output = cases.map(([a, b]) => {
   const result = solve({ x: a[0], y: a[1] }, { x: b[0], y: b[1] }, { fastest: true });
@@ -27,6 +28,7 @@ const output = cases.map(([a, b]) => {
     result.neighbours = {
       parabola: [0.999, 1.001].map((f) => parabola(run, drop, f * fastest.parabola.kappa).time()),
       circle: [0.999, 1.001].map((f) => circle(run, drop, f * fastest.circle.alpha).time()),
+      catenary: [0.999, 1.001].map((f) => catenary(run, drop, f * fastest.catenary.scale).time()),
     };
   }
   for (const curve of [...Object.values(result.curves || {}), ...Object.values(result.fastest || {})]) {
@@ -114,6 +116,23 @@ def circle_slope(alpha, mu):
     return riferimento.simpson(integrand, 0, 1)
 
 
+def catenary_time(s, run, drop):
+    """Time of the catenary of scale run / (2 s)."""
+    a = run / (2 * s)
+    x0 = run / 2 + a * math.asinh(drop / (2 * a * math.sinh(s)))
+
+    def integrand(v):
+        x = run * max(v, 1e-6) ** 2
+        depth = 2 * a * math.sinh(x / (2 * a)) * math.sinh((2 * x0 - x) / (2 * a))
+        return math.cosh((x - x0) / a) * math.sqrt(x / depth)
+    return math.sqrt(2 * run / riferimento.G) * riferimento.simpson(integrand, 0, 1)
+
+
+def catenary_slope(s, mu):
+    """Derivative of catenary_time with respect to s, by a central difference."""
+    return (catenary_time(s + 1e-5, 1, mu) - catenary_time(s - 1e-5, 1, mu)) / 2e-5
+
+
 @unittest.skipUnless(NODE, 'Node.js is not installed')
 class Site(unittest.TestCase):
     def test_level_endpoints_match_the_note(self):
@@ -163,9 +182,19 @@ class Site(unittest.TestCase):
                     self.assertAlmostEqual(curve[key], parameter, delta=1e-6)
                     self.assertAlmostEqual(curve['time'], time(parameter) * scale, delta=1e-9)
 
+    def test_fastest_level_catenary_matches_the_note(self):
+        b = riferimento_catenaria.B_MIN  # 1 / scale when the distance is 2
+        for (start, end), result in zip(LEVEL, solve(LEVEL)):
+            d = end[0] - start[0]
+            with self.subTest(a=start, b=end):
+                curve = result['fastest']['catenary']
+                self.assertAlmostEqual(d / (2 * curve['scale']), b, delta=1e-6)
+                self.assertAlmostEqual(curve['time'], riferimento_catenaria.tempo(b)
+                                       * math.sqrt(d / 2), delta=1e-9)
+
     def test_fastest_curves_are_minima(self):
         for (a, b), result in zip(LEVEL + GENERAL, solve(LEVEL + GENERAL)):
-            for name in ('parabola', 'circle'):
+            for name in ('parabola', 'circle', 'catenary'):
                 with self.subTest(a=a, b=b, curve=name):
                     time = result['fastest'][name]['time']
                     self.assertLess(time, min(result['neighbours'][name]))
@@ -183,6 +212,11 @@ class Site(unittest.TestCase):
                     found = result['fastest'][name][key]
                     exact = riferimento.bisezione(lambda p: slope(p, mu), 0.9 * found, 1.1 * found)
                     self.assertAlmostEqual(found, exact, delta=tolerance)
+            with self.subTest(a=a, b=b, curve='catenary'):
+                found = (b[0] - a[0]) / (2 * result['fastest']['catenary']['scale'])
+                exact = riferimento.bisezione(lambda s: catenary_slope(s, mu),
+                                              0.9 * found, 1.1 * found)
+                self.assertAlmostEqual(found, exact, delta=1e-5)
 
     def test_times_from_independent_integrals(self):
         cases = [(a, b) for a, b in GENERAL if abs(b[1] - a[1]) > 0.2 * abs(b[0] - a[0])]
@@ -201,6 +235,9 @@ class Site(unittest.TestCase):
                 alpha = riferimento.bisezione(
                     lambda x: x / math.sin(x) - curves['circle']['length'] / chord, 0, math.pi / 2)
                 expected.append(('circle', curves['circle'], circle_time(alpha, run, drop)))
+                ratio = math.sqrt(curves['catenary']['length'] ** 2 - drop ** 2) / run
+                s = riferimento.bisezione(lambda z: math.sinh(z) / z - ratio, 1e-6, 20)
+                expected.append(('catenary', curves['catenary'], catenary_time(s, run, drop)))
             for name, curve, time in expected:
                 with self.subTest(a=a, b=b, curve=name):
                     self.assertAlmostEqual(curve['time'] / time, 1, delta=1e-8)

@@ -1,7 +1,6 @@
 /* Brachistochrone, parabola, lower circular arc and catenary between two points:
  * the parabola, the arc and the catenary with the length of the brachistochrone
- * and, on request, the parabola and the arc with the shortest descent time in
- * their own family.
+ * and, on request, those with the shortest descent time in their own family.
  *
  * Coordinates are in metres, y pointing up. The bead starts at rest from the
  * higher point and slides without friction.
@@ -128,6 +127,20 @@
     return z < 1e-4 ? 1 + (z * z) / 6 : Math.sinh(z) / z;
   }
 
+  // d ln(sinhc(z)) / dz = coth(z) - 1 / z for z >= 0, by series where the
+  // subtraction would cancel.
+  function sinhcLogSlope(z) {
+    if (z < 0.1) return (z / 3) * (1 - ((z * z) / 15) * (1 - (2 * z * z) / 21));
+    return 1 / Math.tanh(z) - 1 / z;
+  }
+
+  // Integrand of the time of the catenary, with q = x0 / a (see catenary()).
+  function catenaryIntegrand(q, psi) {
+    const lower = q * Math.sin(psi / 2) ** 2;
+    const upper = q * Math.cos(psi / 2) ** 2;
+    return Math.cosh(q * Math.cos(psi)) / Math.sqrt(sinhc(lower) * sinhc(upper));
+  }
+
   // Catenary through the origin and (run, -drop), with scale a (the radius of
   // curvature at its lowest point):
   // y = -2a sinh(x / 2a) sinh((2 x0 - x) / 2a),
@@ -140,15 +153,10 @@
 
     // x = 2 x0 sin^2(psi / 2) removes the singularities of the time integral, at
     // the start and, for level endpoints, at the arrival.
-    const integrand = (psi) => {
-      const lower = q * Math.sin(psi / 2) ** 2;
-      const upper = q * Math.cos(psi / 2) ** 2;
-      return Math.cosh(q * Math.cos(psi)) / Math.sqrt(sinhc(lower) * sinhc(upper));
-    };
     return {
       scale: a,
       length: () => Math.hypot(drop, 2 * a * Math.sinh(half)),
-      time: () => Math.sqrt(a / G) * simpson(integrand, 0, psiEnd),
+      time: () => Math.sqrt(a / G) * simpson((psi) => catenaryIntegrand(q, psi), 0, psiEnd),
       point: (w) => {
         const psi = w * psiEnd;
         const lower = q * Math.sin(psi / 2) ** 2;
@@ -229,6 +237,33 @@
     return derivative / integral - 0.5 / Math.tan(alpha);
   }
 
+  // Time of the catenary: s^-1/2 times the integral of catenaryIntegrand(q, psi)
+  // from 0 to the end value of psi, where s = run / 2a,
+  // q = s + asinh(mu s / sinh s) and sin^2(end / 2) = s / q.
+  function catenaryTimeSlope(mu, s) {
+    const k = mu / sinhc(s);
+    const rise = Math.asinh(k); // q - s
+    const riseSlope = (-k * sinhcLogSlope(s)) / Math.hypot(1, k);
+    const q = s + rise;
+    const end = 2 * Math.atan2(Math.sqrt(s), Math.sqrt(rise));
+    let integral = 0;
+    let derivative = 0;
+    eachNode(0, end, mu > 10 ? 2000 : 400, (psi, weight) => {
+      const sin2 = Math.sin(psi / 2) ** 2;
+      const cos2 = Math.cos(psi / 2) ** 2;
+      const value = weight * catenaryIntegrand(q, psi);
+      const logSlope = Math.cos(psi) * Math.tanh(q * Math.cos(psi))
+        - (sin2 * sinhcLogSlope(q * sin2) + cos2 * sinhcLogSlope(q * cos2)) / 2;
+      integral += value;
+      derivative += value * logSlope * (1 + riseSlope);
+    });
+    // The end of the interval moves with s, except for level endpoints.
+    if (mu > 0) {
+      derivative += (catenaryIntegrand(q, end) * (rise - s * riseSlope)) / (q * Math.sqrt(s * rise));
+    }
+    return derivative / integral - 0.5 / s;
+  }
+
   function fastestParabola(run, drop) {
     const slope = (k) => parabolaTimeSlope(drop / run, k);
     let high = 1;
@@ -242,13 +277,20 @@
     return circle(run, drop, bisect((a) => circleTimeSlope(drop / run, a), 0, Math.PI / 2));
   }
 
+  function fastestCatenary(run, drop) {
+    const slope = (s) => catenaryTimeSlope(drop / run, s);
+    let high = 1;
+    while (slope(high) < 0) high *= 2;
+    return catenary(run, drop, run / (2 * bisect(slope, 0, high)));
+  }
+
   /**
    * Solves the curves between points a and b, each given as { x, y }.
    *
    * Returns { kind: 'point' } when the points coincide, { kind: 'vertical' } when
    * the curves reduce to a segment, and { kind: 'curves' } otherwise. With
-   * options.fastest the result also holds the parabola and the circular arc of
-   * shortest descent time, in result.fastest.
+   * options.fastest the result also holds the parabola, the circular arc and the
+   * catenary of shortest descent time, in result.fastest.
    */
   function solve(a, b, options = {}) {
     const startsAtB = b.y > a.y;
@@ -282,7 +324,8 @@
         kind: 'vertical',
         length: chord,
         curves: { brachistochrone: segment, parabola: segment, circle: segment, catenary: segment },
-        ...(options.fastest && { fastest: { parabola: segment, circle: segment } }),
+        ...(options.fastest
+          && { fastest: { parabola: segment, circle: segment, catenary: segment } }),
       };
     }
 
@@ -308,9 +351,11 @@
     if (options.fastest) {
       const quickPar = fastestParabola(run, drop);
       const quickArc = fastestCircle(run, drop);
+      const quickChain = fastestCatenary(run, drop);
       result.fastest = {
         parabola: { ...measured(quickPar), kappa: quickPar.kappa },
         circle: { ...measured(quickArc), alpha: quickArc.alpha },
+        catenary: { ...measured(quickChain), scale: quickChain.scale },
       };
     }
     return result;

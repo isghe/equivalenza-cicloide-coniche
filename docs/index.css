@@ -72,8 +72,9 @@ th { font-weight: normal; }
 .swatch:not(.dashed) { background: currentColor; }
 .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; margin: 0 0 .5rem; }
 .choices .swatch { margin: 0 .35rem 0 .4rem; }
-#fastest-table th, #fastest-table td { padding-right: .5rem; }
-#fastest-table thead .swatch { width: .9rem; margin-right: .25rem; }
+/* Three columns of values in the width of the other tables. */
+#fastest-table th, #fastest-table td { padding-right: .3rem; font-size: .9em; }
+#fastest-table thead .swatch { width: .9rem; margin-right: .2rem; }
 #fastest-table thead th { white-space: nowrap; }
 #message { min-height: 1.5rem; margin: .25rem 0; font-weight: bold; text-align: center; }
 .drawing > button { display: block; margin: 0 auto 1rem; }
