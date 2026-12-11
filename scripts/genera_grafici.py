@@ -756,8 +756,6 @@ def stampa_valori(series, series_minimo):
 # (sinh(b)/b = 4/pi) e quella di tempo minimo.
 PREFISSO_CATENARIA = 'catenaria-'
 COLORI_CATENARIA = ['#1f77b4', '#9467bd', '#d62728']
-# Parametro b di tempo minimo (tests/riferimento_catenaria.py lo ricava).
-B_MIN = 1.3126848197575582
 
 
 def seno_cardinale(z):
@@ -825,6 +823,10 @@ def catenaria_derivata_log_tempo(b, n=2000):
         totale += peso * f
         derivata += peso * f * d
     return -1 / (2 * b) + derivata / totale
+
+
+# Parametro b di tempo minimo.
+B_MIN = _zero_crescente(catenaria_derivata_log_tempo, 0.8, 2.5)
 
 
 def validate_catenaria():
