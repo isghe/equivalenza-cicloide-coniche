@@ -152,8 +152,8 @@ def formule_delle_tabelle(titolo):
 
 class Parametri(unittest.TestCase):
     def test_costanti_del_generatore(self):
-        self.assertAlmostEqual(g.K_MIN, K, delta=1e-9)
-        self.assertAlmostEqual(g.ALPHA_MIN, A, delta=1e-9)
+        self.assertAlmostEqual(g.K_MIN, K, delta=1e-12)
+        self.assertAlmostEqual(g.ALPHA_MIN, A, delta=1e-12)
 
 
 class LeggiNelGeneratore(unittest.TestCase):

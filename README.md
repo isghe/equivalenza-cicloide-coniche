@@ -128,6 +128,8 @@ Per la parabola, il calcolo numerico ad alta precisione fornisce
 
 $$\kappa\approx1.42024002658388143161997877563228876296418618371895667739729.$$
 
+Le cifre si ottengono risolvendo per bisezione, in aritmetica decimale, l'equazione della sezione 3.1. Per ricalcolarle, dalla radice del progetto, il comando `python scripts/genera_grafici.py --verifica` stampa il valore senza modificare alcun file.
+
 Per l'arco di circonferenza, il semiangolo al centro vale circa
 
 $$\alpha\approx1.174617183998674\ \text{rad}.$$

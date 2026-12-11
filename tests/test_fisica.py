@@ -22,6 +22,16 @@ class LeggiFisiche(unittest.TestCase):
         self.assertAlmostEqual(g.ALPHA, r.ALFA, delta=1e-14)
         self.assertEqual(g.G, r.G)
 
+    def test_bisezione_rifiuta_i_casi_non_validi(self):
+        self.assertAlmostEqual(g._zero_crescente(lambda x: x - 1, 0, 3), 1, delta=1e-15)
+        casi = [('zero oltre l’intervallo', lambda x: x - 5),
+                ('zero prima dell’intervallo', lambda x: x + 5),
+                ('segni invertiti', lambda x: 1 - x),
+                ('valore non finito', lambda x: math.nan if 0 < x < 3 else x - 1)]
+        for nome, funzione in casi:
+            with self.subTest(caso=nome), self.assertRaises(AssertionError):
+                g._zero_crescente(funzione, 0, 3)
+
     def test_lunghezza_comune(self):
         for _, curva, _ in CASI:
             punto, a, b = r.CURVE[curva]

@@ -14,9 +14,41 @@ from decimal import Decimal, localcontext
 from pathlib import Path
 
 CARTELLA = Path(__file__).resolve().parents[1] / 'grafici-coerenti'
-K = 1.42024002658388143162
 G = 9.81
 L = 8 / math.pi
+
+
+def kappa_decimale(cifre=60):
+    """Radice di sqrt(1+k^2) + arsinh(k)/k = 8/pi in aritmetica decimale."""
+    with localcontext() as contesto:
+        contesto.prec = cifre + 20
+        return _radice_kappa(cifre)
+
+
+def _radice_kappa(cifre):
+    def arcotangente_inverso(n):
+        potenza = somma = Decimal(1) / n
+        k = 1
+        while abs(potenza) > Decimal(10) ** -(cifre + 15):
+            potenza *= -Decimal(1) / (n * n)
+            k += 2
+            somma += potenza / k
+        return somma
+
+    pi = 16 * arcotangente_inverso(5) - 4 * arcotangente_inverso(239)
+    basso, alto = Decimal('1.4'), Decimal('1.45')
+    for _ in range(int(cifre * 3.4) + 20):
+        medio = (basso + alto) / 2
+        radice = (1 + medio * medio).sqrt()
+        if radice + (medio + radice).ln() / medio < 8 / pi:
+            basso = medio
+        else:
+            alto = medio
+    return str(basso)[:cifre + 1]
+
+
+KAPPA_CIFRE = kappa_decimale()
+K = float(KAPPA_CIFRE)
 lo, hi = 0.0, math.pi / 2
 for _ in range(80):
     midpoint = (lo + hi) / 2
@@ -27,9 +59,62 @@ for _ in range(80):
 ALPHA = (lo + hi) / 2
 R = 1 / math.sin(ALPHA)
 CA = math.cos(ALPHA)
-# Parametri di tempo minimo nelle due famiglie, a parità di estremi (tests/riferimento.py li ricava).
-K_MIN = 1.532366944047892
-ALPHA_MIN = 1.243324375156368
+
+
+def _rapporto_integrali(coppia, estremo, n=2000):
+    """Integrale della seconda funzione di coppia diviso per quello della prima, da 0 a estremo."""
+    h = estremo / n
+    primo = secondo = 0.0
+    for i in range(n + 1):
+        peso = 1 if i in (0, n) else (4 if i % 2 else 2)
+        f, g = coppia(i * h)
+        primo += peso * f
+        secondo += peso * g
+    return secondo / primo
+
+
+def parabola_derivata_log_tempo(k):
+    """Derivata di ln t rispetto a k: negativa sotto il minimo e positiva sopra."""
+    # t è proporzionale a k^(-1/2) per l'integrale da 0 a pi di sqrt(1 + k^2 cos^2(phi)).
+    def coppia(phi):
+        coseno_quadro = math.cos(phi) ** 2
+        f = math.sqrt(1 + k * k * coseno_quadro)
+        return f, k * coseno_quadro / f
+
+    return -1 / (2 * k) + _rapporto_integrali(coppia, math.pi)
+
+
+def circonferenza_derivata_log_tempo(alfa):
+    """Derivata di ln t rispetto ad alfa: negativa sotto il minimo e positiva sopra."""
+    # t è proporzionale a sin(alfa)^(-1/2) per l'integrale da 0 a pi/2 di
+    # (1 - m sin^2(u))^(-1/2), con m = sin^2(alfa/2) e dm/dalfa = sin(alfa)/2.
+    m = math.sin(alfa / 2) ** 2
+
+    def coppia(u):
+        seno_quadro = math.sin(u) ** 2
+        f = 1 / math.sqrt(1 - m * seno_quadro)
+        return f, math.sin(alfa) / 4 * seno_quadro * f ** 3
+
+    return -1 / (2 * math.tan(alfa)) + _rapporto_integrali(coppia, math.pi / 2)
+
+
+def _zero_crescente(funzione, basso, alto):
+    """Zero per bisezione di una funzione negativa in basso e positiva in alto."""
+    assert funzione(basso) < 0 < funzione(alto), (basso, alto)
+    for _ in range(60):
+        medio = (basso + alto) / 2
+        valore = funzione(medio)
+        assert math.isfinite(valore), medio
+        if valore < 0:
+            basso = medio
+        else:
+            alto = medio
+    return (basso + alto) / 2
+
+
+# Parametri di tempo minimo nelle due famiglie, a parità di estremi.
+K_MIN = _zero_crescente(parabola_derivata_log_tempo, 0.5, 4)
+ALPHA_MIN = _zero_crescente(circonferenza_derivata_log_tempo, 0.3, 1.5)
 NS = {'s': 'http://www.w3.org/2000/svg'}
 
 
@@ -656,37 +741,8 @@ def grafici(series, series_minimo, series_catenaria=None):
     yield from grafici_x()
 
 
-def kappa_decimale(cifre=60):
-    """Radice di sqrt(1+k^2) + arsinh(k)/k = 8/pi in aritmetica decimale."""
-    with localcontext() as contesto:
-        contesto.prec = cifre + 20
-        return _radice_kappa(cifre)
-
-
-def _radice_kappa(cifre):
-    def arcotangente_inverso(n):
-        potenza = somma = Decimal(1) / n
-        k = 1
-        while abs(potenza) > Decimal(10) ** -(cifre + 15):
-            potenza *= -Decimal(1) / (n * n)
-            k += 2
-            somma += potenza / k
-        return somma
-
-    pi = 16 * arcotangente_inverso(5) - 4 * arcotangente_inverso(239)
-    basso, alto = Decimal('1.4'), Decimal('1.45')
-    for _ in range(int(cifre * 3.4) + 20):
-        medio = (basso + alto) / 2
-        radice = (1 + medio * medio).sqrt()
-        if radice + (medio + radice).ln() / medio < 8 / pi:
-            basso = medio
-        else:
-            alto = medio
-    return str(basso)[:cifre + 1]
-
-
-def stampa_valori(series, series_minimo, kappa):
-    print('kappa  =', kappa)
+def stampa_valori(series, series_minimo):
+    print('kappa  =', KAPPA_CIFRE)
     print(f'alpha  = {ALPHA:.15f} rad')
     print(f'R      = {R:.15f}')
     print(f'L      = {L:.15f}')
@@ -704,8 +760,6 @@ def stampa_valori(series, series_minimo, kappa):
 # (sinh(b)/b = 4/pi) e quella di tempo minimo.
 PREFISSO_CATENARIA = 'catenaria-'
 COLORI_CATENARIA = ['#1f77b4', '#9467bd', '#d62728']
-# Parametro b di tempo minimo (tests/riferimento_catenaria.py lo ricava).
-B_MIN = 1.3126848197575582
 
 
 def seno_cardinale(z):
@@ -775,13 +829,20 @@ def catenaria_derivata_log_tempo(b, n=2000):
     return -1 / (2 * b) + derivata / totale
 
 
+# Parametro b di tempo minimo.
+B_MIN = _zero_crescente(catenaria_derivata_log_tempo, 0.8, 2.5)
+
+
 def validate_catenaria():
     assert math.isclose(math.sinh(B_CAT) / B_CAT, 4 / math.pi, rel_tol=1e-14)
-    # Il parametro di tempo minimo annulla la derivata, che è confermata da una differenza centrata.
+    # Controllo del residuo: B_MIN è calcolato come zero di questa stessa derivata, quindi la
+    # riga non dice se la formula è giusta.
     assert abs(catenaria_derivata_log_tempo(B_MIN)) < 1e-12
+    # Controlli sul solo tempo: in B_MIN è minore che ai lati, e la sua differenza centrata
+    # conferma la derivata, anche in B_MIN.
     assert catenaria_tempo(B_MIN) < catenaria_tempo(B_MIN - 1e-3)
     assert catenaria_tempo(B_MIN) < catenaria_tempo(B_MIN + 1e-3)
-    for b in (B_CAT, 2.0):
+    for b in (B_CAT, B_MIN, 2.0):
         numerica = (math.log(catenaria_tempo(b + 1e-4)) - math.log(catenaria_tempo(b - 1e-4))) / 2e-4
         assert abs(numerica - catenaria_derivata_log_tempo(b)) < 1e-7, b
     for b in (B_CAT, B_MIN):
@@ -991,8 +1052,6 @@ def stampa_valori_catenaria(series):
 def main(argomenti):
     if argomenti not in ([], ['--verifica']):
         raise SystemExit('Uso: python scripts/genera_grafici.py [--verifica]')
-    kappa = kappa_decimale()
-    assert float(kappa) == K
     validate_math()
     validate_catenaria()
     series = data_series()
@@ -1009,7 +1068,7 @@ def main(argomenti):
         elif not percorso.is_file() or percorso.read_bytes().replace(bytes([13, 10]), bytes([10])) != dati:
             print('diverso:', file)
             diversi += 1
-    stampa_valori(series, series_minimo, kappa)
+    stampa_valori(series, series_minimo)
     stampa_valori_catenaria(series_catenaria)
     print(f'grafici: {totale}, diversi: {diversi}' if argomenti else f'grafici scritti: {totale}')
     return 1 if diversi else 0
