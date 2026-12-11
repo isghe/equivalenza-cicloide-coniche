@@ -59,8 +59,43 @@ for _ in range(80):
 ALPHA = (lo + hi) / 2
 R = 1 / math.sin(ALPHA)
 CA = math.cos(ALPHA)
-# Parametri di tempo minimo nelle due famiglie, a parità di estremi (tests/riferimento.py li ricava).
-K_MIN = 1.532366944047892
+
+
+def _rapporto_integrali(coppia, estremo, n=2000):
+    """Integrale della seconda funzione di coppia diviso per quello della prima, da 0 a estremo."""
+    h = estremo / n
+    primo = secondo = 0.0
+    for i in range(n + 1):
+        peso = 1 if i in (0, n) else (4 if i % 2 else 2)
+        f, g = coppia(i * h)
+        primo += peso * f
+        secondo += peso * g
+    return secondo / primo
+
+
+def parabola_derivata_log_tempo(k):
+    """Derivata di ln t rispetto a k: negativa sotto il minimo e positiva sopra."""
+    # t è proporzionale a k^(-1/2) per l'integrale da 0 a pi di sqrt(1 + k^2 cos^2(phi)).
+    def coppia(phi):
+        coseno_quadro = math.cos(phi) ** 2
+        f = math.sqrt(1 + k * k * coseno_quadro)
+        return f, k * coseno_quadro / f
+
+    return -1 / (2 * k) + _rapporto_integrali(coppia, math.pi)
+
+
+def _zero_crescente(funzione, basso, alto):
+    for _ in range(60):
+        medio = (basso + alto) / 2
+        if funzione(medio) < 0:
+            basso = medio
+        else:
+            alto = medio
+    return (basso + alto) / 2
+
+
+# Parametri di tempo minimo nelle due famiglie, a parità di estremi (tests/riferimento.py ricava ALPHA_MIN).
+K_MIN = _zero_crescente(parabola_derivata_log_tempo, 0.5, 4)
 ALPHA_MIN = 1.243324375156368
 NS = {'s': 'http://www.w3.org/2000/svg'}
 
