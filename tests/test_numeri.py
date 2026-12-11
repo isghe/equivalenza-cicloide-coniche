@@ -1,6 +1,7 @@
 """I numeri scritti nei documenti coincidono con quelli ricalcolati."""
 import math
 import re
+import sys
 import unittest
 from decimal import ROUND_DOWN, ROUND_HALF_EVEN, Decimal, localcontext
 from pathlib import Path
@@ -8,6 +9,9 @@ from pathlib import Path
 import riferimento as r
 
 RADICE = Path(__file__).resolve().parents[1]
+
+sys.path.insert(0, str(RADICE / 'scripts'))
+import genera_grafici as g
 
 
 def pubblicati(nome):
@@ -65,6 +69,13 @@ class NumeriPubblicati(unittest.TestCase):
             ammessi = {str(atteso.quantize(cifre, rounding=modo))
                        for modo in (ROUND_DOWN, ROUND_HALF_EVEN)}
         self.assertIn(scritto, ammessi)
+
+    def test_kappa_del_generatore(self):
+        with localcontext() as contesto:
+            contesto.prec = 90
+            # Il generatore tronca a 59 decimali.
+            atteso = kappa_decimale().quantize(Decimal(1).scaleb(-59), rounding=ROUND_DOWN)
+        self.assertEqual(g.KAPPA_CIFRE, str(atteso))
 
     def test_g_dichiarato(self):
         testo = (RADICE / 'README.md').read_text(encoding='utf-8')
