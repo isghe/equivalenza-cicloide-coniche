@@ -14,9 +14,41 @@ from decimal import Decimal, localcontext
 from pathlib import Path
 
 CARTELLA = Path(__file__).resolve().parents[1] / 'grafici-coerenti'
-K = 1.42024002658388143162
 G = 9.81
 L = 8 / math.pi
+
+
+def kappa_decimale(cifre=60):
+    """Radice di sqrt(1+k^2) + arsinh(k)/k = 8/pi in aritmetica decimale."""
+    with localcontext() as contesto:
+        contesto.prec = cifre + 20
+        return _radice_kappa(cifre)
+
+
+def _radice_kappa(cifre):
+    def arcotangente_inverso(n):
+        potenza = somma = Decimal(1) / n
+        k = 1
+        while abs(potenza) > Decimal(10) ** -(cifre + 15):
+            potenza *= -Decimal(1) / (n * n)
+            k += 2
+            somma += potenza / k
+        return somma
+
+    pi = 16 * arcotangente_inverso(5) - 4 * arcotangente_inverso(239)
+    basso, alto = Decimal('1.4'), Decimal('1.45')
+    for _ in range(int(cifre * 3.4) + 20):
+        medio = (basso + alto) / 2
+        radice = (1 + medio * medio).sqrt()
+        if radice + (medio + radice).ln() / medio < 8 / pi:
+            basso = medio
+        else:
+            alto = medio
+    return str(basso)[:cifre + 1]
+
+
+KAPPA_CIFRE = kappa_decimale()
+K = float(KAPPA_CIFRE)
 lo, hi = 0.0, math.pi / 2
 for _ in range(80):
     midpoint = (lo + hi) / 2
@@ -656,37 +688,8 @@ def grafici(series, series_minimo, series_catenaria=None):
     yield from grafici_x()
 
 
-def kappa_decimale(cifre=60):
-    """Radice di sqrt(1+k^2) + arsinh(k)/k = 8/pi in aritmetica decimale."""
-    with localcontext() as contesto:
-        contesto.prec = cifre + 20
-        return _radice_kappa(cifre)
-
-
-def _radice_kappa(cifre):
-    def arcotangente_inverso(n):
-        potenza = somma = Decimal(1) / n
-        k = 1
-        while abs(potenza) > Decimal(10) ** -(cifre + 15):
-            potenza *= -Decimal(1) / (n * n)
-            k += 2
-            somma += potenza / k
-        return somma
-
-    pi = 16 * arcotangente_inverso(5) - 4 * arcotangente_inverso(239)
-    basso, alto = Decimal('1.4'), Decimal('1.45')
-    for _ in range(int(cifre * 3.4) + 20):
-        medio = (basso + alto) / 2
-        radice = (1 + medio * medio).sqrt()
-        if radice + (medio + radice).ln() / medio < 8 / pi:
-            basso = medio
-        else:
-            alto = medio
-    return str(basso)[:cifre + 1]
-
-
-def stampa_valori(series, series_minimo, kappa):
-    print('kappa  =', kappa)
+def stampa_valori(series, series_minimo):
+    print('kappa  =', KAPPA_CIFRE)
     print(f'alpha  = {ALPHA:.15f} rad')
     print(f'R      = {R:.15f}')
     print(f'L      = {L:.15f}')
@@ -991,8 +994,6 @@ def stampa_valori_catenaria(series):
 def main(argomenti):
     if argomenti not in ([], ['--verifica']):
         raise SystemExit('Uso: python scripts/genera_grafici.py [--verifica]')
-    kappa = kappa_decimale()
-    assert float(kappa) == K
     validate_math()
     validate_catenaria()
     series = data_series()
@@ -1009,7 +1010,7 @@ def main(argomenti):
         elif not percorso.is_file() or percorso.read_bytes().replace(bytes([13, 10]), bytes([10])) != dati:
             print('diverso:', file)
             diversi += 1
-    stampa_valori(series, series_minimo, kappa)
+    stampa_valori(series, series_minimo)
     stampa_valori_catenaria(series_catenaria)
     print(f'grafici: {totale}, diversi: {diversi}' if argomenti else f'grafici scritti: {totale}')
     return 1 if diversi else 0
