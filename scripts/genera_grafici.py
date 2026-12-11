@@ -835,11 +835,14 @@ B_MIN = _zero_crescente(catenaria_derivata_log_tempo, 0.8, 2.5)
 
 def validate_catenaria():
     assert math.isclose(math.sinh(B_CAT) / B_CAT, 4 / math.pi, rel_tol=1e-14)
-    # Il parametro di tempo minimo annulla la derivata, che è confermata da una differenza centrata.
+    # Controllo del residuo: B_MIN è calcolato come zero di questa stessa derivata, quindi la
+    # riga non dice se la formula è giusta.
     assert abs(catenaria_derivata_log_tempo(B_MIN)) < 1e-12
+    # Controlli sul solo tempo: in B_MIN è minore che ai lati, e la sua differenza centrata
+    # conferma la derivata, anche in B_MIN.
     assert catenaria_tempo(B_MIN) < catenaria_tempo(B_MIN - 1e-3)
     assert catenaria_tempo(B_MIN) < catenaria_tempo(B_MIN + 1e-3)
-    for b in (B_CAT, 2.0):
+    for b in (B_CAT, B_MIN, 2.0):
         numerica = (math.log(catenaria_tempo(b + 1e-4)) - math.log(catenaria_tempo(b - 1e-4))) / 2e-4
         assert abs(numerica - catenaria_derivata_log_tempo(b)) < 1e-7, b
     for b in (B_CAT, B_MIN):
