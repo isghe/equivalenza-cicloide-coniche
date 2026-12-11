@@ -84,6 +84,20 @@ def parabola_derivata_log_tempo(k):
     return -1 / (2 * k) + _rapporto_integrali(coppia, math.pi)
 
 
+def circonferenza_derivata_log_tempo(alfa):
+    """Derivata di ln t rispetto ad alfa: negativa sotto il minimo e positiva sopra."""
+    # t è proporzionale a sin(alfa)^(-1/2) per l'integrale da 0 a pi/2 di
+    # (1 - m sin^2(u))^(-1/2), con m = sin^2(alfa/2) e dm/dalfa = sin(alfa)/2.
+    m = math.sin(alfa / 2) ** 2
+
+    def coppia(u):
+        seno_quadro = math.sin(u) ** 2
+        f = 1 / math.sqrt(1 - m * seno_quadro)
+        return f, math.sin(alfa) / 4 * seno_quadro * f ** 3
+
+    return -1 / (2 * math.tan(alfa)) + _rapporto_integrali(coppia, math.pi / 2)
+
+
 def _zero_crescente(funzione, basso, alto):
     for _ in range(60):
         medio = (basso + alto) / 2
@@ -94,9 +108,9 @@ def _zero_crescente(funzione, basso, alto):
     return (basso + alto) / 2
 
 
-# Parametri di tempo minimo nelle due famiglie, a parità di estremi (tests/riferimento.py ricava ALPHA_MIN).
+# Parametri di tempo minimo nelle due famiglie, a parità di estremi.
 K_MIN = _zero_crescente(parabola_derivata_log_tempo, 0.5, 4)
-ALPHA_MIN = 1.243324375156368
+ALPHA_MIN = _zero_crescente(circonferenza_derivata_log_tempo, 0.3, 1.5)
 NS = {'s': 'http://www.w3.org/2000/svg'}
 
 
