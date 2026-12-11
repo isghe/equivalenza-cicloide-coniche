@@ -99,9 +99,13 @@ def circonferenza_derivata_log_tempo(alfa):
 
 
 def _zero_crescente(funzione, basso, alto):
+    """Zero per bisezione di una funzione negativa in basso e positiva in alto."""
+    assert funzione(basso) < 0 < funzione(alto), (basso, alto)
     for _ in range(60):
         medio = (basso + alto) / 2
-        if funzione(medio) < 0:
+        valore = funzione(medio)
+        assert math.isfinite(valore), medio
+        if valore < 0:
             basso = medio
         else:
             alto = medio
