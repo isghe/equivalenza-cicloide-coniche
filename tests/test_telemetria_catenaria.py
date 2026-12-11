@@ -79,7 +79,7 @@ def formule_delle_tabelle(titolo):
 class Parametri(unittest.TestCase):
     def test_costanti_del_generatore(self):
         self.assertAlmostEqual(g.B_CAT, c.B_CAT, delta=1e-12)
-        self.assertAlmostEqual(g.B_MIN, c.B_MIN, delta=1e-9)
+        self.assertAlmostEqual(g.B_MIN, c.B_MIN, delta=1e-10)
 
     def test_lunghezza_della_catenaria_di_pari_lunghezza(self):
         self.assertAlmostEqual(c.lunghezza(c.B_CAT), r.LUNGHEZZA, delta=1e-12)
